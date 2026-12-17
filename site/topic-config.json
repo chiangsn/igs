@@ -77,6 +77,178 @@
           "hist:govstudies": "全球治理研究", "hist:indicators": "知識與指標的政治", "hist:population": "人口史" } }
     ]
   },
+  "S5": {
+    "thesis": {
+      "view": "issues",
+      "label": "三種作為",
+      "claim": "天空到底是國家的主權範圍，還是全球公共財？每當新科技讓人能以新的方式使用天空，這個問題就重新被打開。S5 把這些時刻分成三種作為：穿越與佔用、從上方觀看與傳輸、改造天空本身，三者的歷史節奏各不相同（overview.md 第一、二節）。",
+      "note": "分組直接取自 timeline 的 issue 第一個標籤（passage、observation、modification），由 S5 標記，不是 SZ 擬定。",
+      "compare": [],
+      "groupTrend": true,
+      "groupRegion": true
+    },
+    "issueGroups": [
+      {
+        "key": "passage",
+        "label": "穿越與佔用",
+        "keywords": [
+          "passage"
+        ]
+      },
+      {
+        "key": "observation",
+        "label": "從上方觀看與傳輸",
+        "keywords": [
+          "observation"
+        ]
+      },
+      {
+        "key": "modification",
+        "label": "改造天空本身",
+        "keywords": [
+          "modification"
+        ]
+      }
+    ],
+    "networkNote": "S5 的 linked_ids 有 220 對：兩端都是全球層級的 44 對、兩端國家相同的 14 對不收進跨國連結；其餘 162 對逐一判斷後收 90 條，不收的 72 對多半是比較案例（例如各國分別處理 Starlink、各國各自立太空法）。所以這張圖有不少連線是比較關係或全球制度的沿革，不是跨國的流動；有方向與類型的跨國連結請看「跨國連結」分頁。（依 S5 的 STATUS.md 第三輪）",
+    "overviewStats": [
+      "payloads-owner",
+      "objects-owner"
+    ],
+    "stats": [
+      {
+        "id": "payloads-owner",
+        "title": "每年發射的酬載（依擁有者）",
+        "kind": "stacked",
+        "file": "data/payloads-by-year.csv",
+        "x": "year",
+        "series": [
+          {
+            "col": "united_states",
+            "label": "美國"
+          },
+          {
+            "col": "soviet_union_russia",
+            "label": "蘇聯／俄羅斯"
+          },
+          {
+            "col": "china",
+            "label": "中國"
+          },
+          {
+            "col": "europe",
+            "label": "歐洲"
+          },
+          {
+            "col": "japan",
+            "label": "日本"
+          },
+          {
+            "col": "india",
+            "label": "印度"
+          },
+          {
+            "col": "others",
+            "label": "其他"
+          }
+        ],
+        "unit": "個酬載",
+        "note": "以發射年份計算的酬載數（不分是否仍在軌），依 CelesTrak 的登記擁有者分組。歐洲包括 ESA、EUMETSAT、EUTELSAT 與法、德、英、義、西各國。2026 年只到 12 月 16 日，不完整。大型衛星群見下一張圖。",
+        "source": "CelesTrak 衛星目錄（celestrak.org/pub/satcat.csv 與 satcat/sources.php，S5 於 2026-12-17 下載，71,673 個物體）",
+        "url": "https://celestrak.org/satcat/",
+        "license": "待查證：未查到 CelesTrak 對衛星目錄資料的授權條款或引用格式（網站的使用政策 celestrak.org/usage-policy.php 規範的是下載頻率）"
+      },
+      {
+        "id": "payloads-constellations",
+        "title": "每年發射的酬載中的大型衛星群",
+        "kind": "line",
+        "file": "data/payloads-by-year.csv",
+        "x": "year",
+        "series": [
+          {
+            "col": "total",
+            "label": "全部酬載"
+          },
+          {
+            "col": "starlink",
+            "label": "Starlink"
+          },
+          {
+            "col": "oneweb",
+            "label": "OneWeb"
+          },
+          {
+            "col": "kuiper",
+            "label": "Kuiper"
+          },
+          {
+            "col": "qianfan",
+            "label": "千帆"
+          },
+          {
+            "col": "guowang",
+            "label": "國網"
+          }
+        ],
+        "unit": "個酬載",
+        "note": "衛星群依物體名稱前綴計算（STARLINK、ONEWEB、KUIPER、QIANFAN、HULIANWANG），只是概略值。和「全部酬載」畫在一起，可以看出 2019 年後的發射量主要來自 Starlink。2026 年只到 12 月 16 日。",
+        "source": "CelesTrak 衛星目錄（celestrak.org/pub/satcat.csv 與 satcat/sources.php，S5 於 2026-12-17 下載，71,673 個物體）",
+        "url": "https://celestrak.org/satcat/",
+        "license": "待查證：未查到 CelesTrak 對衛星目錄資料的授權條款或引用格式（網站的使用政策 celestrak.org/usage-policy.php 規範的是下載頻率）"
+      },
+      {
+        "id": "objects-owner",
+        "title": "在軌物體最多的十個擁有者",
+        "kind": "bar",
+        "file": "data/space-objects-by-owner.csv",
+        "category": "owner_name",
+        "value": "total_on_orbit",
+        "top": 10,
+        "extra": [
+          {
+            "col": "payloads_on_orbit",
+            "label": "酬載"
+          },
+          {
+            "col": "rocket_bodies_on_orbit",
+            "label": "火箭殘骸"
+          },
+          {
+            "col": "debris_on_orbit",
+            "label": "碎片"
+          }
+        ],
+        "unit": "個在軌物體",
+        "note": "「在軌」指 CelesTrak 目錄中沒有墜落日期、環繞地球的物體，包括酬載、火箭殘骸與碎片。擁有者是 CelesTrak 的登記擁有者代碼，CIS 代表蘇聯與俄羅斯。滑過長條看各類數量。",
+        "source": "CelesTrak 衛星目錄（celestrak.org/pub/satcat.csv 與 satcat/sources.php，S5 於 2026-12-17 下載，71,673 個物體）",
+        "url": "https://celestrak.org/satcat/",
+        "license": "待查證：未查到 CelesTrak 對衛星目錄資料的授權條款或引用格式（網站的使用政策 celestrak.org/usage-policy.php 規範的是下載頻率）"
+      },
+      {
+        "id": "debris-events",
+        "title": "反衛星試射與碰撞產生的碎片",
+        "kind": "bar",
+        "file": "data/debris-events.csv",
+        "category": "event_zh",
+        "value": "debris_cataloged",
+        "extra": [
+          {
+            "col": "event_date",
+            "label": "日期"
+          },
+          {
+            "col": "debris_on_orbit",
+            "label": "至今仍在軌"
+          }
+        ],
+        "unit": "件已編目碎片",
+        "note": "只計算名稱以「<母體> DEB」開頭的編目物體，沒有編目的小碎片不在內；各來源的碎片數會因統計日期與方法而不同。在軌數高低主要反映試射高度：低軌試射的碎片很快墜落，高軌試射（中國 2007 年）的碎片會存留數十年。Iridium 33 與 Kosmos 2251 的碰撞分成兩列。",
+        "source": "CelesTrak 衛星目錄（celestrak.org/pub/satcat.csv 與 satcat/sources.php，S5 於 2026-12-17 下載，71,673 個物體）",
+        "url": "https://celestrak.org/satcat/",
+        "license": "待查證：未查到 CelesTrak 對衛星目錄資料的授權條款或引用格式（網站的使用政策 celestrak.org/usage-policy.php 規範的是下載頻率）"
+      }
+    ]
+  },
   "S2": {
     "networkNote": "這張圖的連線來自時間軸的 linked_ids，只代表「這兩件事有關」，其中很多是同一場衝突的前後發展（例如 1948 年戰爭與加薩戰爭）或可以拿來比較的案例（例如赫雷羅與馬及馬及起義），不代表兩地之間有人、物、錢或觀念的流動。真正的跨國流動（例如難民潮、地雷規範、國際法庭審理、真相委員會模式的傳播）請看「跨國連結」視圖，那裡的每一條都有流動類型、連結機制與來源。（文字取自 S2 的 STATUS.md）",
     "thesis": {

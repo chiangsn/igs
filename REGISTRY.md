@@ -1,6 +1,6 @@
 # 任務登記表（由 S0 維護）
 
-最後更新：2026-11-27
+最後更新：2026-12-17
 
 交接制度見 `CLAUDE.md`「交接制度」一節。各 session 的工作回報是其資料夾內的 `STATUS.md`。
 
@@ -10,10 +10,12 @@
 
 | 編號 | 主題 | 資料夾 | 交接檔 | 狀態 |
 |---|---|---|---|---|
-| S1 | History of Global Environmental Justice | `topics/S1-global-env-justice` | `prompts/S1-global-env-justice.md`；`prompts/S1-verification-and-links.md`（第四輪：補查證、試標跨國連結，已完成）；`prompts/S1-links-v2.md`（依連結指南第二版補標） | 第四輪完成：312 事件全部有非 Wikipedia 來源（更正 42 筆）、122 讀物（中文 15.6%）、跨國連結 85 條；仍待查證：事件 17、連結 9、概念 1。第四輪成果已上網站 |
-| S2 | 戰爭與其延伸影響 | `topics/S2-war` | `prompts/S2-war.md`；`prompts/S2-links.md`（標記跨國連結） | 第三輪完成：249 事件、174 讀物（中文 30%）、34 概念；無待查證，剩人工核對清單 12 項 |
-| S3 | 科技全球發展史 | `topics/S3-technology-history` | `prompts/S3-technology-history.md`；`prompts/S3-links.md`（標記跨國連結） | 第六輪完成：238 事件全部逐筆核對、待查證 0；295 讀物（中文 37%、intro 103、公開取得 119，intro 摘要全數核對）、41 概念；已上網站（706e917），「三個概念」的 issue 分組草案待使用者確認 |
-| S4 | 永續發展的全球治理史 | `topics/S4-sustainable-development-governance` | `prompts/S4-sustainable-development-governance.md`；`prompts/S4-links.md`（標記跨國連結） | 三輪完成並補強東南亞與中東北非：248 事件、148 讀物（中文 16.9%）、40 概念、55 一手文件、14 專題單元；不排課程結構，以專題單元發展 |
+| S1 | History of Global Environmental Justice | `topics/S1-global-env-justice` | `prompts/S1-global-env-justice.md`；`prompts/S1-verification-and-links.md`（第四輪：補查證、試標跨國連結，已完成）；`prompts/S1-links-v2.md`（依連結指南第二版補標，已完成：70 條） | 第四輪完成：312 事件全部有非 Wikipedia 來源（更正 42 筆）、122 讀物（中文 15.6%）、跨國連結 85 條；仍待查證：事件 17、連結 9、概念 1。第四輪成果已上網站 |
+| S2 | 戰爭與其延伸影響 | `topics/S2-war` | `prompts/S2-war.md`；`prompts/S2-links.md`（標記跨國連結，已完成：88 條）；`prompts/S2-links-followup.md`（第二版補充的小幅修正，使用者決定不執行） | 第三輪完成：249 事件、174 讀物（中文 30%）、34 概念；無待查證，剩人工核對清單 12 項 |
+| S3 | 科技全球發展史 | `topics/S3-technology-history` | `prompts/S3-technology-history.md`；`prompts/S3-links.md`（標記跨國連結，已完成：64 條） | 第六輪完成：238 事件全部逐筆核對、待查證 0；295 讀物（中文 37%、intro 103、公開取得 119，intro 摘要全數核對）、41 概念；已上網站（706e917），跨國連結 64 條已上網站（37fb189）；「三個概念」的 issue 分組草案待使用者確認 |
+| S4 | 永續發展的全球治理史 | `topics/S4-sustainable-development-governance` | `prompts/S4-sustainable-development-governance.md`；`prompts/S4-links.md`（標記跨國連結，已完成：90 條）；`prompts/S4-links-followup.md`（補 8 筆事件與連結，使用者決定不執行） | 三輪完成並補強東南亞與中東北非：248 事件、148 讀物（中文 16.9%）、40 概念、55 一手文件、14 專題單元；不排課程結構，以專題單元發展 |
+| S5 | 跨國天空的科技治理（無人機、衛星等） | `topics/S5-sky-governance` | `prompts/S5-sky-governance.md` | 三輪完成（2026-12-17）：256 事件、175 讀物（中文 53 筆）、32 概念、11 份區域報告、90 條跨國連結（27 條部分待查證），另有 3 份 CelesTrak 統計表；尚未上網站 |
+| S6 | GenAI 產業鏈：從原物料（例如稀土）到消費端與廢棄物處理 | `topics/S6-genai-supply-chain` | `prompts/S6-genai-supply-chain.md` | 未開始：交接檔已備妥 |
 
 ## 綜合任務
 
@@ -21,13 +23,14 @@
 |---|---|---|---|---|
 | S0 | 技術顧問與助理：撰寫交接檔、維護 `CLAUDE.md`、本表、`狀態摘要.md` | 根目錄 | — | 進行中 |
 | SY | 課程大綱：整理既有大綱與學生蒐集的大綱、發展本院大綱 | `syllabi/` | 尚未撰寫 | 未開始 |
-| SZ | 視覺化網站；專案中唯一做 git commit/push 的 session（GitHub chiangsn/igs → Render Blueprint） | `site/` | `prompts/SZ-visualization-site.md`；`prompts/SZ-S2-visualization.md`（S2 上網站，已完成）；`prompts/SZ-S4-visualization.md`（S4 上網站，已完成）；`prompts/SZ-links-views.md`（跨國連結新視圖，已完成）；`prompts/SZ-S3-visualization.md`（S3 上網站，已完成）；`prompts/SZ-S1-round4-update.md`（S1 第四輪上網站、使用限制、推導負擔轉嫁，已完成）；`prompts/SZ-links-v2.md`（連結指南第二版，並陸續接上 S2–S4 的連結） | 進行中：已上線（igs-site.onrender.com），呈現 S1–S4；S1 第四輪已上線（3dc1c9f、58e69a7）：85 條跨國連結、使用限制、待查證標記、推導的事件內負擔轉嫁 |
+| SZ | 視覺化網站；專案中唯一做 git commit/push 的 session（GitHub chiangsn/igs → Render Blueprint） | `site/` | `prompts/SZ-visualization-site.md`；`prompts/SZ-S2-visualization.md`（S2 上網站，已完成）；`prompts/SZ-S4-visualization.md`（S4 上網站，已完成）；`prompts/SZ-links-views.md`（跨國連結新視圖，已完成）；`prompts/SZ-S3-visualization.md`（S3 上網站，已完成）；`prompts/SZ-S1-round4-update.md`（S1 第四輪上網站、使用限制、推導負擔轉嫁，已完成）；`prompts/SZ-links-v2.md`（連結指南第二版，並陸續接上 S2–S4 的連結；四個主題都已接上，37fb189）；`prompts/SZ-links-v2-addendum.md`（同國例外、S2 外部介入推導，使用者決定不執行）；`prompts/SZ-S5-visualization.md`（S5 上網站） | 暫停：S1–S4 與四個主題的跨國連結都已上線（最新 37fb189）；網站上還有兩個「待確認」（S3 分組、S1 推導 48 筆），等使用者回覆 |
 
 ## 預定議題（尚未啟動，使用者通知後才開始蒐集）
 
 | # | 議題 | 說明 | 啟動前注意 | 登記日期 |
 |---|---|---|---|---|
 | P3 | 世代差距的跨國趨勢 | generational gap 的跨國趨勢 | **寫 prompt 前先向使用者索取他最近讀的那篇文章** | 2026-11-17 |
+| P5 | 全球左派與右派 | global left 與 right 在政策上的具體差異，以及各國之間的差異 | 啟動前先和使用者確認範圍：比較哪些政策領域、哪些國家，以及要不要有歷史面向（timeline） | 2026-12-01 |
 
 ## 決策紀錄
 
@@ -47,4 +50,11 @@
 - 2026-11-27：S1 試標後確認分類可用，並定下三項做法：比較案例不收進 `links.csv`；事件內部的負擔轉嫁由網站依多國 `country` 推導；規避或違反全球規範的連結暫標 `burden_shifting` 並在 `note_zh` 註明。網站要在每個連結視圖頂端呈現 `links-caveats.md` 的使用限制（僅供內部參考，不能當成教學資料）。S1 對分類的修訂建議（反制全球會議、次要機制、ideas 區辨力、mutual 的兩種意義等）待 S0 整理後請使用者決定。（使用者在 S1 決定）
 - 2026-11-27：網站推導事件內負擔轉嫁的規則與 20 筆事件清單（見 `site/STATUS.md`）經使用者確認；推導只畫在流向地圖、預設關閉。（使用者在 SZ 決定）
 - 2026-11-27：依 S1 的試標與全面標記回報修訂 `link-typology.md`（第二版）：新增選填欄位 `mechanism_2`；新增 `contestation`（反制與另立框架）、`evasion`（規避與違規），機制共 14 類；`country` 規定受影響地在前、外部的主要行動者在後；比較案例、只是並存的事件、跨主題重複事件都不收；mutual 只用於互相影響；ideas 只在有明確觀念移動時標；並補上 template、colonial／geopolitical、memory／diffusion 的判準。每個主題標完要寫 `links-caveats.md`。S1 需回頭補標，SZ 需更新驗證。（使用者決定全部照 S0 建議）
+- 2026-11-28：依 S2、S4 的標記回報補充連結指南（`link-typology-revisions.md` 第 15–29 項）：contestation 包括公開退出或拒絕加入；evasion 包括軟法；同國判斷寫明「集合完全相同」，並允許「兩端都是多國、一端是區域條約」的例外；國際機構孵化的機構標 template；多邊機構不寫進 `country`。S2 的戰爭事件另做「外部介入」推導（只限 `type=war`，推導、預設關閉，SZ 擬清單請使用者確認），S4 不推導；准許 S4 新增 8 筆缺少的事件；薩摩亞途徑（S4-T167）改為 Global。（使用者決定全部照 S0 建議）
+- 2026-11-28：跨國連結只供內部參考，不再細修。第二版補充寫進指南，但已完成的 S1、S2、S4 不回頭修正，S2、S4、SZ 的補充任務檔不執行；S3 照現有任務檔標完、SZ 接上網站即結束。之後如果有新主題，照現行指南標記即可。（使用者決定）
+- 2026-11-28：所有 session 收工，專案暫停；使用者先消化現有資料，短期內不再處理。（使用者決定）
+- 2026-12-10：收工規則改版，只有 S0 要收工；工作 session 每做完一段就自己更新 `STATUS.md`，不用等使用者說收工。（meta 標準第 9 節 2026-12-10 版，使用者決定）
+- 2026-12-17：新增 S5（跨國天空的科技治理：無人機、衛星等）和 S6（GenAI 產業鏈：從稀土等原物料到消費端與廢棄物處理）。（使用者決定）
+- 2026-12-17：S5 的範圍判準：頭頂上的空間被使用或改造，因而引發跨國管轄爭議或規則制定的才收。核心分成三種對天空的作為：(1) 穿越與佔用：無人機、高空氣球與平流層平台、衛星、太空碎片、反衛星試射；(2) 從上方觀看與傳輸：遙測與偵察、通訊衛星群、導航、軌道與頻譜分配；(3) 改造天空本身：人工降雨與天氣改造、太陽輻射管理（例如平流層氣溶膠注入）。碳移除不收。邊緣：民航只收空域主權制度與擊落民航機，飛彈只收飛越爭議與 MTCR。不收：跨境空污（S1）、無人機戰爭史（S2）、太空科技發展史（S3）、氣候政策整體（S1、S4），以 `linked_ids` 互相引用。統合問題：天空是國家主權範圍還是全球公共財。軍用與民用不預設比重。（使用者決定）
+- 2026-12-17：取消 `readings.csv` 中文至少 15% 的規定，也取消讀物、事件、概念的數量下限；`overview.md` 的字數改為依內容需要、可以增減（S5、S6 交接檔同步修改）。理由：數量規定可能導致虛假或沒有必要的文獻。（使用者決定）
 - 2026-11-27：南北分類當成一個議題，G77 成員與世界銀行所得分組兩種並列，網站可切換，並說明兩者的依據與爭議。（使用者在 SZ 決定）

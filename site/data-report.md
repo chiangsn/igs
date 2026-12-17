@@ -1,6 +1,6 @@
 # 資料品質報告
 
-> 由 `site/scripts/build-data.mjs` 於 build 時自動產生（2026-11-27 16:14 UTC）。請勿手動編輯；資料問題請轉告對應的主題 session 修正 `topics/` 下的檔案。
+> 由 `site/scripts/build-data.mjs` 於 build 時自動產生（2026-12-17 05:33 UTC）。請勿手動編輯；資料問題請轉告對應的主題 session 修正 `topics/` 下的檔案。
 
 ## 總覽
 
@@ -10,6 +10,7 @@
 | S2 戰爭與其延伸影響 | 250 | 174 | 34 | 0 | 88 | 20 | 0／0／0／0／9 | 0 |
 | S3 科技全球發展史 | 238 | 295 | 41 | 0 | 64 | 18 | 0／0／0／0／14 | 0 |
 | S4 永續發展的全球治理史 | 248 | 148 | 40 | 55 | 90 | 21 | 0／0／0／0／15 | 0 |
+| S5 跨國天空的科技治理（無人機、衛星等） | 256 | 175 | 32 | 0 | 90 | 18 | 5／0／0／0／27 | 1 |
 
 ## S1：History of Global Environmental Justice
 
@@ -164,3 +165,59 @@
 - 跨國連結 `S4-L077`（S4-T159 → S4-T188）
 - 跨國連結 `S4-L079`（S4-T170 → S4-T173）
 - 跨國連結 `S4-L080`（S4-T215 → S4-T173）
+
+## S5：跨國天空的科技治理（無人機、衛星等）
+
+資料夾：`topics/S5-sky-governance`
+
+### 警告（1）
+
+| 位置 | 問題 |
+|---|---|
+| timeline.csv 第 89 列（S5-T088） | 座標無效或缺漏（lat=, lon=），地圖不顯示此事件 |
+
+### 說明
+
+- concepts.csv 有 14 筆 `origin_region` 不是單一固定分類（含多區域或括號補充），網站以字串中出現的固定分類歸類。CLAUDE.md 未規範此欄，僅供參考。
+- 歷史分期：名稱取自 `overview.md` 的「第 N 期」標題，年份邊界取自 `data/README.md` 的分期分布（6 期）。
+- issue 欄位有 28 個關鍵字不在 topic-config.json 的 issueGroups 中，論點視圖不計入：spectrum（18）、standards（28）、sovereignty（110）、airspace（56）、civil aviation（39）、commercialization（39）、weather modification（18）、reconnaissance（9）、arms control（35）、Global South（53）、balloons（7）、satellites（32）、space law（52）、debris（32）、orbit allocation（14）、broadcasting（12）、solar geoengineering（20）、lunar（14）、ASAT（13）、remote sensing（18）、navigation（7）、human rights（28）、missiles（12）、export control（18）、drones（36）、targeted killing（9）、constellations（13）、indigenous（3）。
+- linked_ids 有 163 條只單向記錄；網絡圖一律合併為無向邊。
+- 南北分類（G77 成員）無法判斷的國家或地區：Soviet Union；含這些國家的事件歸「無法判斷」。
+- 南北分類（世界銀行所得分組）無法判斷的國家或地區：Soviet Union；含這些國家的事件歸「無法判斷」。
+- 南北分類：連結兩端涉及 61 個國家或地區，其中 9 個在不同分類下歸屬不同；兩種分類對連結的判斷有 16 條不一致。
+- links.csv：90 列，網站使用 90 條。主要 flow：ideas 53、technology 24、media 6、material 4、people 2、capital 1。mechanism：scale_up 23、geopolitical 22、template 14、evasion 8、contestation 7、litigation 5、diffusion 5、imposition 2、commodity_chain 2、colonial 1、memory 1。次要機制（mechanism_2）：template 5、geopolitical 3、litigation 2、translation 1、evasion 1、diffusion 1。跨主題 16 條。
+
+### 待查證項目
+
+- 事件 `S5-T015` 泰國皇家人工降雨計畫 (Royal Rainmaking Project, Fon Luang)
+- 事件 `S5-T054` UNEP 國家間天氣改造合作條款 (UNEP Provisions for co-operation between States in weather modification)
+- 事件 `S5-T214` 伍麥拉火箭試射場與英澳聯合計畫 (Woomera rocket range and the Anglo-Australian Joint Project)
+- 事件 `S5-T221` 湯加指控印尼干擾其衛星：東經 134 度軌道位置衝突 (Tonga–Indonesia orbital slot and jamming dispute)
+- 事件 `S5-T234` 海南島 EP-3 撞機事件與專屬經濟區上空偵察爭議 (2001 Hainan Island EP-3 incident)
+- 跨國連結 `S5-L002`（S5-T007 → S5-T250）
+- 跨國連結 `S5-L008`（S5-T027 → S5-T046）
+- 跨國連結 `S5-L015`（S5-T039 → S5-T062）
+- 跨國連結 `S5-L017`（S5-T041 → S5-T047）
+- 跨國連結 `S5-L018`（S3-T099 → S5-T048）
+- 跨國連結 `S5-L020`（S5-T046 → S5-T061）
+- 跨國連結 `S5-L031`（S5-T063 → S5-T254）
+- 跨國連結 `S5-L032`（S5-T065 → S5-T221）
+- 跨國連結 `S5-L035`（S3-T174 → S5-T148）
+- 跨國連結 `S5-L036`（S5-T218 → S5-T226）
+- 跨國連結 `S5-L038`（S5-T070 → S5-T087）
+- 跨國連結 `S5-L039`（S5-T078 → S5-T236）
+- 跨國連結 `S5-L041`（S5-T079 → S2-T047）
+- 跨國連結 `S5-L043`（S2-T047 → S5-T108）
+- 跨國連結 `S5-L047`（S5-T082 → S5-T243）
+- 跨國連結 `S5-L048`（S5-T085 → S5-T101）
+- 跨國連結 `S5-L049`（S5-T085 → S5-T132）
+- 跨國連結 `S5-L054`（S5-T095 → S5-T243）
+- 跨國連結 `S5-L056`（S5-T098 → S5-T243）
+- 跨國連結 `S5-L057`（S5-T238 → S5-T157）
+- 跨國連結 `S5-L065`（S5-T116 → S5-T190）
+- 跨國連結 `S5-L066`（S5-T123 → S5-T134）
+- 跨國連結 `S5-L068`（S5-T135 → S5-T171）
+- 跨國連結 `S5-L073`（S5-T155 → S5-T167）
+- 跨國連結 `S5-L081`（S5-T175 → S5-T189）
+- 跨國連結 `S5-L089`（S5-T209 → S5-T211）
+- 跨國連結 `S5-L090`（S5-T210 → S5-T211）

@@ -1,0 +1,33 @@
+concept,origin_region,year,key_authors,definition_zh,sources
+Airspace sovereignty（領空主權）,Europe;Global,1919,Paris Convention;Chicago Convention,國家對其領土與領海上空享有完全且排他的主權；外國航空器飛越須經許可。第一次世界大戰後確立，是天空治理最早、也最穩固的原則。,S5-T003 ; S5-T007 ; S5-003 ; S5-004
+Freedom of the air / 航權（Freedoms of the air）,Global,1944,Chicago Conference,在主權原則下，以多邊或雙邊協定讓外國航空器取得的飛越、技術降落與商業運輸權利；兩項自由廣為接受，商業航權則留給雙邊談判。,S5-T008 ; S5-003
+Air Defense Identification Zone（防空識別區，ADIZ）,North America;East Asia,1950,United States,國家單方面在領空之外劃設、要求航空器事先表明身分的區域；沒有條約依據，卻被各國仿效，並在東海等爭議區被用來主張主權。,S5-T010 ; S5-T105 ; S5-059 ; S5-060 ; S5-100 ; S5-124
+Article 3bis（不得對民航使用武器）,Global,1984,ICAO Assembly,KAL007 事件後加入芝加哥公約的條文，規定各國不得對飛行中的民用航空器使用武器，攔截不得危及機上人員；後來成為 MH17、PS752 追責的主要依據。,S5-T057 ; S5-T058 ; S5-T166
+Delimitation of airspace and outer space（空域與外太空的劃界）,Global,1957,COPUOS;Gbenga Oduntan,國際法沒有規定領空在幾公里處結束、外太空從哪裡開始；有「空間論」（以高度劃線）與「功能論」（以活動性質判斷）兩派。平流層氣球與近太空平台讓這個問題重新浮現。,S5-T017 ; S5-T168 ; S5-058 ; S5-063
+Freedom of overflight in outer space（太空飛越自由）,Global,1957,Sputnik 1;U.S. National Security Council,衛星繞行經過各國上空不構成侵犯主權的默認原則；源於 1957 年美國刻意不抗議 Sputnik，為偵察衛星鋪路。,S5-T017 ; S5-T021 ; S5-001
+Non-appropriation（不得據為己有）,Global,1961,UNGA 1721;Outer Space Treaty,外太空與天體不得以主權主張、使用、佔領或任何方式由國家據為己有；是外太空作為全球公域的核心條款，也是太空資源立法爭議的焦點。,S5-T021 ; S5-T030 ; S5-T113 ; S5-008
+Global commons（全球公域）,Global,1967,Outer Space Treaty,不屬於任何國家管轄、由所有國家共享的領域，例如公海與外太空；本主題追問的是：公域在實際上常常變成先到先佔。,S5-T030 ; S5-T046 ; S5-043
+Common heritage of mankind（人類共同遺產）,Global;Latin America & Caribbean,1979,Moon Agreement;Arvid Pardo,資源屬於全人類，開採須有國際制度並公平分享利益；寫進月球協定，但主要太空強權都未加入，沙烏地 2023 年退出。,S5-T051 ; S5-T184 ; S5-064
+State responsibility and launching-state liability（國家責任與發射國責任）,Global,1963,1963 Declaration;Liability Convention,國家要為本國政府與私人的太空活動負國際責任；發射國對其太空物體在地表造成的損害負絕對責任。Cosmos 954 是唯一實際援用的求償案。,S5-T025 ; S5-T036 ; S5-T050 ; S5-065 ; S5-109
+Registration and jurisdiction（登記與管轄）,Global,1975,Registration Convention,發射國須登記太空物體並通報聯合國，登記國對該物體保有管轄與控制權；讓「天上的物體屬於誰」有了法律答案。,S5-T021 ; S5-T044 ; S5-T160
+Equitable access to the geostationary orbit（地球同步軌道的公平使用）,Global;Latin America & Caribbean,1976,Bogotá Declaration;ITU WARC-ORB,地球同步軌道與頻譜是有限的自然資源，應讓所有國家、特別是開發中國家都能使用；從赤道國家的主權主張，轉為 ITU 的預先規劃制度。,S5-T046 ; S5-T048 ; S5-T061 ; S5-042 ; S5-077
+Paper satellites（紙上衛星）,Oceania & Pacific;Global,1990,ITU;Tonga,只向 ITU 申報軌道與頻率、不實際發射的衛星，用來占位或出租；ITU 以里程碑規則回應，大型星系時代再度成為爭議。,S5-T065 ; S5-T137 ; S5-T208 ; S5-082
+Prior consent vs. free flow of information（事先同意與資訊自由流通）,Global,1972,UNESCO;Soviet Union;Non-Aligned Movement,直播衛星與遙測辯論中的兩種立場：接收國或被觀測國應事先同意，或訊號與影像應自由流通；聯合國最後在遙測上以「被觀測國可取得資料」折衷。,S5-T037 ; S5-T038 ; S5-T056 ; S5-T062 ; S5-076
+New World Information and Communication Order（世界資訊與傳播新秩序，NWICO）,Global,1976,MacBride Commission;Non-Aligned Movement,南方國家要求改變北方主導的單向資訊流動，涵蓋新聞通訊社與衛星廣播；美英以威脅新聞自由為由退出 UNESCO，運動失去動力。,S5-T053 ; S5-T059 ; S5-051
+Shutter control（快門控制）,North America,1994,PDD-23,政府在國家安全需要時限制私人遙測公司拍攝或販售影像的權力；顯示商業化的「開放」由國家設定界線。,S5-T068 ; S5-T074 ; S5-081
+Vertical geopolitics / Volume（垂直地緣政治與體積）,Europe;Middle East & North Africa,2002,Eyal Weizman;Stuart Elden;Stephen Graham,把領土看成有高度與深度的立體空間，權力在地下、地面與空中分層運作；政治地理學用它分析以色列佔領區、城市與無人機戰爭。,S5-013 ; S5-014 ; S5-015 ; S5-135
+Aerial life（空中生活）,Europe,2010,Peter Adey,把飛行、空域與從上方觀看當成社會與文化經驗來研究，而不只是軍事或法律問題。,S5-016 ; S5-017
+Vertical mediation（垂直中介）,North America,2016,Lisa Parks,衛星與無人機從上方觀看、傳輸並作用於地面的過程，會重新分類地面上的人與地方（例如「目標」階級）。,S5-022 ; S5-024 ; S5-078
+Targeted killing（定點清除）,Middle East & North Africa;South Asia,2002,Philip Alston;Christof Heyns,國家在本國領土外，預先選定並殺害特定個人；無人機使它可以在未宣戰的國家領空內常態化執行，引發主權、自衛與人權的爭議。,S5-T079 ; S5-T099 ; S5-T107 ; S5-T150 ; S5-032 ; S5-087
+Drone proliferation and export control（無人機擴散與出口管制）,Global,1987,MTCR;Joint Declaration 2016,以 MTCR 和出口宣言限制大型無人機與飛彈技術的轉移；中國、以色列、土耳其、伊朗成為主要出口國後，美國主導的規範難以涵蓋。,S5-T063 ; S5-T120 ; S5-T138 ; S5-T151 ; S5-T178 ; S5-083
+Space debris and the Kessler syndrome（太空碎片與凱斯勒症候群）,Global,1978,Donald Kessler,低軌道碎片密度高到一定程度後，碰撞會產生更多碎片並連鎖反應，使軌道無法使用；碎片是公域被污染的典型。,S5-T087 ; S5-T094 ; S5-T086 ; S5-071 ; S5-031
+Destructive direct-ascent ASAT test moratorium（停止破壞性直升式反衛星試射）,North America;Global,2022,United States;UNGA 77/41,國家單方面承諾不再以飛彈擊毀衛星，並在聯大形成多數決議；是以行為規範、而非武器定義推動太空軍控的例子。,S5-T171 ; S5-T172 ; S5-T147 ; S5-075
+Soft law（軟法）,Global,2007,COPUOS;IADC,不具法律拘束力的準則、宣言與行為規範；1980 年代以後天空治理的主要形式，包括碎片準則、LTS 準則、阿提米絲協定與 CBD 暫停決議。,S5-T086 ; S5-T136 ; S5-T146 ; S5-T101
+Mega-constellations（大型衛星星系）,North America;East Asia;Global,2019,ITU WRC-19,由數千到數萬顆低軌衛星組成的網路；挑戰頻譜與軌道分配、天文觀測，以及落地國的通訊主權。,S5-T137 ; S5-T189 ; S5-T208 ; S5-030 ; S5-117
+Space resources rights（太空資源權利）,North America;Europe;Middle East & North Africa;East Asia,2015,United States;Luxembourg;UAE;Japan,以國內法承認私人對開採所得的太空資源享有所有權，同時聲明不主張天體主權；支持者認為符合外太空條約，批評者認為是變相據為己有。,S5-T113 ; S5-T123 ; S5-T134 ; S5-T158 ; S5-T159
+Weather modification（天氣改造）,North America;Global,1946,Vincent Schaefer;WMO,以播雲等方式人為改變降水或天氣；和平用途至今幾乎沒有具拘束力的國際規範，跨境影響只有 UNEP 1980 年的建議。,S5-T009 ; S5-T045 ; S5-T054 ; S5-T212 ; S5-052 ; S5-053
+Environmental modification for hostile purposes（環境改變的敵對使用）,Global,1976,ENMOD,以環境改變技術作為武器；越戰的 Popeye 行動促成 ENMOD 公約加以禁止，但公約不限制和平用途。,S5-T031 ; S5-T047 ; S5-012
+Solar radiation modification（太陽輻射管理／改變，SRM）,Global,2006,Paul Crutzen;Royal Society,以平流層氣溶膠注入、海洋雲增亮等方式反射陽光來降溫；它的效果是全球性的，誰有權決定部署成為治理核心。,S5-T085 ; S5-T097 ; S5-T191 ; S5-090 ; S5-091 ; S5-092
+Non-use agreement（不使用協定）,Europe;Sub-Saharan Africa,2022,Frank Biermann;AMCEN,主張行星尺度的太陽地球工程無法公正治理，各國應禁止戶外實驗、資助、專利與部署；非洲環境部長會議與太平洋島國表態支持。,S5-T180 ; S5-T193 ; S5-T200 ; S5-048
+Free prior and informed consent in the sky（天空實驗的自由、事先、知情同意）,Arctic;Latin America & Caribbean,2021,Sámi Council;Mexico,原住民與受影響國要求在其上空進行實驗前取得同意；SCoPEx 在基律納暫停、墨西哥禁止 Make Sunsets 是代表案例。,S5-T164 ; S5-T181 ; S5-T213 ; S5-047
+Space colonialism（太空殖民主義）,Latin America & Caribbean;North America,2020,Natalie Treviño;Deondre Smiles,批判把太空當成「無主地」與「新邊疆」的論述，指出它延續殖民與定居者的邏輯，並把風險轉嫁到南方與原住民。,S5-043 ; S5-044 ; S5-045

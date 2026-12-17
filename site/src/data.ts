@@ -116,6 +116,8 @@ export interface Topic extends TopicSummary {
   siteTopics: string[];
   /** links.csv 的格式版本：2＝有 mechanism_2 欄（mutual 只用於互相影響）；1＝第一版；0＝沒有 links.csv */
   linksVersion: number;
+  /** 統計表的來源說明檔（data/sources-stats.md 或 data/README.md） */
+  statsDoc: string;
   /** data/links-caveats.md：short＝一句話版本，detail＝詳細說明（Markdown） */
   linksCaveats: { short: string; detail: string } | null;
   /** 網站依 country 推導的事件內負擔轉嫁 */

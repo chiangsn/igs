@@ -30,7 +30,7 @@
 - meta 交接：根目錄的 `meta-S0_handoff.md`（meta 只新增列，S0 只填「處理狀態」；目前尚未建立）
 - RA 準則：根目錄的 `instruction.md`（有 RA 時；目前沒有）
 - 檢查等級：視覺化網站第 3 級；主題資料（S1–S4，含 S2 的統計摘要腳本）第 3 級，內容查證照「主題 session 工作守則」；目前沒有第 1、2 級的部分（依 meta 標準第 8 節）。網站若加入登入或學生資料，改為第 1 級；`links.csv` 等編碼結果若要寫進論文，該分析改為第 2 級
-- 收工：使用者說「收工」時，照 meta 標準第 9 節更新狀態摘要、decisions（本專案為 `REGISTRY.md` 的決策紀錄）、待辦，三行回報
+- 收工：只有 S0 要收工。使用者在 S0 說「收工」時，S0 先讀有更新的 REPORT，再更新狀態摘要、decisions、待辦，用三行回報。工作 session 不用等收工：每做完一段就自己更新 REPORT.md，不改 S0 的檔案（meta 標準第 9 節，2026-12-10 版）。本專案的 REPORT.md 是各 session 資料夾裡的 `STATUS.md`，decisions 是 `REGISTRY.md` 的決策紀錄
 
 ## 主題資料夾的標準輸出（`topics/<編號-slug>/`）
 
@@ -64,7 +64,7 @@ id,title,authors,year,type,language,level,source,url,access,summary,tags
 - `id`：`<主題編號>-T<流水號>`，例如 `S1-T042`
 - `region` 只能用以下固定分類：East Asia / Southeast Asia / South Asia / Middle East & North Africa / Sub-Saharan Africa / Europe / North America / Latin America & Caribbean / Oceania & Pacific / Arctic / Global
 - 可在 `linked_ids` 引用其他主題的 id，避免重複蒐集
-- `country`：多國時以 `;` 分隔，**受影響地在前，外部的主要行動者（企業母國、援助國、宗主國、出兵國）在後**，例如 Koko 寫 `Nigeria; Italy`。網站依這個順序推導事件內的負擔轉嫁（2026-11-27 新增）
+- `country`：多國時以 `;` 分隔，**受影響地在前，外部的主要行動者（企業母國、援助國、宗主國、出兵國）在後**，例如 Koko 寫 `Nigeria; Italy`。兩方對等時依 `actors` 的順序；國際組織不寫進 `country`，寫在 `actors`。網站依這個順序推導事件內的負擔轉嫁（2026-11-27 新增）
 - `type` 只能用：movement / disaster / lawsuit / policy / treaty / conference / publication / war / institution / program / technology / other（後五項為 2026-11-26 新增，SZ 的驗證清單需同步）
 - `id` 一旦發出就不重新編號，新增的一律接在檔尾
 
@@ -75,6 +75,7 @@ id,title,authors,year,type,language,level,source,url,access,summary,tags
 - `flow`（可以填多個，以 `;` 分隔，第一個是主要的流動）：people / capital / technology / material / media / ideas
 - `mechanism`（只能填一個）：diffusion / burden_shifting / imposition / template / translation / contestation / evasion / commodity_chain / boomerang / scale_up / colonial / geopolitical / litigation / memory（contestation、evasion 為 2026-11-27 第二版新增，SZ 的驗證清單需同步）
 - `mechanism_2`：選填，另一個也成立的機制，最多一個，用同一份清單
+- 同國判斷：兩端 `country` 集合完全相同才算同國；例外是兩端都是多國、而且一端是區域條約或機構（見 `link-typology.md` 第 2 節）
 - `direction`：forward / mutual（mutual 只用於互相影響）
 - 標完後另寫 `data/links-caveats.md`（使用限制說明），格式照 S1
 - 定義、判斷原則與例子見根目錄的 `link-typology.md`，標記前必讀
@@ -91,7 +92,7 @@ id,title,authors,year,type,language,level,source,url,access,summary,tags
 - **實際搜尋，不憑記憶**：每筆事件和書目都要透過搜尋找到來源，不能只靠模型既有知識再檢查連結是否有效。
 - **來源層級**：Wikipedia 只當線索。每筆事件至少要有一個非 Wikipedia 來源（學術出版、官方文件、資料庫、可信新聞），做不到就標「待查證」。
 - **可重做的查證**：期刊論文用 Crossref 比對 DOI，英文書用 Open Library 或 WorldCat 比對，網址用 HTTP 請求確認。中文書可以用書店產品頁（三民、博客來）核對，書名、作者、出版社、ISBN 都相符才算通過；日文書可以用國立國會圖書館（NDL）或 CiNii 核對。在 `STATUS.md` 寫清楚用了什麼方法、查了幾筆、結果如何。
-- **中文與台灣文獻**：`readings.csv` 中 `language=zh` 至少佔 15%。線上無法核對的中文書目，列在 `STATUS.md` 的「需人工核對（國圖／華藝）」清單，不要放進 `readings.csv`。
+- **中文與台灣文獻**：線上無法核對的中文書目，列在 `STATUS.md` 的「需人工核對（國圖／華藝）」清單，不要放進 `readings.csv`。
 - **跨主題連結**：可以在 `linked_ids` 引用已存在的其他主題 id（例如 `S1-T042`）。其他主題還沒有資料時，把建議的連結寫在 `STATUS.md`。
 - **不做 git**：只寫檔案，commit 和 push 由 SZ 負責。
 

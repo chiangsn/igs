@@ -1,0 +1,8 @@
+event_zh,kind,country,event_date,satcat_name,debris_cataloged,debris_on_orbit,as_of
+1985 美國 ASM-135 擊毀 Solwind P78-1,ASAT test,United States,1985-09-13,SOLWIND DEB,284,0,2026-12-17
+俄羅斯擊毀 Kosmos 1408（1982 年發射的失效衛星）,ASAT test,Russia,2021-11-15,COSMOS 1408 DEB,1806,3,2026-12-17
+中國擊毀風雲一號 C,ASAT test,China,2007-01-11,FENGYUN 1C DEB,3532,2307,2026-12-17
+美國 Burnt Frost 擊毀 USA 193,ASAT test,United States,2008-02-21,USA 193 DEB,174,0,2026-12-17
+Iridium 33 與 Kosmos 2251 碰撞（Iridium 33 碎片）,collision,United States; Russia,2009-02-10,IRIDIUM 33 DEB,656,115,2026-12-17
+Iridium 33 與 Kosmos 2251 碰撞（Kosmos 2251 碎片）,collision,Russia; United States,2009-02-10,COSMOS 2251 DEB,1714,604,2026-12-17
+印度 Mission Shakti 擊毀 Microsat-R,ASAT test,India,2019-03-27,MICROSAT-R DEB,129,0,2026-12-17

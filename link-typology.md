@@ -2,6 +2,7 @@
 
 > S0 撰寫，2026-11-27。使用者決定採用。所有主題 session 標記跨國連結時照這份做。
 > 2026-11-27 第二版：依 S1 試標與全面標記的回報修訂，修訂經使用者決定。重點是新增 `mechanism_2` 欄位、`evasion` 和 `contestation` 兩種機制，並補上收錄範圍、`country` 寫法和判斷原則。
+> 2026-11-28 第二版補充：依 S2、S4 的標記回報補充，經使用者決定。重點是放寬 contestation、evasion 包括軟法、同國判斷的寫法與例外、組織孵化與運動之間的反制。修訂理由見 `link-typology-revisions.md` 第 15–29 項。
 > 理論依據：Appadurai 的 scapes、世界體系與生態不平等交換、McMichael 的 globalization project、世界社會理論、glocalization 與 vernacularization、全球商品鏈、Keck & Sikkink 的 boomerang pattern、後殖民研究、Rothberg 的 multidirectional memory。
 
 ## 1. 為什麼需要
@@ -24,6 +25,10 @@
 
 - **同一國家內的前後發展**，例如同一案件的上訴。留在 `linked_ids`。
 - **兩端都是 `Global` 的連結**，例如斯德哥爾摩會議 → 里約會議。全球層次內部的制度沿革留在 `linked_ids`。
+
+**同國的判斷**：兩端的 `country` 集合**完全相同**才算同國；有重疊、但不完全相同，仍算跨國。例如事件移到國際法庭審理，兩端都有當事國，但法庭端多了法院所在地，算跨國。
+
+**同國的例外**：兩端的 `country` 相同，但都列了多個國家，而且一端是區域條約或區域機構，可以收，並在 `note_zh` 註明。例如 1997 年東南亞霾害（印尼、馬來西亞、新加坡）→ 東協霾害協定。
 - **比較案例**：兩事件只是同類型、可以拿來比較，彼此沒有人、物、錢、觀念的流動，例如茅茅起義和霧社事件。比較關係留在 `linked_ids`，不新增「比較」機制。
 - **只是同時並存、沒有互相影響的事件**，也算比較案例。
 - **跨主題重複收錄的同一事件**，例如諾魯磷礦同時是 S1-T200 和 S3-T229。改在雙方的 `linked_ids` 互相引用，並在各自的 `data/README.md` 列出「與其他主題重複的事件」。
@@ -36,6 +41,9 @@
 
 - **受影響地在前，外部的主要行動者在後**，以 `;` 分隔。外部的主要行動者包括企業母國、援助國、宗主國、出兵國。例如 Koko 寫 `Nigeria; Italy`，蘇聯援建的亞斯文高壩寫 `Egypt; Soviet Union`。
 - **跨國組織或聯盟**寫出主要的創始國或所在國；太多時寫最主要的幾個，並在 `actors` 說明。
+- **兩方對等、分不出外部行動者的**，例如兩國交戰，依 `actors` 的順序，並在 `data/README.md` 寫明「這個順序不代表誰是侵略者或受害者」。
+- **國際法庭案件**：受影響地 → 當事國 → 法庭所在地，例如甘比亞訴緬甸寫 `Myanmar; Gambia; Netherlands`。
+- **多邊機構**（IMF、世界銀行、聯合國機構）不是國家，不寫進 `country`，寫在 `actors`。它們主導的強加關係，用連結表達：起點是代表該機構行動的事件，例如某項條件貸款。時間軸沒有這類事件時，可以新增。
 - **邊界案例**在連結的 `note_zh` 註明。
 
 ## 4. 欄位
@@ -52,7 +60,7 @@ id,from_id,to_id,flow,mechanism,mechanism_2,direction,note_zh,sources
 | `mechanism` | 怎麼連起來的，見第 6 節。**只能填一個**，選最主要的 |
 | `mechanism_2` | 選填。另一個也成立的機制，最多一個，不能和 `mechanism` 相同。沒有就留空 |
 | `direction` | `forward`（從 from 到 to）或 `mutual`（互相影響，見第 7 節第 6 點） |
-| `note_zh` | 一到兩句說明這條連結是怎麼發生的 |
+| `note_zh` | 一到兩句說明這條連結是怎麼發生的。事件以成立年份記錄、連結指的是後來的發展時，寫明是哪一年的發展 |
 | `sources` | 至少一個能支持「這兩件事有關聯」的來源，不能只引用兩個事件各自的來源。只是推論、找不到來源的，標「待查證」 |
 
 ## 5. `flow`：流動的是什麼
@@ -70,6 +78,8 @@ id,from_id,to_id,flow,mechanism,mechanism_2,direction,note_zh,sources
 
 **ideas 要節制。**只有明確的觀念、規範或框架跨國移動時才標，例如某項原則、某個法律概念、某種診斷框架。不能因為兩件事「有影響」就標 ideas。S1 試標時 85 條中有 55 條含 ideas，區辨力很低。
 
+**`litigation` 的 flow**：有證人、受害者跨國出庭，或證物、樣本跨國移動時，照實標 `people`、`material`；否則標 `ideas`。各主題在 `links-caveats.md` 註明 litigation 的連結多半只有 ideas。
+
 ## 6. `mechanism`：怎麼連起來的
 
 | 值 | 中文 | 判斷方式 | 例子 |
@@ -77,10 +87,10 @@ id,from_id,to_id,flow,mechanism,mechanism_2,direction,note_zh,sources
 | `diffusion` | 傳播與學習 | 行動者之間互相啟發、模仿，屬於水平的連結，沒有上對下的權力關係 | Chipko 影響其他森林運動 |
 | `burden_shifting` | 負擔轉嫁 | 污染、風險、廢棄物、危險產業從較有權力的一方移到較弱勢的一方 | Koko 毒廢棄物事件；RCA 移到台灣 |
 | `imposition` | 強加與條件 | 國際機構或強國以援助、貸款、制裁為條件，要求對方採用某種規則 | 結構調整 → 北非麵包暴動 |
-| `template` | 模板採納 | 照著一套既有的制度模式建立制度，重點是「照抄」，不是同儕之間的互相學習 | 斯德哥爾摩會議後，各國成立環境部會；Escazú 照 Aarhus |
+| `template` | 模板採納 | 照著一套既有的制度模式建立制度，重點是「照抄」，不是同儕之間的互相學習；也包括國際機構催生、以其為模式建立的機構 | 斯德哥爾摩會議後，各國成立環境部會；Escazú 照 Aarhus；ECAFE → 湄公河委員會 |
 | `translation` | 在地轉譯 | 接受全球框架，但進入某地時被改寫、挪用，產生新的意義 | 台灣自訂 T-SDGs |
-| `contestation` | 反制與另立框架 | 在地或跨國行動者拒絕某個全球規範、會議或制度，另立一套框架或議程來對抗它 | 哥本哈根會議失敗 → 玻利維亞 Tiquipaya 人民氣候大會 |
-| `evasion` | 規避與違規 | 事件鑽了全球規範的漏洞，或違反它；全球規範已經存在，卻沒有被遵守 | 電子廢棄物利用巴塞爾公約的漏洞流入迦納 Agbogbloshie |
+| `contestation` | 反制與另立框架 | 公開拒絕、退出、拒絕加入某個全球規範、會議或制度，或另立一套框架來對抗它 | 哥本哈根會議失敗 → 玻利維亞 Tiquipaya 人民氣候大會；2025 年五國退出渥太華公約；印度不加入 NPT |
+| `evasion` | 規避與違規 | 事件鑽了全球規範的漏洞，或違反它；全球規範已經存在，卻沒有被遵守。全球規範包括軟法（宣言、原則、行動綱領），軟法要在 `note_zh` 註明不具拘束力 | 電子廢棄物利用巴塞爾公約的漏洞流入迦納 Agbogbloshie；德黑蘭宣言 → 印度強制絕育 |
 | `commodity_chain` | 商品鏈與跨國企業 | 兩個事件透過同一條供應鏈或同一家企業相連 | 橙劑與化學公司；剛果鈷礦與電子產品 |
 | `boomerang` | 串連與迴力鏢 | 在地行動者繞過本國政府，透過跨國網絡或盟友回頭施壓；也包括跨國聲援 | Ogoni 運動；La Via Campesina |
 | `scale_up` | 由地方到全球 | 地方事件推動了國際規範、公約或制度的建立 | Bhopal、Koko → 巴塞爾公約 |
@@ -102,7 +112,12 @@ id,from_id,to_id,flow,mechanism,mechanism_2,direction,note_zh,sources
    - 拒絕全球規範、另立框架：`contestation`；
    - 規範已經存在，卻被鑽漏洞或違反：`evasion`。
    - `evasion` 和 `burden_shifting` 常同時成立，例如廢棄物鑽漏洞流向南方：連結的另一端是全球規範時，`mechanism` 標 `evasion`，`mechanism_2` 標 `burden_shifting`。
-5. **`translation` 和 `contestation` 的分辨**：接受全球框架、再改寫成在地版本，標 `translation`；拒絕它、另立一套，標 `contestation`。
+5. **`translation` 和 `contestation` 的分辨**：接受全球框架、再改寫成在地版本，標 `translation`；拒絕它、退出它或另立一套，標 `contestation`。
+   - **`contestation` 和 `evasion` 的分界**：公開表明不受約束，例如合法退約、不加入，是 `contestation`；名義上受約束，卻違反或鑽漏洞，是 `evasion`。先加入、後退出，而且退約效力有爭議的（例如北韓與 NPT），`mechanism` 標 `evasion`，`mechanism_2` 標 `contestation`。
+   - **`contestation` 的一端必須是被拒絕的規範。**兩端都是反制者，例如第三世界網絡 → 西雅圖反 WTO，連結是運動之間的關係，依實際情形標 `diffusion` 或 `boomerang`，`mechanism_2` 可以填 `contestation`。
+   - **`template` 和 `translation` 常同時成立**，例如各國的 SDGs 制度：設立同樣的制度是 `template`，改寫內容是 `translation`，另一個填 `mechanism_2`。
+   - **地方 → 全球 → 強加**，例如拉美債務危機 → 華盛頓共識 → 各國結構調整：前一段標 `scale_up`，`mechanism_2` 可以填 `imposition`；強加到各國的那一段另建一條連結，標 `imposition`。
+   - **國際法庭的連結**：事件 → 審理它的國際法庭，標 `litigation`；法庭 → 後來建立的新制度（例如前南法庭 → 羅馬規約），標 `scale_up`。
 6. **方向**：
    - 有清楚的先後和影響方向，填 `forward`，`from_id` 填源頭；
    - 互相影響，包括共同行動、互相聲援，填 `mutual`；
@@ -133,6 +148,7 @@ id,from_id,to_id,flow,mechanism,mechanism_2,direction,note_zh,sources
 - **區域泳道弧線圖**：可以依 `mechanism` 篩選。
 - **斷裂圖**（Appadurai 的 disjuncture）：區域 × 分期的小圖，每一格顯示各種 `flow` 的連結數量或比重。
 - **次要機制**：依 `mechanism` 篩選時，可以選擇是否包含 `mechanism_2`。
-- **事件內的負擔轉嫁**：依 `country` 推導，規則見 `site/README.md`。
+- **事件內的推導**：依 `country` 推導，規則見 `site/README.md`。S1 推導「負擔轉嫁」；S2 只對 `type=war` 的事件推導「外部介入」（外部行動者 → 受影響地），不稱為負擔轉嫁；S3、S4 不推導，除非之後另行決定。
+- **詳情要顯示 `note_zh`**：事件年份和連結指的年份不一致時，說明寫在這裡。
 - **南南、南北的分類**：由網站設定，並在頁面上說明分類依據。
 - **使用限制**：讀取各主題的 `data/links-caveats.md`。

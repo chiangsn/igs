@@ -386,11 +386,13 @@ function readStats(code, dir, specs) {
     if (missing.length) { warn(code, where, `\`${s.file}\` 缺少欄位：${missing.join(', ')}`); continue; }
     const filtered = rows.filter((r) => Object.entries(s.where ?? {}).every(([k, v]) => r[k] === v));
     const num = (v) => (v === '' || v === undefined || Number.isNaN(Number(v)) ? null : Number(v));
-    const data = filtered.map((r) => Object.fromEntries(cols.map((c) => {
+    let data = filtered.map((r) => Object.fromEntries(cols.map((c) => {
       const keepText = c === s.category || (s.extra ?? []).some((x) => x.col === c && !x.suffix);
       return [c, keepText ? r[c] : num(r[c])];
     })));
-    const { file, where: _w, ...spec } = s;
+    // 排名圖：依 value 由大到小排序，只取前 top 筆（例如 S5 的各擁有者在軌物體前十名）
+    if (s.top) data = data.sort((a, b) => (b[s.value] ?? 0) - (a[s.value] ?? 0)).slice(0, s.top);
+    const { file, where: _w, top: _t, ...spec } = s;
     out.push({ ...spec, file, data });
   }
   return out;
@@ -559,6 +561,8 @@ function buildTopic(folder, registry, config) {
   }
 
   return { code, folder, name, status: reg?.status ?? '', periods, events, readings, concepts, documents, docs, config: cfg, charts: stats, linksCaveats, derived,
+    // 統計表的來源說明檔：有 data/sources-stats.md 就指向它（S2），否則指向 data/README.md（S5）
+    statsDoc: fs.existsSync(path.join(dir, 'data', 'sources-stats.md')) ? 'data/sources-stats.md' : 'data/README.md',
     linksRaw, linksVersion, has: { timeline: !!tl, readings: !!rd, concepts: !!cc, documents: !!dc, links: !!lk } };
 }
 

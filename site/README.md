@@ -142,10 +142,11 @@ npm run data       # 只重跑資料管線（更新 public/data/ 與 data-report
 | `category`、`value` | `bar` 的類別欄與數值欄；`columns` 用 `value` |
 | `extra` | 滑過時多顯示的欄位：`{ "col", "label", "suffix" }` |
 | `where` | 只取符合條件的列，例如 `{ "period": "end-year" }` |
+| `top` | `bar` 用：依 `value` 由大到小排序，只取前 N 筆（例如 S5 的在軌物體前十名） |
 | `unit`、`format` | 單位文字；`format: "wan"` 以萬／億顯示人數 |
 | `note`、`source`、`url`、`license` | 圖下方的說明、資料來源與授權。**必填**，照主題 `data/sources-stats.md` 寫，授權未核實就照實寫「待查證」 |
 
-統計 CSV 應是主題 session 整理好的小型摘要（不是原始資料庫）。網站只把設定用到的欄位放進 JSON。
+統計 CSV 應是主題 session 整理好的小型摘要（不是原始資料庫）。網站只把設定用到的欄位放進 JSON。統計頁上方的說明會指向主題的 `data/sources-stats.md`（S2）；沒有這個檔時改指向 `data/README.md`（S5 把來源與定義寫在那裡）。
 
 ### `conceptGroups`：概念分組
 
@@ -171,6 +172,30 @@ npm run data       # 只重跑資料管線（更新 public/data/ 與 data-report
   ]
 }
 ```
+
+### 範例：S5 的設定
+
+```json
+"S5": {
+  "thesis": { "view": "issues", "label": "三種作為", "claim": "天空到底是國家的主權範圍，還是全球公共財？…",
+              "note": "分組直接取自 timeline 的 issue 第一個標籤…", "compare": [], "groupTrend": true, "groupRegion": true },
+  "issueGroups": [
+    { "key": "passage", "label": "穿越與佔用", "keywords": ["passage"] },
+    { "key": "observation", "label": "從上方觀看與傳輸", "keywords": ["observation"] },
+    { "key": "modification", "label": "改造天空本身", "keywords": ["modification"] }
+  ],
+  "networkNote": "…",
+  "overviewStats": ["payloads-owner", "objects-owner"],
+  "stats": [
+    { "id": "payloads-owner", "kind": "stacked", "file": "data/payloads-by-year.csv", "x": "year", "series": [ … ] },
+    { "id": "payloads-constellations", "kind": "line", "file": "data/payloads-by-year.csv", "x": "year", "series": [ … ] },
+    { "id": "objects-owner", "kind": "bar", "file": "data/space-objects-by-owner.csv", "category": "owner_name", "value": "total_on_orbit", "top": 10 },
+    { "id": "debris-events", "kind": "bar", "file": "data/debris-events.csv", "category": "event_zh", "value": "debris_cataloged" }
+  ]
+}
+```
+
+S5 的三種作為直接寫在 `issue` 的第一個標籤，所以每組只放一個關鍵字；不設 `derivedBurden`（不推導）。
 
 ### 範例：S4 的設定
 
