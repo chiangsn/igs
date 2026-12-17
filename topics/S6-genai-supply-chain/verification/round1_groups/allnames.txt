@@ -1,0 +1,247 @@
+G1-001 1954 mate China 白雲鄂博礦與包頭尾礦湖 (Bayan Obo mine and Baotou tailings lake)
+G1-002 1952 mate United States 美國 Mountain Pass 稀土礦的興衰 (Rise and fall of Mountain Pass rare
+G1-003 2021 mate Myanmar; China 緬甸克欽邦重稀土開採擴張 (Heavy rare earth mining boom in Kachin State, 
+G1-004 2025 mate United States 美國國防部入股 MP Materials 並設稀土價格下限 (US DoD equity stake and price
+G1-005 2025 gove Democratic Republic of th 剛果民主共和國鈷出口禁令與配額制 (DRC cobalt export ban and quota system)
+G1-006 2023 mate Panama; Canada 巴拿馬 Cobre Panamá 銅礦合約違憲與停產 (Cobre Panamá copper mine ruled u
+G1-007 2015 mate Indonesia 印尼邦加勿里洞非法錫礦與 PT Timah 貪腐案 (Illegal tin mining and PT Timah c
+G1-008 2010 gove Democratic Republic of th 美國陶德-法蘭克法第 1502 條衝突礦產揭露規則 (Dodd-Frank Section 1502 conflict 
+G1-009 2010 gove Japan; China 中日釣魚台撞船事件後稀土對日出貨中斷 (China's rare earth shipment halt to Japa
+G1-010 2012 gove China; United States; Jap WTO 中國稀土、鎢、鉬出口限制案 (WTO dispute on China's rare earth, tungst
+G1-011 2023 gove China 中國對鎵、鍺實施出口管制 (China's export controls on gallium and germani
+G1-012 2024 gove United States; China 中國原則上禁止鎵、鍺、銻、超硬材料出口美國 (China bans gallium, germanium and ant
+G1-013 2025 gove United States; China 中國 2025 年 4 月中重稀土出口管制 (China's April 2025 export controls on
+G1-014 2025 gove United States; China 中國 2025 年 10 月擴大稀土管制與「0.1% 規則」及其暫停 (China's October 2025 rar
+G1-015 2025 mate Malaysia; Australia Lynas 在馬來西亞產出中國以外首批分離重稀土 (Lynas produces first separated hea
+G1-016 2021 mate China; United States 新疆多晶矽與強迫勞動進口禁令 (Xinjiang polysilicon and US forced labor imp
+G1-017 2022 mate Ukraine; Russia 俄烏戰爭使烏克蘭半導體級氖氣停產 (Russia's invasion halts Ukrainian semicond
+G1-018 2024 mate United States 颶風 Helene 使 Spruce Pine 高純石英停產 (Hurricane Helene halts Spruc
+G1-019 2026 mate Qatar; South Korea; Iran 伊朗攻擊卡達 Ras Laffan 造成氦氣斷供 (Iranian strikes on Ras Laffan disr
+G1-020 2019 gove South Korea; Japan 日本對韓國半導體材料出口管制 (Japan's export controls on semiconductor mat
+G1-021 2023 mate Japan 日本官方基金收購光阻大廠 JSR (State-backed JIC takes over photoresist ma
+G1-022 2025 mate United States; Taiwan 環球晶德州謝爾曼 12 吋晶圓廠開幕 (GlobalWafers opens 300mm wafer plant in 
+G1-023 2026 mate Japan AI 需求造成味之素 ABF 載板材料短缺與漲價 (AI demand tightens Ajinomoto ABF f
+G1-024 2013 equi United States; Netherland ASML 收購光源廠 Cymer (ASML completes acquisition of Cymer)
+G1-025 2016 equi Germany; Netherlands ASML 入股蔡司 SMT 與 EUV 光學獨家供應 (ASML stake in Carl Zeiss SMT and
+G1-026 2024 equi United States; Netherland 英特爾裝機首台商用 High-NA EUV 曝光機 (Intel installs first commercial H
+G1-027 2024 gove China; Netherlands 荷蘭擴大 ASML 浸潤式 DUV 出口許可 (Netherlands expands export licensing
+G1-028 2023 gove China; Japan 日本管制 23 項半導體製造設備出口 (Japan restricts exports of 23 types of c
+G1-029 2024 equi China 中國 2024 年設備採購 496 億美元創新高 (China's record US$49.6 billion chi
+G1-030 2024 gove China; United States 美國 2024 年 12 月管制 24 類設備與 HBM (US December 2024 controls on 2
+G1-031 2026 equi Malaysia; United States MKS 檳城超級中心工廠開幕 (MKS opens Supercenter Factory in Penang)
+G1-032 2025 equi Singapore; Vietnam; Malay ASML 供應商群聚移往東南亞 (ASML's suppliers expand en masse to Southea
+G1-033 2022 equi China; United States 上海微電子列入美國實體清單與 28 奈米曝光機計畫 (SMEE added to US Entity List and 
+G1-034 2024 equi China 北方華創躋身全球前六大設備商 (Naura becomes world's sixth-largest chip equ
+G1-035 2020 chip Switzerland; United State RISC-V 基金會遷往瑞士 (RISC-V Foundation relocates to Switzerland)
+G1-036 2020 chip United Kingdom; Japan; Un NVIDIA 收購 Arm 案告吹 (NVIDIA's acquisition of Arm collapses)
+G1-037 2025 gove China; United States 美國限制並解除對中國 EDA 軟體出口 (US restricts, then lifts, EDA software 
+G1-038 2025 gove China; United States 美國要求 NVIDIA H20 出口中國需許可 (US requires license for NVIDIA H20 
+G1-039 2025 gove China; United States 中國勸阻企業採購 NVIDIA 晶片並進行反壟斷調查 (China discourages purchases of N
+G1-040 2025 chip China 華為公布昇騰晶片三年路線圖與超節點 (Huawei unveils Ascend roadmap and Atlas S
+G1-041 2025 chip United States Google 第七代 TPU Ironwood 與雲端自研晶片潮 (Google's Ironwood TPU and 
+G1-042 2024 chip Taiwan; United States 世芯 2024 年營收創新高、北美 AI 客戶占 86% (Alchip's record 2024 revenue d
+G1-043 2006 chip United States NVIDIA 推出 CUDA 平台 (NVIDIA introduces CUDA)
+G1-044 2025 chip China 華為開源昇騰 CANN 軟體堆疊 (Huawei open-sources its CANN software stac
+G1-045 2024 chip United States; Taiwan 台積電亞利桑那廠量產與投資擴至 1,650 億美元 (TSMC Arizona begins volume produc
+G1-046 2024 chip Japan; Taiwan 台積電熊本 JASM 開幕與地下水爭議 (TSMC's JASM fab in Kumamoto opens amid 
+G1-047 2024 chip Germany; Taiwan 台積電德勒斯登 ESMC 動土 (ESMC breaks ground in Dresden)
+G1-048 2025 chip Japan Rapidus 北海道千歲 2 奈米試產 (Rapidus begins 2nm prototyping in Chit
+G1-049 2023 chip China 華為 Mate 60 Pro 採用中芯 7 奈米麒麟 9000S (Huawei Mate 60 Pro uses SM
+G1-050 2024 chip South Korea SK 海力士量產 HBM3E 並主導 HBM 市場 (SK hynix begins HBM3E volume prod
+G1-051 2026 chip Japan; United States 美光廣島 DRAM／HBM 廠擴建動土 (Micron breaks ground on Hiroshima fab e
+G1-052 2025 chip China 長鑫存儲 DRAM 市占上升與 HBM3E 送樣 (CXMT gains DRAM share and samples 
+G1-053 2024 chip United States; South Kore SK 海力士印第安納 HBM 封裝廠與土地重劃訴訟 (SK hynix Indiana HBM packaging pl
+G1-054 2024 chip Taiwan 台積電 CoWoS 產能倍增仍供不應求 (TSMC doubles CoWoS capacity amid AI sho
+G1-055 2023 chip Vietnam; United States Amkor 越南北寧封測廠開幕 (Amkor opens Bac Ninh packaging plant in Vie
+G1-056 2025 chip Malaysia; Taiwan; United  日月光收購亞德諾檳城廠 (ASE acquires Analog Devices' Penang plant)
+G1-057 2024 chip Malaysia; United States 英特爾檳城先進封裝廠暫停後重啟 (Intel's Penang advanced packaging plant pau
+G2-001 2024 hard Mexico; Taiwan 鴻海墨西哥瓜達拉哈拉 GB200 伺服器廠 (Foxconn GB200 superchip plant in Guad
+G2-002 2025 hard United States; Taiwan Nvidia 在德州製造 AI 超級電腦（鴻海休士頓、緯創沃斯堡）(Nvidia AI supercomputer ma
+G2-003 2023 hard Taiwan 台灣代工廠主導 AI 伺服器組裝 (Taiwanese ODMs dominate AI server assembly
+G2-004 2024 hard Thailand; Vietnam; Taiwan 台灣伺服器廠擴產東南亞（廣達泰國、鴻海越南）(Taiwanese server makers expand in Sou
+G2-005 2023 hard Malaysia; United States 美超微馬來西亞柔佛廠 (Supermicro Malaysia manufacturing campus)
+G2-006 2022 hard Thailand; China; Taiwan 泰國印刷電路板投資潮 (Thailand PCB investment boom)
+G2-007 2024 hard Thailand; Taiwan 台達泰國轉向 AI 資料中心電源與液冷 (Delta Electronics Thailand pivots to AI
+G2-008 2024 hard United States Vertiv 與 Nvidia 推出 GB200 NVL72 電力與液冷參考設計 (Vertiv–Nvidia GB20
+G2-009 2023 hard China; Thailand; United S 中際旭創 800G 光模組與泰國設廠 (Innolight 800G optical transceivers and 
+G2-010 2025 hard United States; Taiwan Nvidia 發表共同封裝光學（矽光子）交換器 (Nvidia Spectrum-X / Quantum-X Photo
+G2-011 1988 hard United States; United Kin 第一條跨洋光纖海纜 TAT-8 (TAT-8, first transoceanic fiber-optic cable
+G2-012 2020 hard South Africa; Nigeria; Ke 2Africa 環非洲海纜 (2Africa subsea cable)
+G2-013 2019 hard China; United States 華為海洋出售給亨通，改名華海通信 HMN (Huawei Marine sold to Hengtong, rename
+G2-014 2020 hard Singapore; France; China; SEA-ME-WE 6 海纜合約從 HMN 轉給 SubCom (SEA-ME-WE 6 contract flippe
+G2-015 2024 hard Yemen 紅海海纜被貨輪錨拖斷 (Red Sea cables severed by Rubymar anchor)
+G2-016 2025 hard India; Brazil; South Afri Meta Waterworth 五大洲海纜計畫 (Meta Project Waterworth)
+G2-017 2025 hard Singapore; Malaysia; Chin 新加坡伺服器詐欺案（疑含 Nvidia 晶片）(Singapore server fraud case linked t
+G2-018 2025 gove Malaysia; United States 馬來西亞對美國 AI 晶片實施戰略貿易許可 (Malaysia requires permits for US-orig
+G2-019 2025 hard United States; China; Mal 美國司法部 GPU 走私起訴與「守門人行動」(US DOJ GPU smuggling cases and Operat
+G2-020 1992 data United States MAE-East 交換點與北維吉尼亞「資料中心走廊」起源 (MAE-East and the origins of Da
+G2-021 2021 data Malaysia; Singapore 柔佛資料中心熱潮 (Johor data center boom)
+G2-022 2020 data Mexico; United States 墨西哥克雷塔羅資料中心聚落 (Querétaro data center cluster)
+G2-023 2024 data Spain; United States AWS 在西班牙亞拉岡投資 157 億歐元 (AWS €15.7bn data center investment in
+G2-024 2025 data India; United States Google 在印度維沙卡帕特南建 AI 樞紐 (Google $15bn AI hub in Visakhapatna
+G2-025 2024 data Kenya; United Arab Emirat 微軟與 G42 在肯亞建地熱資料中心 (Microsoft–G42 geothermal data center in 
+G2-026 2023 data United States 變壓器與開關設備短缺 (Transformer and switchgear shortage)
+G2-027 2023 data United States 維吉尼亞資料中心柴油備用發電機 (Diesel backup generators at Virginia data c
+G2-028 2024 data United States xAI 曼非斯 Colossus 燃氣渦輪爭議 (xAI Colossus gas turbines, Memphis)
+G2-029 2023 data United States 威廉王子郡數位門戶案重劃被判無效 (Prince William Digital Gateway rezoning vo
+G2-030 2025 data United States 土桑市議會否決 Project Blue 資料中心 (Tucson rejects Project Blue data 
+G2-031 2026 data Malaysia 柔佛 Gelang Patah 居民抗議資料中心 (Gelang Patah residents protest dat
+G2-032 2021 data China 東數西算工程 (Eastern Data, Western Computing)
+G2-033 2025 data United Arab Emirates; Uni 阿聯 Stargate UAE 與 5GW 美阿 AI 園區 (Stargate UAE and the 5GW UAE
+G2-034 2025 data Norway; United Kingdom; U 挪威 Stargate Norway（納爾維克）(Stargate Norway near Narvik)
+G2-035 2021 ener Ireland 愛爾蘭都柏林資料中心接電暫停與 2025 新政策 (Ireland data centre grid moratoriu
+G2-036 2019 ener Singapore 新加坡暫停新資料中心與綠色試點 (Singapore data centre moratorium and green 
+G2-037 2024 ener United States Entergy 為 Meta Hyperion 新建三座燃氣電廠 (Entergy gas plants for Met
+G2-038 2025 ener  IEA《能源與 AI》報告 (IEA Energy and AI report)
+G2-039 2024 ener United States 勞倫斯柏克萊國家實驗室 2024 美國資料中心用電報告 (LBNL 2024 US Data Center Energy
+G2-040 2024 ener United States 三哩島一號機重啟供微軟（Crane 清潔能源中心）(Three Mile Island Unit 1 restart f
+G2-041 2024 ener United States Google 與 Kairos Power 小型模組化反應爐協議 (Google–Kairos Power SMR ag
+G2-042 2024 ener United States Amazon 投資 X-energy 與華盛頓州 SMR 計畫 (Amazon–X-energy–Energy Nort
+G2-043 2024 ener United States Google 2024 環境報告：排放較 2019 年增 48% (Google 2024 Environmental 
+G2-044 2024 ener United States 微軟 2024 環境報告：排放較 2020 年增 29% (Microsoft 2024 sustainability 
+G2-045 2019 ener Chile; United States 智利 Cerrillos Google 資料中心用水訴訟 (Google Cerrillos data center w
+G2-046 2023 ener Uruguay; United States 烏拉圭乾旱中的 Google 資料中心爭議 (Google data center controversy during
+G2-047 2023 ener Spain; United States 西班牙塔拉韋拉 Meta 資料中心用水爭議 (Meta data center water dispute in Tal
+G2-048 2025 capi United States 微軟 2025 財年 800 億美元 AI 資料中心支出 (Microsoft $80bn AI data center
+G2-049 2024 capi United States 四大雲端業者資本支出競賽 (Big Tech AI capex race)
+G2-050 2024 capi United Arab Emirates 阿布達比成立 AI 投資公司 MGX (Abu Dhabi launches MGX)
+G2-051 2025 capi United States; Japan; Uni Stargate 計畫宣布 (Stargate Project announced)
+G2-052 2025 capi Saudi Arabia; United Stat 沙烏地 PIF 成立 Humain (Saudi PIF launches Humain)
+G2-053 2024 capi United States CoreWeave 75 億美元債務融資 (CoreWeave $7.5bn debt financing)
+G2-054 2025 capi United States CoreWeave 在那斯達克上市 (CoreWeave IPO)
+G2-055 2025 capi United States Meta 與 Blue Owl 以 270 億美元債券融資 Hyperion (Meta–Blue Owl $27bn 
+G2-056 2024 capi United Arab Emirates; Uni 微軟 15 億美元投資 G42，G42 撤出華為設備 (Microsoft invests $1.5bn in G42 
+G2-057 2024 capi China; United States 美國對外投資審查規則生效（AI、半導體、量子）(US Outbound Investment Security Prog
+G2-058 2025 capi United States; United Ara CFIUS 放行 G42 投資 Cerebras 與對阿聯、沙烏地發 Nvidia 晶片許可 (CFIUS clears
+G3-001 2007 data United States Common Crawl 開放網頁檔案庫 (Common Crawl open web archive)
+G3-002 2023 data United States 「同意危機」：網站收緊 AI 爬取授權 (Consent in Crisis: decline of the AI da
+G3-003 2025 data United States Cloudflare 預設封鎖 AI 爬蟲並推出按次付費爬取 (Cloudflare default AI-crawle
+G3-004 2023 data United States 美聯社授權 OpenAI 使用新聞檔案 (AP–OpenAI archive licensing deal)
+G3-005 2023 data United States Shutterstock 圖庫授權 AI 訓練 (Shutterstock AI training data licen
+G3-006 2024 data United States Reddit 授權 Google 以貼文訓練 AI (Reddit–Google data licensing deal
+G3-007 2024 data United States Stack Overflow 與 OpenAI 合作引發使用者抗議 (Stack Overflow–OpenAI dea
+G3-008 2024 data United States; United Kin News Corp 與 OpenAI 多年內容授權 (News Corp–OpenAI licensing deal)
+G3-009 2024 data United Kingdom; United St 學術出版社出售論文供 AI 訓練 (Taylor & Francis and Wiley AI licensing de
+G3-010 2005 data United States 作家協會訴 Google 圖書案 (Authors Guild v. Google)
+G3-011 2023 data Denmark; United States 丹麥權利聯盟下架 Books3 盜版書資料集 (Rights Alliance takedown of Books3)
+G3-012 2024 data United States; United Kin Anthropic「巴拿馬計畫」：大量收購二手實體書拆裝掃描 (Anthropic Project Panama des
+G3-013 2026 data United States 書籍資料仲介匿名大量收購舊書供 AI 掃描 (Book data brokers sourcing print book
+G3-014 2024 data United States HarperCollins 授權非小說書目供 AI 訓練 (HarperCollins AI training lice
+G3-015 2026 data United States Nvidia 被控接洽影子圖書館 Anna's Archive (Nvidia–Anna's Archive alleg
+G3-016 2025 data United States Bartz 訴 Anthropic 案合理使用判決 (Bartz v. Anthropic summary judgme
+G3-017 2025 data United States Anthropic 15 億美元著作權和解 (Bartz v. Anthropic $1.5 billion settl
+G3-018 2025 data United States Kadrey 訴 Meta 案 (Kadrey v. Meta Platforms)
+G3-019 2023 data United States 紐約時報訴 OpenAI 與 Microsoft (New York Times v. OpenAI and Micro
+G3-020 2023 data United Kingdom; United St Getty Images 訴 Stability AI 英國判決 (Getty Images v Stability A
+G3-021 2024 data India; United States 印度 ANI 訴 OpenAI 案 (ANI Media v. OpenAI, Delhi High Court)
+G3-022 2024 data Japan 日本著作權法第 30 條之 4 與「AI 與著作權的思考方式」(Japan Copyright Act Article 
+G3-023 2019 data Belgium 歐盟數位單一市場著作權指令的文字與資料探勘例外 (EU DSM Directive text and data mini
+G3-024 2024 data China; Japan 廣州互聯網法院奧特曼案 (Ultraman AIGC copyright case, Guangzhou Interne
+G3-025 2024 data United States YouTube 字幕被用於訓練 AI (YouTube subtitles in The Pile)
+G3-026 2025 data United States 創作者出售未發布影片素材給 AI 公司 (Creators licensing unused video footage
+G3-027 2024 data United States 美國電玩配音員罷工爭取 AI 保障 (SAG-AFTRA video game strike over AI)
+G3-028 2024 data Ireland; United States Meta 以歐盟用戶公開內容訓練 AI 的暫停與恢復 (Meta EU user-data AI training pa
+G3-029 2024 data Ireland; United States 愛爾蘭 DPC 對 X 以歐盟貼文訓練 Grok 提起訴訟 (Irish DPC proceedings against
+G3-030 2024 data United States LinkedIn 未先改條款即以用戶資料訓練 AI (LinkedIn trains AI on user data b
+G3-031 2026 data United Kingdom; United St Cloudflare 收購 AI 資料授權市集 Human Native (Cloudflare acquires Hu
+G3-032 2024 data United States; France Hugging Face 開放資料集平台與 FineWeb (Hugging Face Hub datasets and
+G3-033 2019 data South Africa; Nigeria; Ke Masakhane 非洲語言自然語言處理社群 (Masakhane grassroots African NLP com
+G3-034 2024 data South Africa Lelapa AI 發布非洲語言小模型 InkubaLM (Lelapa AI InkubaLM)
+G3-035 2022 data India 印度 Bhashini 國家語言翻譯任務與 AI4Bharat 資料管理單位 (Bhashini and AI4Bhar
+G3-036 2023 data Singapore 新加坡 SEA-LION 東南亞語言模型 (AI Singapore SEA-LION)
+G3-037 2023 data United Arab Emirates; Uni 阿聯 Jais 阿拉伯語大型語言模型 (Jais Arabic LLM)
+G3-038 2023 data Taiwan; United States 台灣可信任生成式 AI 對話引擎 TAIDE (TAIDE Trustworthy AI Dialogue Engine
+G3-039 2021 data Norway 挪威國家圖書館以館藏建立語言模型 (National Library of Norway AI Lab corpora)
+G3-040 2024 data United Kingdom 「模型崩潰」研究：以 AI 生成資料遞迴訓練會劣化 (Model collapse study, Nature)
+G3-041 2025 data United States Nvidia 收購合成資料公司 Gretel (Nvidia acquires Gretel)
+G3-042 2025 data China; United States OpenAI 與 Microsoft 調查 DeepSeek 蒸餾指控 (OpenAI–DeepSeek distill
+G3-043 2026 data China; United States Anthropic 指控中國實驗室大規模蒸餾 Claude (Anthropic report on distillat
+G3-044 2008 data United States ImageNet 以群眾外包標註建立評測基準 (ImageNet crowdsourced benchmark)
+G3-045 2024 data United States FrontierMath 評測由 OpenAI 出資未揭露爭議 (FrontierMath funding disclo
+G3-046 2025 data United States Llama 4 以實驗版衝 LMArena 排行榜爭議 (Llama 4 Maverick LMArena contro
+G3-047 2018 labo Venezuela; United States; 委內瑞拉經濟崩潰下的資料標註勞動 (Venezuelan data labelers during economic c
+G3-048 2021 labo Kenya; United States OpenAI 透過 Sama 在肯亞外包有害內容標註 (Sama Kenya labeling for OpenAI)
+G3-049 2022 labo Colombia; France; China 哥倫比亞 Teleperformance 的 TikTok 內容審核員調查 (Teleperformance Colom
+G3-050 2023 labo Kenya; United States; Chi 非洲內容審核員工會在奈洛比成立 (African Content Moderators Union founded in
+G3-051 2023 labo United Kingdom Fairwork 雲端工作平台評比 (Fairwork Cloudwork Ratings)
+G3-052 2024 labo Germany; United States 資料工作者調查計畫 (Data Workers' Inquiry)
+G3-053 2024 labo Kenya; Nigeria; Pakistan; Remotasks 突然退出肯亞等國 (Remotasks shuts out workers in Kenya, Ni
+G3-054 2025 labo United States Meta 斥資 143 億美元入股 Scale AI (Meta invests in Scale AI)
+G3-055 2019 labo China 陝西清澗縣農村婦女資料標註中心 (Rural data labeling centers in Qingjian, Sh
+G3-056 2025 labo China 國家發改委推動資料標註產業與標註基地 (NDRC opinions on the data labeling indus
+G3-057 2023 labo United States Mercor 以高學歷專家按時計酬訓練模型 (Mercor expert-data marketplace)
+G3-058 2020 labo United States Surge AI：專家標註供應商的營收破十億 (Surge AI expert data labeling)
+G3-059 2022 labo China; Taiwan; United Sta 富士康鄭州 iPhone 廠工人抗議 (Foxconn Zhengzhou worker protests)
+G3-060 2024 labo Democratic Republic of th 剛果民主共和國在法比兩國對 Apple 提出刑事告訴 (DRC criminal complaints against 
+G3-061 2025 labo United States 美國對 H-1B 新申請加收 10 萬美元 (US $100,000 H-1B fee proclamation)
+G3-062 2025 labo China 中國推出吸引青年科技人才的 K 字簽證 (China K visa for young STEM talent)
+G3-063 2019 labo United States; China 中國籍頂尖 AI 研究者多數仍留美 (Carnegie tracking of Chinese-origin AI re
+G4-001 2025 mode United States 雲端基礎設施市場三強集中 (Big three hold 63% of cloud infrastructure mar
+G4-002 2023 mode United States 微軟擴大投資 OpenAI 並由 Azure 獨家供應算力 (Microsoft–OpenAI partnership 
+G4-003 2025 mode China; United States DeepSeek R1 開放權重發布與輝達股價重挫 (DeepSeek-R1 release and Nvidia se
+G4-004 2025 mode France; Netherlands ASML 領投 Mistral AI C 輪 (ASML leads Mistral AI Series C)
+G4-005 2023 mode United Arab Emirates 阿布達比 TII 開源 Falcon 40B (TII open-sources Falcon 40B)
+G4-006 2025 mode China 月之暗面開放 Kimi K2 權重 (Moonshot AI releases Kimi K2 open weights
+G4-007 2021 mode South Korea Naver HyperCLOVA 與 HyperCLOVA X 韓語大模型 (Naver HyperCLOVA / Hy
+G4-008 2023 mode United States Meta 釋出可商用的 Llama 2 (Meta releases Llama 2 for commercial us
+G4-009 2025 mode China; United States Hugging Face 模型破 200 萬、中國模型下載居首 (Hugging Face passes 2M mode
+G4-010 2025 mode China 通義千問成為衍生最多的開放模型家族 (Qwen becomes most-derived open model fami
+G4-011 2022 mode United States ChatGPT 研究預覽上線 (Launch of ChatGPT research preview)
+G4-012 2025 mode Ireland; United States Accenture 生成式 AI 訂單達 59 億美元 (Accenture GenAI bookings reach 
+G4-013 2024 mode India 印度 IndiaAI Mission 獲內閣通過 (IndiaAI Mission approved)
+G4-014 2025 mode Saudi Arabia; United Stat 沙烏地 PIF 成立 HUMAIN 並與輝達合作 (Saudi PIF launches HUMAIN with Nvi
+G4-015 2024 mode Czechia; Lithuania; Nethe 歐盟 AI 工廠與 AI 超級工廠計畫 (EU AI Factories and AI Gigafactories)
+G4-016 2024 mode Japan 日本經產省 GENIAC 生成式 AI 加速計畫 (METI GENIAC program)
+G4-017 2023 mode Taiwan; United States 台灣 TAIDE 可信任生成式 AI 對話引擎 (Taiwan TAIDE model)
+G4-018 2023 mode China 中國《生成式人工智慧服務管理暫行辦法》施行 (China's Interim Measures for Generati
+G4-019 2024 mode China 中國生成式 AI 服務備案累計 302 款 (302 generative AI services filed with
+G4-020 2025 cons United States ChatGPT 每週活躍用戶達 8 億 (ChatGPT reaches 800M weekly users)
+G4-021 2025 cons China 字節跳動豆包日活破億 (ByteDance Doubao exceeds 100M DAU)
+G4-022 2025 cons United Arab Emirates; Sin 微軟 AI 擴散報告：南北差距擴大 (Microsoft AI Diffusion Report: widening N
+G4-023 2025 cons Israel; Singapore; India; Anthropic 經濟指數：使用率與所得高度相關 (Anthropic Economic Index geograph
+G4-024 2024 cons United States; China 史丹佛 AI Index 2025：企業採用率 78% (Stanford AI Index 2025)
+G4-025 2024 cons United States 微軟推出 Copilot+ PC (Microsoft launches Copilot+ PCs)
+G4-026 2023 cons Taiwan 聯發科天璣 9300 系列主打端側生成式 AI (MediaTek Dimensity 9300 on-device G
+G4-027 2025 cons United States; South Kore 生成式 AI 手機占出貨三分之一 (GenAI smartphones to reach one-third of sh
+G4-028 2025 cons Philippines; United State IMF：菲律賓客服外包工作高度暴露於 AI (IMF: Philippine BPO highly exposed to
+G4-029 2025 cons Philippines 菲律賓客服業 2025 年仍增至 168 萬人 (Philippine CX-BPM workforce grows t
+G4-030 2023 cons United States Duolingo 以 AI 取代部分翻譯約聘人員 (Duolingo cuts contractors amid AI 
+G4-031 2023 cons China 中國遊戲插畫師工作因 AI 繪圖銳減 (China's game illustrators lose work to A
+G4-032 2025 cons United States Pew：出現 AI 摘要時搜尋點擊減半 (Pew: Google users click less when AI su
+G4-033 2025 cons United States Chegg 控告 Google AI 摘要並大幅裁員 (Chegg sues Google over AI Overvi
+G4-034 2023 cons Singapore AI Singapore 推出東南亞語言模型 SEA-LION (AI Singapore's SEA-LION)
+G4-035 2024 cons South Africa Lelapa AI 發布非洲語言小模型 InkubaLM (Lelapa AI releases InkubaLM)
+G4-036 2025 cons  ITU：全球仍有 22 億人離線 (ITU Facts and Figures 2025: 2.2 billion of
+G4-037 2025 wast United States Amazon 將部分伺服器折舊年限由 6 年縮為 5 年 (Amazon shortens server useful 
+G4-038 2025 wast China; United States 深圳 GPU 維修業因禁運晶片需求興起 (Shenzhen repair shops for banned Nvidia
+G4-039 2021 wast United States Iron Mountain 收購資料中心汰役商 ITRenew (Iron Mountain acquires ITRe
+G4-040 2023 wast United States 微軟擴設雲端硬體循環中心 (Microsoft opens new Circular Centers)
+G4-041 2024 wast  全球電子廢棄物監測 2024 (Global E-waste Monitor 2024)
+G4-042 2024 wast China 《自然計算科學》估算生成式 AI 電子廢棄物 (Nature Computational Science: E-wast
+G4-043 2023 wast Malaysia; Indonesia; Thai 巴塞爾行動網絡揭露美國電子廢棄物輸往東南亞 (BAN 'Brokers of Shame' report)
+G4-044 2024 wast Malaysia; China 馬來西亞全國取締非法電子廢棄物工廠 (Malaysia's Op Hazard crackdown on illegal
+G4-045 2025 wast Thailand 泰國擴大電子廢棄物進口禁令 (Thailand expands e-waste import ban)
+G4-046 2017 wast Japan 東京奧運以回收電子產品製作獎牌 (Tokyo 2020 Medal Project)
+G4-047 2015 wast Belgium Umicore 霍博肯貴金屬回收廠擴產 (Umicore Hoboken recycling expansion)
+G4-048 2026 wast United Kingdom 英國伯明罕稀土磁鐵回收廠啟用 (HyProMag rare earth magnet recycling facilit
+G4-049 2026 wast United States; Canada Cyclic Materials 亞利桑那稀土回收廠 (Cyclic Materials opens Mesa, Ari
+G4-050 2025 wast United States Redwood 以退役電動車電池供電 AI 資料中心 (Redwood Energy powers AI data ce
+G4-051 2023 gove  歐盟晶片法案生效 (European Chips Act enters into force)
+G4-052 2024 gove China 中國國家積體電路產業投資基金三期成立 (China's Big Fund III)
+G4-053 2024 gove India; Taiwan 印度核准首座晶圓廠：塔塔與力積電 (India approves Tata–PSMC fab at Dholera)
+G4-054 2024 gove Japan 日本 10 兆日圓 AI 與半導體支援方案 (Japan's ¥10 trillion AI and chip supp
+G4-055 2023 gove South Korea 韓國 K-Chips 法提高半導體投資抵稅 (South Korea's K-Chips Act)
+G4-056 2025 gove United States 美國 AI 擴散規則公布後撤銷 (US AI Diffusion Rule issued and rescinded)
+G4-057 2025 gove United States 美國 AI 行動計畫 (America's AI Action Plan)
+G4-058 2025 gove United States 美國對半導體展開 232 條款國安調查 (Section 232 investigation of semiconduc
+G4-059 2022 gove United States 礦產安全夥伴關係 (Minerals Security Partnership)
+G4-060 2025 gove Ukraine; United States 美烏礦產協議與重建投資基金 (US–Ukraine minerals deal and Reconstruction I
+G4-061 2024 gove  歐盟關鍵原物料法 (EU Critical Raw Materials Act)
+G4-062 2025 gove Canada; United States; Ja G7 關鍵礦產行動計畫 (G7 Critical Minerals Action Plan)
+G4-063 2023 gove Japan G7 廣島 AI 進程 (G7 Hiroshima AI Process)
+G4-064 2024 gove United States 聯合國大會首份 AI 決議 (First UN General Assembly resolution on AI)
+G4-065 2024 gove South Korea 韓國 AI 基本法 (South Korea's AI Framework Act)
+G4-066 2025 gove United States 加州 SB 53 前沿 AI 透明法 (California SB 53, Transparency in Fronti
+G4-067 2025 gove China 中國《人工智慧生成合成內容標識辦法》 (China's Measures for Labeling AI-Generat
+G4-068 2022 gove  巴塞爾公約電子廢棄物修正案生效 (Basel Convention e-waste amendments)
+G4-069 2003 gove  歐盟廢電子電機設備指令 (EU WEEE Directive)

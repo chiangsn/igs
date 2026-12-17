@@ -1,6 +1,6 @@
 # 資料品質報告
 
-> 由 `site/scripts/build-data.mjs` 於 build 時自動產生（2026-12-17 05:33 UTC）。請勿手動編輯；資料問題請轉告對應的主題 session 修正 `topics/` 下的檔案。
+> 由 `site/scripts/build-data.mjs` 於 build 時自動產生（2026-12-17 12:08 UTC）。請勿手動編輯；資料問題請轉告對應的主題 session 修正 `topics/` 下的檔案。
 
 ## 總覽
 
@@ -11,6 +11,7 @@
 | S3 科技全球發展史 | 238 | 295 | 41 | 0 | 64 | 18 | 0／0／0／0／14 | 0 |
 | S4 永續發展的全球治理史 | 248 | 148 | 40 | 55 | 90 | 21 | 0／0／0／0／15 | 0 |
 | S5 跨國天空的科技治理（無人機、衛星等） | 256 | 175 | 32 | 0 | 90 | 18 | 5／0／0／0／27 | 1 |
+| S6 GenAI 產業鏈：從原物料（例如稀土）到消費端與廢棄物處理 | 306 | 80 | 32 | 0 | 42 | 19 | 22／0／1／0／4 | 6 |
 
 ## S1：History of Global Environmental Justice
 
@@ -221,3 +222,59 @@
 - 跨國連結 `S5-L081`（S5-T175 → S5-T189）
 - 跨國連結 `S5-L089`（S5-T209 → S5-T211）
 - 跨國連結 `S5-L090`（S5-T210 → S5-T211）
+
+## S6：GenAI 產業鏈：從原物料（例如稀土）到消費端與廢棄物處理
+
+資料夾：`topics/S6-genai-supply-chain`
+
+### 警告（6）
+
+| 位置 | 問題 |
+|---|---|
+| data/concepts.csv 第 11 列 | 必填欄位空白：year |
+| data/concepts.csv 第 12 列 | 必填欄位空白：year |
+| data/concepts.csv 第 18 列 | 必填欄位空白：year |
+| data/concepts.csv 第 22 列 | 必填欄位空白：year |
+| data/concepts.csv 第 25 列 | 必填欄位空白：year |
+| data/concepts.csv 第 33 列 | 必填欄位空白：year |
+
+### 說明
+
+- 概念依 `layer` 欄分組：A 礦產與上游材料 3、B 半導體設備 0、C 晶片設計與製造 1、D 伺服器、網路與物流 2、E 資料中心 1、F 能源與水 2、G 資本 1、H 訓練資料 6、I 勞動與人才 3、J 模型、雲端與應用 4、K 消費與社會 2、L 汰換、回收與廢棄 2、M 跨段治理 5。
+- concepts.csv 有 6 筆 `origin_region` 不是單一固定分類（含多區域或括號補充），網站以字串中出現的固定分類歸類。CLAUDE.md 未規範此欄，僅供參考。
+- issue 欄位有 565 個關鍵字不在 topic-config.json 的 issueGroups 中，論點視圖不計入：rare earths（19）、mining（6）、united states（8）、history（4）、pollution（2）、china（35）、tin（1）、corruption（1）、indonesia（1）、conflict（1）、myanmar（1）、polysilicon（1）、forced labor（1）、xinjiang（1）、uflpa（1）、neon（1）、war（4）、lithography（6）、ukraine（2）、copper（2）、protest（3）、panama（1）、photoresist（2）、industrial policy（5）、japan（12）、quartz（1）、disaster（1）、north carolina（1）、supply chain（5）、magnets（3）、refining（3）、malaysia（8）、australia（6）、silicon wafers（1）、chips act（3）、taiwan（5）、helium（1）、qatar（2）、semiconductors（8）、abf（1）、substrates（1）、ai chips（5）、euv（2）、light source（1）、merger（2）、optics（1）、germany（2）、entity list（3）、high-na euv（1）、intel（4）、investment（5）、semi（1）、etching（1）、deposition（1）、localization（1）、components（2）、netherlands（2）、southeast asia（3）、subsystems（1）、penang（3）、cuda（1）、software（2）、gpu computing（1）、risc-v（1）、open source（2）、switzerland（1）、export controls（24）、arm（1）、ip（1）、antitrust（2）、foundry（6）、smic（1）、huawei（3）、packaging（3）、osat（2）、vietnam（2）、asic（2）、design services（1）、tsmc（5）、water（11）、eu chips act（1）、memory（5）、hbm（5）、south korea（2）、advanced packaging（3）、cowos（1）、ascend（1）、tpu（1）、broadcom（1）、hyperscalers（5）、cuda alternatives（1）、2nm（1）、dram（1）、subsidies（7）、submarine cables（10）、fiber optics（1）、us-china rivalry（3）、africa（3）、connectivity（4）、meta（7）、geopolitics（5）、subcom（1）、pcb（1）、ai servers（6）、thailand（5）、boi incentives（1）、odm（1）、market share（1）、liquid cooling（3）、johor（3）、optical transceivers（1）、nearshoring（2）、mexico（2）、foxconn（1）、china plus one（1）、power supply（1）、delta（1）、power（1）、rack density（1）、vertiv（1）、red sea（1）、houthi（1）、resilience（1）、reshoring（1）、tariffs（2）、silicon photonics（1）、co-packaged optics（1）、networking（2）、ai infrastructure（2）、india（13）、brazil（6）、smuggling（2）、singapore（2）、nvidia（9）、internet exchange（1）、northern virginia（1）、equinix（1）、drought（3）、singapore spillover（1）、electricity（1）、national computing hubs（1）、renewables（2）、regional policy（1）、transformers（1）、grid equipment（1）、lead times（1）、diesel generators（1）、air pollution（2）、virginia（2）、permits（1）、zoning（1）、community opposition（3）、historic sites（1）、spain（2）、aragon（1）、kenya（4）、geothermal（3）、cloud region（3）、g42（3）、gas turbines（1）、environmental justice（1）、memphis（1）、ai hub（1）、adani（1）、arizona（1）、amazon（3）、uae（6）、sovereign ai（14）、stargate（3）、nordics（1）、hydropower（3）、arctic（1）、dust（1）、moratorium（2）、land（1）、green data centres（1）、chile（3）、environmental court（1）、google（7）、grid（2）、ireland（1）、dublin（1）、uruguay（1）、natural gas（1）、utilities（1）、louisiana（1）、electricity demand（3）、data centers（11）、projections（2）、nuclear（3）、ppa（1）、microsoft（5）、restart（1）、smr（2）、molten salt（1）、washington state（1）、carbon emissions（2）、net zero（1）、scope 3（1）、construction（1）、data centres（3）、iea（1）、capex（2）、sovereign wealth（3）、ai investment（1）、mgx（1）、gpu financing（1）、private credit（2）、neocloud（2）、coreweave（2）、investment screening（1）、outbound investment（1）、ai（1）、softbank（1）、texas（1）、saudi arabia（3）、amd（1）、ipo（1）、bonds（1）、off-balance-sheet（1）、cfius（1）、export licenses（1）、books（8）、fair use（3）、digitization（1）、prehistory（3）、web crawling（3）、common crawl（2）、open data（1）、benchmark（3）、crowdwork（2）、mechanical turk（1）、copyright（12）、text and data mining（3）、opt-out（2）、eu（1）、local languages（11）、open science（1）、national library（1）、compensation（1）、open datasets（2）、robots.txt（1）、consent（2）、data provenance（1）、content licensing（9）、news（5）、openai（8）、stock images（2）、shadow library（3）、piracy（4）、the pile（2）、model weights（1）、arabic（2）、translation（2）、user-generated content（2）、platform（2）、academic publishing（1）、authors（2）、used books（2）、destructive scanning（1）、book trade（1）、opt-in（1）、jurisdiction（1）、generative ai（2）、platform liability（2）、video（2）、youtube（1）、creators（2）、voice（1）、performers（1）、union（3）、user data（3）、gdpr（2）、data protection（3）、x（1）、hugging face（2）、small language model（1）、synthetic data（2）、model collapse（2）、research（1）、conflict of interest（1）、evaluation（2）、pay per crawl（1）、publishers（3）、infrastructure（1）、settlement（1）、libgen（1）、intermediaries（2）、privacy（2）、acquisition（2）、distillation（2）、terms of service（1）、leaderboard（1）、data brokers（1）、anna's archive（1）、data marketplace（1）、data labeling（10）、crisis（1）、venezuela（1）、rural（1）、women（1）、poverty alleviation（1）、talent migration（3）、ai researchers（1）、rlhf（2）、expert annotation（2）、content moderation（6）、outsourcing（5）、colombia（1）、electronics assembly（1）、migrant workers（1）、covid（1）、platform work（3）、ratings（1）、gig work（1）、participatory research（1）、data workers（1）、platform exit（1）、conflict minerals（2）、3tg（2）、drc（3）、scale ai（1）、h-1b（1）、immigration（1）、visa（1）、korea（3）、language（2）、applications（2）、chatbot（3）、cloud（3）、compute（5）、open weights（9）、gulf（1）、content control（2）、registration（2）、europe（5）、eurohpc（1）、market concentration（1）、aws（1）、azure（2）、google cloud（1）、mistral（1）、asml（1）、agents（1）、diffusion（1）、qwen（1）、alibaba（1）、consulting（1）、system integration（1）、devices（3）、edge ai（1）、mediatek（1）、smartphone（2）、contractors（1）、illustration（1）、games（1）、adoption（5）、business（1）、ai pc（1）、npu（1）、qualcomm（1）、bytedance（1）、digital divide（4）、global south（1）、inequality（1）、income（1）、market（1）、bpo（2）、call center（1）、philippines（2）、search（2）、traffic（1）、education（1）、urban mining（2）、precious metals（2）、e-scrap（1）、recycling（3）、itad（2）、data center decommissioning（1）、refurbishment（1）、reuse（1）、cloud hardware（1）、e-waste trade（1）、basel（2）、e-waste（9）、statistics（1）、enforcement（1）、hardware lifecycle（1）、depreciation（1）、servers（1）、second-hand（1）、gpu（1）、repair（1）、import ban（1）、battery recycling（1）、second life（1）、magnet recycling（2）、hard drives（1）、extended producer responsibility（3）、disclosure（1）、wto（1）、trade（3）、hydrogen fluoride（1）、critical minerals（6）、alliance（1）、gallium（3）、germanium（2）、tax credit（1）、ai law（6）、g7（2）、code of conduct（1）、antimony（1）、rapidus（1）、united nations（1）、high-impact ai（1）、cobalt（1）、extraterritoriality（1）、eda（1）、transshipment（1）、export（1）、standards（1）、state law（1）、frontier ai（1）、labeling（1）、atmp（1）、gpu cloud（2）、compute subsidy（1）、permanent magnets（1）、import dependence（1）、it services（1）、layoffs（1）、fair pay（1）、surplus power（1）、crypto mining（1）、pakistan（1）、online freelancing（1）、internet shutdown（1）、bangladesh（1）、content regulation（1）、sri lanka（1）、platform registration（1）、social media ban（1）、nepal（1）、informal recycling（1）、personal data（2）、heavy rare earths（3）、private equity（1）、asia pacific（1）、pacific（1）、licensing（2）、indigenous data sovereignty（1）、speech data（1）、new zealand（2）、dfc（1）、china offtake（1）、lithium（2）、state-owned enterprise（1）、salar de atacama（1）、indigenous consultation（1）、cochilco（1）、tax incentives（1）、clean energy（1）、indigenous rights（1）、tiktok（2）、ai act（1）、risk-based（1）、remuneration（1）、training data（1）、children（1）、assembly test packaging（1）、itsi fund（1）、costa rica（1）、rigi（1）、investment incentives（1）、patagonia（1）、argentina（1）、regional languages（1）、cenia（1）、basel convention（1）、epr（1）、latin america（2）、domain names（1）、ai boom（1）、small island economy（1）、anguilla（1）、data work（1）、annotation（1）、informality（1）、exim（1）、greenland（1）、grid capacity（1）、iceland（1）、submarine cable（1）、arctic route（1）、cef digital（1）、digital sovereignty（2）、infiniband（1）、israel（3）、subsidy（1）、diversification（1）、military（1）、worker protest（1）、morocco（2）、mena（1）、refugees（1）、lebanon（1）、impact sourcing（1）、siting（1）、occupied territory（1）、chokepoint（1）、egypt（1）、transit fees（1）、turkey（1）、eu ai act（1）、fines（1）、dialects（1）、desalination（1）、khazna（1）、iran（1）、dual use（1）、satellite（1）、lobito corridor（1）、rail（1）、development finance（2）、export ban（1）、resource nationalism（1）、beneficiation（1）、dysprosium（1）、terbium（1）、supply diversification（1）、phosphogypsum（1）、tailings（1）、us-south africa（1）、ai factory（1）、pan-african（1）、wheeling（1）、solar（1）、eskom（1）、grid constraints（1）、bitcoin mining（1）、electricity export（1）、hyperscaler capex（1）、skills（1）、hausa（1）、igbo（1）、yoruba（1）、wolof（1）、pulaar（1）、telecom（1）、mental health（1）、teleperformance（1）、data annotation（1）、fair work（1）、uganda（1）、gulu（1）、west africa（1）、africa ai fund（1）、sovereign compute（1）、data sovereignty（1）、smart africa（1）、used eee imports（1）、eu weee（1）、mobile internet（1）、usage gap（1）、device affordability（1）。
+- 讀物標籤篩選「產業鏈的層」（只看第一個標籤）：11 個值，80 / 80 筆讀物至少有一個（materials 10、chips 10、datacenter 6、energy 8、capital 2、data 5、labor 15、models 11、consumer 4、waste 4、governance 5）。
+- linked_ids 有 70 條只單向記錄；網絡圖一律合併為無向邊。
+- 南北分類（G77 成員）無法判斷的國家或地區：Taiwan；含這些國家的事件歸「無法判斷」。
+- 南北分類：連結兩端涉及 42 個國家或地區，其中 7 個在不同分類下歸屬不同；兩種分類對連結的判斷有 6 條不一致。
+- links.csv：42 列，網站使用 42 條。主要 flow：material 13、technology 10、capital 8、ideas 6、people 3、media 2。mechanism：commodity_chain 17、geopolitical 12、diffusion 4、litigation 2、boomerang 2、colonial 1、scale_up 1、burden_shifting 1、imposition 1、template 1。次要機制（mechanism_2）：commodity_chain 4、litigation 4、geopolitical 3、imposition 3、evasion 2、boomerang 1、translation 1。跨主題 21 條。
+
+### 待查證項目
+
+- 事件 `S6-T017` 上海微電子列入美國實體清單與 28 奈米曝光機計畫 (SMEE added to US Entity List and its 28nm scanner plan)
+- 事件 `S6-T020` 北方華創躋身全球前六大設備商 (Naura becomes world's sixth-largest chip equipment maker)
+- 事件 `S6-T021` ASML 供應商群聚移往東南亞 (ASML's suppliers expand en masse to Southeast Asia)
+- 事件 `S6-T029` 台積電亞利桑那廠量產與投資擴至 1,650 億美元 (TSMC Arizona begins volume production; investment rises to US$165bn)
+- 事件 `S6-T041` 日月光收購亞德諾檳城廠 (ASE acquires Analog Devices' Penang plant)
+- 事件 `S6-T048` 台灣代工廠主導 AI 伺服器組裝 (Taiwanese ODMs dominate AI server assembly)
+- 事件 `S6-T050` 中際旭創 800G 光模組與泰國設廠 (Innolight 800G optical transceivers and Thailand plant)
+- 事件 `S6-T053` 台達泰國轉向 AI 資料中心電源與液冷 (Delta Electronics Thailand pivots to AI data-center power)
+- 事件 `S6-T062` 墨西哥克雷塔羅資料中心聚落 (Querétaro data center cluster)
+- 事件 `S6-T065` 變壓器與開關設備短缺 (Transformer and switchgear shortage)
+- 事件 `S6-T066` 維吉尼亞資料中心柴油備用發電機 (Diesel backup generators at Virginia data centers)
+- 事件 `S6-T081` Entergy 為 Meta Hyperion 新建三座燃氣電廠 (Entergy gas plants for Meta's Hyperion data center)
+- 事件 `S6-T102` ImageNet 以群眾外包標註建立評測基準 (ImageNet crowdsourced benchmark)
+- 事件 `S6-T155` 資料工作者調查計畫 (Data Workers' Inquiry)
+- 事件 `S6-T175` ASML 領投 Mistral AI C 輪 (ASML leads Mistral AI Series C)
+- 事件 `S6-T180` 聯發科天璣 9300 系列主打端側生成式 AI (MediaTek Dimensity 9300 on-device GenAI)
+- 事件 `S6-T197` Iron Mountain 收購資料中心汰役商 ITRenew (Iron Mountain acquires ITRenew)
+- 事件 `S6-T211` 中日釣魚台撞船事件後稀土對日出貨中斷 (China's rare earth shipment halt to Japan after Senkaku incident)
+- 事件 `S6-T213` 日本對韓國半導體材料出口管制 (Japan's export controls on semiconductor materials to South Korea)
+- 事件 `S6-T214` 礦產安全夥伴關係 (Minerals Security Partnership)
+- 事件 `S6-T233` 美國限制並解除對中國 EDA 軟體出口 (US restricts, then lifts, EDA software exports to China)
+- 事件 `S6-T268` 巴西參議院通過 AI 法案 PL 2338/2023 (Brazilian Senate passes AI bill PL 2338/2023)
+- 概念 Sovereign AI（主權 AI）
+- 跨國連結 `S6-L001`（S3-T006 → S6-T286）
+- 跨國連結 `S6-L016`（S6-T286 → S6-T055）
+- 跨國連結 `S6-L029`（S3-T162 → S6-T229）
+- 跨國連結 `S6-L040`（S6-T231 → S6-T293）

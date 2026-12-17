@@ -77,6 +77,217 @@
           "hist:govstudies": "全球治理研究", "hist:indicators": "知識與指標的政治", "hist:population": "人口史" } }
     ]
   },
+  "S6": {
+    "thesis": {
+      "view": "issues",
+      "label": "產業鏈",
+      "claim": "生成式 AI 常被想像成「雲端」上的軟體，但每一次對話背後，都是一條從礦坑到電子廢棄物、橫跨許多國家的物質與勞動鏈，利益和負擔分配不均。S6 把它拆成 13 層（overview.md「這條鏈長什麼樣」）：北美掌握設計、資本、模型與雲端，東亞是製造與組裝的核心，南方各區域在礦產、勞動與廢棄物上與這條鏈相連。",
+      "note": "分組直接取自 timeline 的 issue 第一個標籤（13 層，由上游到下游），由 S6 標記，不是 SZ 擬定。S6 暫不分期，所以時間以年代呈現。",
+      "compare": [],
+      "groupTrend": false,
+      "groupRegion": true,
+      "barOrder": "groups",
+      "firstTag": true
+    },
+    "issueGroups": [
+      {
+        "key": "materials",
+        "label": "A 礦產與上游材料",
+        "keywords": [
+          "materials"
+        ]
+      },
+      {
+        "key": "equipment",
+        "label": "B 半導體設備",
+        "keywords": [
+          "equipment"
+        ]
+      },
+      {
+        "key": "chips",
+        "label": "C 晶片設計與製造",
+        "keywords": [
+          "chips"
+        ]
+      },
+      {
+        "key": "hardware",
+        "label": "D 伺服器、網路與物流",
+        "keywords": [
+          "hardware"
+        ]
+      },
+      {
+        "key": "datacenter",
+        "label": "E 資料中心",
+        "keywords": [
+          "datacenter"
+        ]
+      },
+      {
+        "key": "energy",
+        "label": "F 能源與水",
+        "keywords": [
+          "energy"
+        ]
+      },
+      {
+        "key": "capital",
+        "label": "G 資本",
+        "keywords": [
+          "capital"
+        ]
+      },
+      {
+        "key": "data",
+        "label": "H 訓練資料",
+        "keywords": [
+          "data"
+        ]
+      },
+      {
+        "key": "labor",
+        "label": "I 勞動與人才",
+        "keywords": [
+          "labor"
+        ]
+      },
+      {
+        "key": "models",
+        "label": "J 模型、雲端與應用",
+        "keywords": [
+          "models"
+        ]
+      },
+      {
+        "key": "consumer",
+        "label": "K 消費與社會",
+        "keywords": [
+          "consumer"
+        ]
+      },
+      {
+        "key": "waste",
+        "label": "L 汰換、回收與廢棄",
+        "keywords": [
+          "waste"
+        ]
+      },
+      {
+        "key": "governance",
+        "label": "M 跨段治理",
+        "keywords": [
+          "governance"
+        ]
+      }
+    ],
+    "conceptGroups": [
+      {
+        "label": "A 礦產與上游材料",
+        "field": "layer",
+        "value": "materials"
+      },
+      {
+        "label": "B 半導體設備",
+        "field": "layer",
+        "value": "equipment"
+      },
+      {
+        "label": "C 晶片設計與製造",
+        "field": "layer",
+        "value": "chips"
+      },
+      {
+        "label": "D 伺服器、網路與物流",
+        "field": "layer",
+        "value": "hardware"
+      },
+      {
+        "label": "E 資料中心",
+        "field": "layer",
+        "value": "datacenter"
+      },
+      {
+        "label": "F 能源與水",
+        "field": "layer",
+        "value": "energy"
+      },
+      {
+        "label": "G 資本",
+        "field": "layer",
+        "value": "capital"
+      },
+      {
+        "label": "H 訓練資料",
+        "field": "layer",
+        "value": "data"
+      },
+      {
+        "label": "I 勞動與人才",
+        "field": "layer",
+        "value": "labor"
+      },
+      {
+        "label": "J 模型、雲端與應用",
+        "field": "layer",
+        "value": "models"
+      },
+      {
+        "label": "K 消費與社會",
+        "field": "layer",
+        "value": "consumer"
+      },
+      {
+        "label": "L 汰換、回收與廢棄",
+        "field": "layer",
+        "value": "waste"
+      },
+      {
+        "label": "M 跨段治理",
+        "field": "layer",
+        "value": "governance"
+      }
+    ],
+    "readingFacets": [
+      {
+        "label": "產業鏈的層",
+        "pattern": "^(materials|equipment|chips|hardware|datacenter|energy|capital|data|labor|models|consumer|waste|governance)$",
+        "firstOnly": true,
+        "names": {
+          "materials": "A 礦產與上游材料",
+          "equipment": "B 半導體設備",
+          "chips": "C 晶片設計與製造",
+          "hardware": "D 伺服器、網路與物流",
+          "datacenter": "E 資料中心",
+          "energy": "F 能源與水",
+          "capital": "G 資本",
+          "data": "H 訓練資料",
+          "labor": "I 勞動與人才",
+          "models": "J 模型、雲端與應用",
+          "consumer": "K 消費與社會",
+          "waste": "L 汰換、回收與廢棄",
+          "governance": "M 跨段治理"
+        },
+        "order": [
+          "materials",
+          "equipment",
+          "chips",
+          "hardware",
+          "datacenter",
+          "energy",
+          "capital",
+          "data",
+          "labor",
+          "models",
+          "consumer",
+          "waste",
+          "governance"
+        ]
+      }
+    ],
+    "networkNote": "S6 的 linked_ids 中有 126 組跨國候選，依 link-typology 判斷後收進 42 條跨國連結（S6 第六輪；其中 2 條邊界案例依使用者決定加回）；沒有收的多半只是相關或可以比較，或實質上是一國之內的發展，所以這張圖的連線不等於跨國流動。有方向與類型的跨國連結請看「跨國連結」分頁。（依 S6 的 STATUS.md 第六輪）"
+  },
   "S5": {
     "thesis": {
       "view": "issues",
@@ -85,7 +296,8 @@
       "note": "分組直接取自 timeline 的 issue 第一個標籤（passage、observation、modification），由 S5 標記，不是 SZ 擬定。",
       "compare": [],
       "groupTrend": true,
-      "groupRegion": true
+      "groupRegion": true,
+      "firstTag": true
     },
     "issueGroups": [
       {

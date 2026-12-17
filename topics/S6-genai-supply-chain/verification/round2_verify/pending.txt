@@ -1,0 +1,19 @@
+- S6-T014 AI 需求造成味之素 ABF 載板材料短缺與漲價
+- S6-T017 上海微電子列入美國實體清單與 28 奈米曝光機計畫
+- S6-T041 日月光收購亞德諾檳城廠
+- S6-T049 美超微馬來西亞柔佛廠
+- S6-T050 中際旭創 800G 光模組與泰國設廠
+- S6-T064 東數西算工程
+- S6-T075 柔佛 Gelang Patah 居民抗議資料中心
+- S6-T091 CoreWeave 75 億美元債務融資
+- S6-T102 ImageNet 以群眾外包標註建立評測基準
+- S6-T103 歐盟數位單一市場著作權指令的文字與資料探勘例外
+- S6-T104 Masakhane 非洲語言自然語言處理社群
+- S6-T121 印度 ANI 訴 OpenAI 案
+- S6-T122 日本著作權法第 30 條之 4 與「AI 與著作權的思考方式」(Japan Copyright Act Article 30-4 and General Understanding on AI and Copyright)
+- S6-T125 美國電玩配音員罷工爭取 AI 保障
+- S6-T142 Nvidia 被控接洽影子圖書館 Anna's Archive
+- S6-T155 資料工作者調查計畫
+- S6-T156 Remotasks 突然退出肯亞等國
+- S6-T171 日本經產省 GENIAC 生成式 AI 加速計畫
+- S6-T214 礦產安全夥伴關係

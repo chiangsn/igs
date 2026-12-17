@@ -40,7 +40,7 @@ const SCHEMAS = {
     columns: ['concept', 'origin_region', 'year', 'key_authors', 'definition_zh', 'sources'],
     required: ['concept', 'origin_region', 'year'],
     // 主題自訂、網站會使用的選用欄位（S4）：沒有不警告，有就讀
-    optional: ['module', 'timeline_ids'],
+    optional: ['module', 'timeline_ids', 'layer'],
   },
   // 一手文件（S4 交接檔規定的欄位；其他主題若有同名檔也適用）
   // 跨國連結（CLAUDE.md「跨國連結」、link-typology.md）
@@ -351,8 +351,10 @@ function resolveFacets(code, facets, readings, docs) {
     try { re = new RegExp(f.pattern); } catch (e) {
       warn(code, 'site/topic-config.json', `readingFacets「${f.label}」的 pattern 不是有效的正規式：${f.pattern}`); return null;
     }
+    // firstOnly：只看 tags 的第一個標籤（S6 的產業鏈層寫在第一個標籤，後面的同名標籤是領域詞）
+    const tagsOf = (r) => (f.firstOnly ? r.tags.slice(0, 1) : r.tags);
     const counts = new Map();
-    for (const r of readings) for (const tag of r.tags) if (re.test(tag)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    for (const r of readings) for (const tag of tagsOf(r)) if (re.test(tag)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
     const names = { ...(f.names ?? {}) };
     if (f.namesFrom) {
       for (const tag of counts.keys()) {
@@ -365,8 +367,8 @@ function resolveFacets(code, facets, readings, docs) {
     const values = [...counts.keys()].sort((a, b) => (f.order
       ? (f.order.indexOf(a) + 1 || 999) - (f.order.indexOf(b) + 1 || 999)
       : a.localeCompare(b, undefined, { numeric: true })));
-    note(code, `讀物標籤篩選「${f.label}」：${values.length} 個值，${readings.filter((r) => r.tags.some((t) => re.test(t))).length} / ${readings.length} 筆讀物至少有一個（${values.map((v) => `${v} ${counts.get(v)}`).join('、')}）。`);
-    return { label: f.label, pattern: f.pattern, values, names };
+    note(code, `讀物標籤篩選「${f.label}」${f.firstOnly ? '（只看第一個標籤）' : ''}：${values.length} 個值，${readings.filter((r) => tagsOf(r).some((t) => re.test(t))).length} / ${readings.length} 筆讀物至少有一個（${values.map((v) => `${v} ${counts.get(v)}`).join('、')}）。`);
+    return { label: f.label, pattern: f.pattern, values, names, firstOnly: !!f.firstOnly };
   }).filter(Boolean);
 }
 
@@ -466,13 +468,21 @@ function buildTopic(folder, registry, config) {
       name: m ? m[1] : r.concept, name_zh: m ? m[2] : '',
       origin_raw: r.origin_region, regions: regions.length ? regions : ['Global'], year: toInt(r.year),
       authors: splitList(r.key_authors), definition: r.definition_zh, sources: splitSources(r.sources),
-      modules: splitList(r.module ?? ''), timeline_ids: splitList(r.timeline_ids ?? ''), pending: hasPending(r),
+      modules: splitList(r.module ?? ''), timeline_ids: splitList(r.timeline_ids ?? ''), layer: r.layer ?? '', pending: hasPending(r),
+      raw: r,
     };
   });
   for (const c of concepts) for (const id of c.timeline_ids) if (!events.some((e) => e.id === id)) warn(code, `concepts.csv（${c.name}）`, `timeline_ids 指向不存在的事件：${id}`);
-  // 概念分組：conceptGroups 依檔案順序切段，每組從 first 指定的概念開始，到下一組開始前為止
+  // 概念分組，兩種寫法：
+  //   依欄位：每組給 field 與 value，例如 { "field": "layer", "value": "chips" }（S6 的 layer 欄）
+  //   依檔案順序切段：每組從 first 指定的概念開始，到下一組開始前為止（S3）
   const cgs = config[code]?.conceptGroups ?? [];
-  if (cgs.length) {
+  if (cgs.length && cgs[0].field) {
+    for (const c of concepts) c.group = cgs.findIndex((g) => (c.raw[g.field] ?? '') === g.value);
+    const unknown = [...new Set(concepts.filter((c) => c.group < 0).map((c) => c.raw[cgs[0].field] || '（空白）'))];
+    if (unknown.length) warn(code, 'data/concepts.csv', `\`${cgs[0].field}\` 有不在 conceptGroups 中的值：${unknown.join('、')}`);
+    note(code, `概念依 \`${cgs[0].field}\` 欄分組：${cgs.map((g, i) => `${g.label} ${concepts.filter((c) => c.group === i).length}`).join('、')}。`);
+  } else if (cgs.length) {
     const starts = cgs.map((g) => concepts.findIndex((c) => c.concept.startsWith(g.first)));
     starts.forEach((st, i) => { if (st < 0) warn(code, 'site/topic-config.json', `conceptGroups「${cgs[i].label}」的起點「${cgs[i].first}」在 concepts.csv 中找不到`); });
     concepts.forEach((c, i) => {
@@ -484,6 +494,7 @@ function buildTopic(folder, registry, config) {
     });
     note(code, `概念依 topic-config.json 的 conceptGroups 分組：${cgs.map((g, i) => `${g.label} ${concepts.filter((c) => c.group === i).length} 個`).join('、')}${concepts.some((c) => c.group < 0) ? `；未分組 ${concepts.filter((c) => c.group < 0).length} 個` : ''}。`);
   }
+  for (const c of concepts) delete c.raw; // 只供分組使用，不寫進網站資料
   const nonStd = concepts.filter((c) => c.origin_raw && !REGIONS.includes(c.origin_raw)).length;
   if (nonStd) note(code, `concepts.csv 有 ${nonStd} 筆 \`origin_region\` 不是單一固定分類（含多區域或括號補充），網站以字串中出現的固定分類歸類。CLAUDE.md 未規範此欄，僅供參考。`);
 

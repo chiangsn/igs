@@ -352,3 +352,4 @@ details.caveat-more .md { margin-top: 6px; }
 .dist-note { margin: 0; }
 .lane-arc.pending-halo { stroke: var(--warning); stroke-width: 6; stroke-opacity: 0.35; pointer-events: none; }
 .derived-key { display: inline-block; width: 26px; border-top: 2px dotted var(--text-secondary); vertical-align: middle; margin-right: 4px; }
+.md a { overflow-wrap: anywhere; }

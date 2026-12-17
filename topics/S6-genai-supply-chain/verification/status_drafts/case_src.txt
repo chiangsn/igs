@@ -1,0 +1,148 @@
+## S6-T009 2024 United States | 颶風 Helene 使 Spruce Pine 高純石英停產 (Hurricane Helene halts Spruce Pine high-purity quartz)
+北卡羅來納州 Spruce Pine 由 Sibelco 與 The Quartz Corp 兩家業者生產高純石英，據估全球用於熔融多晶矽的坩堝有 70%–90% 以此地石英製成，也用於太陽能板與光纖。2024 年 9 月底颶風 Helene 來襲前兩家停工，Sibelco 於 2024 年 10 月 10 日宣布恢復生產與出貨（約停工兩週）。單一小鎮集中供應，使一場地方災害牽動全球半導體與太陽能供應鏈；當地居民同時承受災害損失。
+SRC https://www.axios.com/local/charlotte/2024/10/01/hurricane-helene-tech-chip-shortage-spruce-pine-quartz-supply ; https://www.wfdd.org/2024-10-10/north-carolina-maker-of-high-purity-quartz-back-operating-post-helene ; https://sibelco.com/en/news/sibelco-restarts-production-and-customer-shipments-at-s
+
+## S6-T013 2026 Qatar;South Korea;Iran | 伊朗攻擊卡達 Ras Laffan 造成氦氣斷供 (Iranian strikes on Ras Laffan disrupt Qatar's helium supply)
+2026 年 2 月底至 3 月，伊朗無人機與飛彈攻擊卡達 Ras Laffan 工業城，約占全球 30–38% 的氦氣供應停擺，業者稱修復需數年。南韓 2025 年 64.7% 氦氣進口來自卡達，受衝擊最大；台灣來源較分散（約三成來自卡達）。氦是晶圓製程不可缺的特用氣體。
+SRC https://www.tomshardware.com/tech-industry/qatar-helium-shutdown-puts-chip-supply-chain-on-a-two-week-clock ; https://www.trendforce.com/news/2026/03/23/news-under-qatars-shadow-helium-crunch-hits-south-korea-harder-putting-samsung-sk-hynix-tsmc-in-spotlight/ ; https://fortune.com/2026/03/21/iran-wa
+
+## S6-T015 2013 United States;Netherlands | ASML 收購光源廠 Cymer (ASML completes acquisition of Cymer)
+2013 年 5 月 30 日 ASML 完成收購聖地牙哥的 Cymer，以現金加股票支付（20-F 列現金約 4.44 億歐元、發行約 3,646 萬股價值約 23.47 億歐元），把 DUV 與 EUV 光源技術納入。ASML 年報指此舉為降低 EUV 開發風險、加速導入；EUV 之後成為先進製程唯一可用的微影技術，由 ASML 獨家供應。
+SRC https://www.sec.gov/Archives/edgar/data/0000937966/000119312515042676/d737660d20f.htm
+
+## S6-T016 2016 Germany;Netherlands | ASML 入股蔡司 SMT 與 EUV 光學獨家供應 (ASML stake in Carl Zeiss SMT and exclusive EUV optics supply)
+2016 年 11 月 ASML 宣布以 10 億歐元現金取得蔡司 SMT 24.9% 股權（2017 年 6 月完成）。蔡司 SMT 主要據點在德國 Oberkochen；ASML 2024 年報指蔡司 SMT 是其透鏡、反射鏡、照明器、集光器等關鍵光學元件的唯一供應商，ASML 能生產的微影系統數量受蔡司產能限制。
+SRC https://www.tomshardware.com/tech-industry/zeiss-expands-german-site-that-caps-asmls-euv-scanner-output ; https://www.sec.gov/Archives/edgar/data/0000937966/000134100416001726/ex99-1.htm ; https://www.sec.gov/Archives/edgar/data/937966/000093796625000011/a2024annualreportbasedon.htm
+
+## S6-T029 2024 United States;Taiwan | 台積電亞利桑那廠量產與投資擴至 1,650 億美元 (TSMC Arizona begins volume production; investment rises to US$165bn)
+亞利桑那第一座廠 2024 年第四季以 N4 製程量產；2024 年 11 月獲《晶片法》最高 66 億美元補助。2025 年 3 月加碼 1,000 億美元使總額達 1,650 億美元，2026 年 7 月再加碼 1,000 億美元至 2,650 億美元。代工市占：台積電 2025 年第二季 70.2%（TrendForce）。（良率與台灣相當待查證）
+SRC https://www.tomshardware.com/tech-industry/tsmcs-arizona-fab-21-mass-produces-4nm-chips-at-a-higher-price-than-taiwan ; https://www.phoenix.gov/newsroom/ced-news/tsmc-announces-additional--100-billion-investment-in-arizona.html ; https://www.trendforce.com/presscenter/news/20250901-12691.html ; http
+
+## S6-T030 2024 Japan;Taiwan | 台積電熊本 JASM 開幕與地下水爭議 (TSMC's JASM fab in Kumamoto opens amid groundwater concerns)
+JASM 2024 年 2 月開幕、2024 年 12 月全面量產；日本政府補助兩座廠合計約 1.2 兆日圓（第一廠 4,760 億、第二廠 7,320 億）。JASM 承諾回補超過 100% 的地下水，2025 年第一廠取水約 250 萬噸（縣的年上限 310 萬噸），但居民仍擔心地下水汙染（含 PFAS）與枯竭，並於 2026 年 10 月在工廠附近集會。
+SRC https://insidehpc.com/2024/02/tsmc-opens-jasm-chip-fab-subsidiary-in-japan ; https://japantimes.co.jp/environment/2024/11/17/sustainability/kumamoto-water-semiconductors ; https://www.digitimes.com/news/a20240226VL206.html ; https://www.khan.co.kr/en/article/202611100623037 ; https://english.adnkron
+
+## S6-T048 2023 Taiwan | 台灣代工廠主導 AI 伺服器組裝 (Taiwanese ODMs dominate AI server assembly)
+鴻海董事長劉揚偉 2024 年 5 月稱其 AI 伺服器全球市佔將由 30%（2023）升到 40%；DigiTimes 引經濟部稱台灣廠商占全球 AI 伺服器出貨逾 90%（另有台灣生產全球 83% 伺服器的說法，待查證）。TrendForce 估 2024 年全球伺服器出貨約 1,365 萬台，AI 伺服器約占 12.1%（約 165 萬台）。能做 Nvidia 整櫃伺服器的只有少數廠商，組裝高度集中在台灣企業。
+SRC https://www.malaymail.com/news/money/2024/05/31/foxconn-eyes-40pc-global-ai-server-market-share/137408 ; https://www.yahoo.com/tech/taiwan-produces-90-worlds-ai-150859911.html ; https://iconnect007.com/article/139823/global-server-shipments-expected-to-increase-by-205-in-2024-with-ai-servers-account
+
+## S6-T060 2025 United States;China;Malaysia;Thailand;Singapore | 美國司法部 GPU 走私起訴與「守門人行動」(US DOJ GPU smuggling cases and Operation Gatekeeper)
+2025 年 8 月起訴兩名中國籍人士經新加坡、馬來西亞出貨；11 月起訴四人經馬來西亞、泰國轉運；12 月「守門人行動」查扣逾 5,000 萬美元 GPU，指該網絡出口或企圖出口至少 1.6 億美元 Nvidia 晶片，並把晶片重貼假標籤。走私路線顯示管制晶片經東南亞轉運的規模。
+SRC https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network ; https://www.justice.gov/opa/pr/us-citizens-and-chinese-nationals-arrested-exporting-artificial-intelligence-technology ; https://www.aljazeera.com/economy/2025/8/6/us-charges-chinese-nationals-with
+
+## S6-T063 2021 Malaysia;Singapore | 柔佛資料中心熱潮 (Johor data center boom)
+新加坡 2019 年暫停新資料中心後需求外溢柔佛：DC Byte 估柔佛容量從三年前 10MW 升到 2024 年逾 1,500MW；Knight Frank 2026 年估運轉中 1,110MW、規劃中 8,542MW，空置率 0.7%。至 2024 年 12 月馬國 38 個案子簽了 5.9GW 供電合約，實際負載僅 405MW。電價與土地便宜，但用水與電網壓力落在柔佛。
+SRC https://fortune.com/asia/2025/04/17/malaysia-ai-data-centers-johor/ ; https://techrepublic.com/article/news-data-center-johor-apac-malaysia/ ; https://kontinentalist.com/stories/data-centres-in-johor-singapore-batam
+
+## S6-T070 2024 United States | xAI 曼非斯 Colossus 燃氣渦輪爭議 (xAI Colossus gas turbines, Memphis)
+2025 年 6 月 SELC 代表 NAACP 寄出提告通知，指 xAI 在南曼非斯未取得許可運轉至少 35 具燃氣渦輪（逾 400MW）；2026 年 NAACP 就密西西比州 Southaven 的 27 具渦輪（供 Colossus 2）提告，10 月法院駁回 xAI 撤案聲請。黑人社區承擔空污，AI 公司取得快速供電。
+SRC https://techcrunch.com/2025/06/18/xai-is-facing-a-lawsuit-for-operating-over-400-mw-of-gas-turbines-without-permits ; https://www.nbcnews.com/news/us-news/naacp-musk-xai-supercomputer-colossus-memphis-tennessee-rcna213490 ; https://earthjustice.org/case/xai-illegal-gas-power-plant-data-center-coloss
+
+## S6-T075 2026 Malaysia | 柔佛 Gelang Patah 居民抗議資料中心 (Gelang Patah residents protest data center, Johor)
+Kontinentalist 2026 年 5 月報導：2026 年 2 月約 50 名居民在柔佛 Gelang Patah 的 Zdata Technologies 資料中心工地外抗議，代表約 1,000 名受施工揚塵影響的居民，工地距最近住家不到 1 公里；抗議者也擔心資料中心用水會加重柔佛頻繁的供水中斷。新加坡外溢的資料中心，把在地負擔留在柔佛社區。
+SRC https://kontinentalist.com/stories/data-centres-in-johor-singapore-batam
+
+## S6-T076 2019 Singapore | 新加坡暫停新資料中心與綠色試點 (Singapore data centre moratorium and green pilot)
+新加坡 2019 年起暫停新資料中心（當時約占全國用電 7%），2022 年初解除並推出約 60MW 試點徵件，2023 年 7 月分配約 80MW 給四家業者；2025 年 12 月第二輪至少 200MW。土地與電力受限的城市國家，把需求推向柔佛與巴淡。
+SRC https://www.edb.gov.sg/en/news-and-insights/four-data-centre-proposals-selected-as-part-of-pilot-data-centre-call-for-application ; https://www.datacenterdynamics.com/en/news/singapore-enters-pilot-phase-to-restart-data-center-development-will-accept-some-new-applications ; https://www.reedsmith.com
+
+## S6-T077 2019 Chile;United States | 智利 Cerrillos Google 資料中心用水訴訟 (Google Cerrillos data center water case, Chile)
+Google 原揭露每日用約 760 萬公升自來水冷卻；2024 年 2 月聖地牙哥環境法院部分撤銷許可，要求納入氣候變遷與含水層影響；同年 9 月 Google 宣布暫停原 2 億美元計畫，改以氣冷重提。
+SRC https://datacenterdynamics.com/en/news/chile-partially-reverses-google-data-center-permit-over-water-use-concerns ; https://www.pbs.org/newshour/world/google-to-pause-plans-for-big-data-center-in-chile-over-water-worries ; https://climatecasechart.com/non-us-case/municipality-of-cerrillos-google-dat
+
+## S6-T079 2023 Uruguay;United States | 烏拉圭乾旱中的 Google 資料中心爭議 (Google data center controversy during Uruguay drought)
+2023 年烏拉圭遭逢約 74 年來最嚴重乾旱，蒙特維多自來水一度摻入含鹽水；Google 在 Canelones 的資料中心原估每日用水約 760 萬公升，引發抗議，後改採氣冷，法院並要求環境部公開用水資料。
+SRC https://www.context.news/big-tech/in-latin-america-data-center-plans-fuel-water-worries ; https://news.mongabay.com/2023/11/the-cloud-vs-drought-water-hog-data-centers-threaten-latin-america-critics-say/ ; https://bnamericas.com/en/news/google-reportedly-reformulating-uruguay-datacenter-plans
+
+## S6-T119 2024 United States;United Kingdom | Anthropic「巴拿馬計畫」：大量收購二手實體書拆裝掃描 (Anthropic Project Panama destructive book scanning)
+2024 年初起，Anthropic 向多家二手書商（含英國的 World of Books）每次購入數萬本書，由外包商切除書脊、掃描後回收紙張；廠商文件提到半年內處理 50 萬至 200 萬本（Euronews 2026，依華盛頓郵報與解封法院文件）。法院在 Bartz 案認定購入後掃描屬合理使用；跨國二手書貿易成為訓練資料供應鏈的一環。
+SRC https://euronews.com/culture/2026/08/05/project-panama-how-anthropic-secretly-destroyed-millions-of-books-to-train-its-ai ; https://www.copyright.gov/fair-use/summaries/Bartz-v-Anthropic-PBC-787-F-Supp-3d-1007-ND-Cal-2025.pdf ; https://www.audible.com/podcast/The-quest-to-destructively-scan-all-the-
+
+## S6-T134 2025 United States | Bartz 訴 Anthropic 案合理使用判決 (Bartz v. Anthropic summary judgment)
+2025 年 6 月判決：以書訓練 LLM「高度轉化」屬合理使用；購入實體書（多為二手）後拆解掃描成數位檔也屬合理使用；但從盜版網站下載並保存的書不屬合理使用，須進入審判（美國著作權局判決摘要）。確立「合法取得」成為訓練資料的關鍵門檻，推升實體書收購。
+SRC https://www.copyright.gov/fair-use/summaries/Bartz-v-Anthropic-PBC-787-F-Supp-3d-1007-ND-Cal-2025.pdf
+
+## S6-T135 2025 United States | Anthropic 15 億美元著作權和解 (Bartz v. Anthropic $1.5 billion settlement)
+2025 年 9 月初步核准、2026 年 7 月 20 日核准：15 億美元、涵蓋逾 48.2 萬本書，約每本 3,000 美元（AP 經 Free Speech Center 2026）。美國著作權史上最大和解，盜版來源的訓練資料出現明確價格。
+SRC https://firstamendment.mtsu.edu/post/judge-approves-1-5b-anthropic-settlement-over-pirated-books-used-to-train-chatbot/
+
+## S6-T139 2025 China;United States | OpenAI 與 Microsoft 調查 DeepSeek 蒸餾指控 (OpenAI–DeepSeek distillation allegations)
+2025 年 1 月 DeepSeek-R1 爆紅後，Microsoft 資安人員懷疑與 DeepSeek 有關者在 2024 年秋透過 OpenAI API 大量擷取資料，OpenAI 條款禁止用輸出開發競爭模型（TechCrunch 2025）；DeepSeek 未承認。模型輸出本身成為被爭奪的訓練資料。
+SRC https://techcrunch.com/2025/01/29/microsoft-probing-whether-deepseek-improperly-used-openais-api/
+
+## S6-T141 2026 United States | 書籍資料仲介匿名大量收購舊書供 AI 掃描 (Book data brokers sourcing print books for AI labs)
+404 Media 2026 年 7 月報導，自稱全球最大書目資料庫的 ISBNdb 替 AI 實驗室大量採購實體書供掃描，買家受保密協議保護不具名；業者以「2022 年前出版、不含 AI 生成文字」作為賣點，美國最大書商 Ingram 則提醒出版社可選擇退出（TNW 2026）。舊書因「無 AI 汙染」而增值，形成新的中介產業。
+SRC https://thenextweb.com/news/ai-companies-buying-old-books-training-data-slop
+
+## S6-T144 2026 China;United States | Anthropic 指控中國實驗室大規模蒸餾 Claude (Anthropic report on distillation attacks)
+2026 年 2 月 23 日 Anthropic 稱約 24,000 個詐冒帳號與 Claude 進行逾 1,600 萬次互動：MiniMax 逾 1,300 萬、Moonshot 逾 340 萬、DeepSeek 逾 15 萬次（Anthropic 2026；為單方說法）。蒸餾被框架為出口管制與國安問題。
+SRC https://anthropic.com/news/detecting-and-preventing-distillation-attacks
+
+## S6-T145 2018 Venezuela;United States;Australia | 委內瑞拉經濟崩潰下的資料標註勞動 (Venezuelan data labelers during economic crisis)
+2018 年中約 20 萬委內瑞拉人註冊 Hive Micro 與 Spare5，佔其勞動力 75%；Remotasks 稱委國工作者平均時薪略高於 0.9 美元（MIT Technology Review 2022）。標註平台在經濟危機地區尋找最便宜的高學歷勞動力。
+SRC https://www.technologyreview.com/2022/04/20/1050392/ai-industry-appen-scale-data-labels/
+
+## S6-T149 2021 Kenya;United States | OpenAI 透過 Sama 在肯亞外包有害內容標註 (Sama Kenya labeling for OpenAI)
+2021 年 11 月起約三十多名肯亞員工標註性暴力、仇恨言論等文字，供 ChatGPT 有害內容偵測；OpenAI 付 Sama 每小時 12.5 美元，員工實領約 1.32–2 美元，合約總額約 20 萬美元，Sama 於 2022 年 2 月提前終止（TIME 2023）。AI「安全」的成本由南方勞工的心理健康承擔。
+SRC https://time.com/6247678/openai-chatgpt-kenya-workers/
+
+## S6-T152 2023 Kenya;United States;China | 非洲內容審核員工會在奈洛比成立 (African Content Moderators Union founded in Nairobi)
+2023 年 5 月 1 日逾 150 名為 Facebook、TikTok、ChatGPT 工作的外包審核員與標註員在奈洛比投票成立工會（TIME 2023）。是 AI 資料勞動者跨公司組織的里程碑。
+SRC https://time.com/6275995/chatgpt-facebook-african-workers-union/
+
+## S6-T156 2024 Kenya;Nigeria;Pakistan;United States | Remotasks 突然退出肯亞等國 (Remotasks shuts out workers in Kenya, Nigeria and Pakistan)
+Remotasks 通知肯亞用戶自 2024 年 3 月 8 日起停止在當地運作（Citizen Digital 2024）；Rest of World 2024 年 3 月 28 日報導，Remotasks 一個月內已完全撤出肯亞、奈及利亞與巴基斯坦。前工作者記述支付平台 AirTM 自 2023 年 12 月起調查工作者的 Remotasks 收入、其後凍結帳戶，Remotasks 則於 2024 年 3 月 9 日永久關閉工作者帳號（Data Workers' Inquiry）。平台可隨時撤出，風險全落在工作者。
+SRC https://citizen.digital/tech/users-unable-to-access-popular-online-gig-site-remotasks-amid-reports-of-kenya-closure-n338360 ; https://data-workers.org/mophat/ ; https://restofworld.org/2024/scale-ai-remotasks-banned-workers/
+
+## S6-T174 2025 China;United States | DeepSeek R1 開放權重發布與輝達股價重挫 (DeepSeek-R1 release and Nvidia sell-off)
+2025 年 1 月 DeepSeek 以 MIT 授權公開 R1 權重並蒸餾出以 Qwen、Llama 為底的 6 個小模型；1 月 27 日輝達股價單日下跌 16.9%，市值蒸發近 6,000 億美元。顯示在出口管制下，中國業者以較少算力做出接近前沿的模型，動搖「算力=護城河」的市場預期。
+SRC https://github.com/deepseek-ai/DeepSeek-R1 ; https://techcrunch.com/2025/01/27/nvidia-drops-600bn-off-its-market-cap-amid-the-rise-of-deepseek
+
+## S6-T190 2025 Philippines;United States | IMF：菲律賓客服外包工作高度暴露於 AI (IMF: Philippine BPO highly exposed to AI)
+IMF 2025 年 2 月工作論文（WP/25/43）：菲律賓約三分之一職業高度暴露於 AI，14% 工作屬高暴露、低互補而有被取代風險；BPO 是被取代風險工作比例最高的產業，約 170 萬人、2023 年營收 355 億美元，約七成需求來自北美。美國企業導入 AI 的衝擊會傳到海外客服據點。
+SRC https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025043-print-pdf.pdf
+
+## S6-T191 2025 Philippines | 菲律賓客服業 2025 年仍增至 168 萬人 (Philippine CX-BPM workforce grows to 1.68M in 2025)
+CXAP 2026 年 6 月公布：2025 年客服與 BPM 從業人數成長 4% 至 168 萬、營收 339 億美元；業者稱 AI 以輔助為主，並出現 AI 訓練師等新職位。產業自報數據，與 IMF 的風險評估並列參考。
+SRC https://www.philstar.com/metro/2026/06/13/2534925/philippines-bpo-sector-grows-4-168m-despite-ai-fears
+
+## S6-T199 2023 Malaysia;Indonesia;Thailand;Philippines;United Arab Emirates;United States | 巴塞爾行動網絡揭露美國電子廢棄物輸往東南亞 (BAN 'Brokers of Shame' report)
+BAN 2025 年 10 月報告：每月約 2,000 個貨櫃（約 3.3 萬噸）舊電子產品離開美國港口；2023 年 1 月至 2025 年 2 月 10 家公司出口逾 1 萬櫃、價值逾 10 億美元，主要流向馬來西亞，其次印尼、泰國、菲律賓、阿聯。負擔由北美轉到東南亞。
+SRC https://www.pbs.org/newshour/world/discarded-electronics-from-u-s-causing-e-waste-tsunami-in-southeast-asia-watchdog-says
+
+## S6-T202 2024 Malaysia;China | 馬來西亞全國取締非法電子廢棄物工廠 (Malaysia's Op Hazard crackdown on illegal e-waste plants)
+2025 年 2 月 20 日警方公布：2024 年 1 月至 2025 年 2 月共查扣約 38 億令吉電子廢棄物、逮捕 538 人；Op Hazard 突襲 47 處，查扣 2,290 萬公斤。工廠登記在本地人名下、據稱由中國籍人士經營。
+SRC https://www.malaymail.com/news/malaysia/2025/02/20/cops-and-doe-seize-rm38b-e-waste-in-nationwide-crackdown-arrest-538-including-kids-as-young-as-two/167358
+
+## S6-T205 2025 Thailand | 泰國擴大電子廢棄物進口禁令 (Thailand expands e-waste import ban)
+2025 年 6 月 24 日生效的商業部公告，將禁止進口的電子廢棄物品項由 428 項增至 463 項，並改用 HS 2022 稅則代碼防止假申報。東南亞成為已開發國家電子廢棄物的去處，被迫加強管制。
+SRC https://www.nationthailand.com/sustaination/40051739
+
+## S6-T211 2010 Japan;China | 中日釣魚台撞船事件後稀土對日出貨中斷 (China's rare earth shipment halt to Japan after Senkaku incident)
+2010 年 9 月中國漁船與日本海上保安廳船艦相撞、船長被扣後，日本貿易商回報對日稀土出貨自 9 月 21 日起中斷，中國商務部否認有限制（AP 2010）。當時日本約進口中國稀土出貨的一半。對日出貨中斷超過兩個月，直到 11 月 29 日才有首批貨物抵日（Wharton 2010）。學者對這是政治報復還是全球配額削減仍有爭論（待查證），但此事成為稀土「武器化」的代表案例。
+SRC https://phys.org/news/2010-09-traders-china-halts-rare-earth.html ; https://knowledge.wharton.upenn.edu/article/a-chinese-wake-up-call-on-rare-earth-supplies/
+
+## S6-T272 2026 Chile | 拉美開放語言模型 Latam-GPT 發布 (Launch of Latam-GPT open regional language model)
+由智利 CENIA 主導的 Latam-GPT 於 2026 年 2 月 10 日發布，以 Meta 的 Llama 3.1 為基礎、700 億參數，訓練資料超過 8 TB、260 萬份文件，來自 20 個拉美國家與西班牙；CENIA 出資約 30 萬美元、CAF 承諾 25 萬美元，塔拉帕卡大學投入 1,000 萬美元建超算中心。經費與美中企業相差懸殊，仍倚賴美國開放權重底座。
+SRC https://techpolicy.press/latamgpt-navigates-the-gap-between-regional-aspiration-and-market-realities
+
+## S6-T274 2023 Anguilla;United Kingdom | 安圭拉 .ai 網域收入隨 AI 熱潮暴增 (Anguilla .ai domain revenue boom)
+AI 熱潮讓英國海外領地安圭拉的國碼網域 .ai 註冊數由 2022 年 14.4 萬增至 2023 年 35.4 萬，2023 年收入 8,700 萬東加勒比元（約 3,200 萬美元），占政府收入略高於 20%（先前約 5%）。2026 年 1–7 月網域收入達 2.17 億東加勒比元，總理稱占同期政府收入 47.5%；小島經濟從 AI 命名熱潮取得租金，IMF 文章指出政府預期熱潮退後占比將回穩在約 15%，並建議把這筆一次性橫財用於減債與長期投資。
+SRC https://www.imf.org/en/news/articles/2024/05/15/cf-an-ai-powered-boost-to-anguillas-revenues ; https://jamaica-gleaner.com/article/business/20261009/anguillas-ai-domain-registration-earns-us80m-year-date-more-all-taxes
+
+## S6-T275 2025 Argentina;Brazil;Venezuela | 阿根廷、巴西、委內瑞拉 AI 資料勞動比較研究 (Digital labour of AI in Argentina, Brazil and Venezuela)
+Tubaro、Casilli 等人 2025 年 2 月發表研究，以 911 名資料工作者的問卷與訪談（阿根廷 220 人、巴西 477 人、委內瑞拉 214 人）比較三國替 AI 準備、測試與檢查資料的勞動，發現這些工作者學歷高，卻普遍處於經濟困頓、不平等與非正式就業之中。說明 AI 資料供應鏈的低薪勞動不只在委內瑞拉，也遍及南美大國。
+SRC https://www.arxiv.org/abs/2502.06317
+
+## S6-T283 2022 Morocco;China | 摩洛哥 Majorel 的 TikTok 內容審核員 (Majorel TikTok content moderators in Morocco)
+2022 年 8 月 Business Insider 訪問 9 名現任與前任 Majorel 審核員，報導經摩洛哥媒體 le360 轉述：約 1,400 人在摩洛哥處理 TikTok 中東與北非地區的內容，時薪約 2 美元，長期接觸自殺、兒少性剝削等影像。阿拉伯語內容審核的心理負擔落在北非外包中心。
+SRC https://fr.le360.ma/societe/suicides-pedopornographie-violences-lenfer-psychologique-des-moderateurs-de-contenus-marocains-de-264644/
+
+## S6-T295 2025 South Africa;United States | Cassava 與 Nvidia 在南非建「非洲第一座 AI 工廠」(Cassava and Nvidia's AI factory in South Africa)
+Cassava 2025 年宣布與 Nvidia 合作建 AI 工廠，可能投資最多 7.2 億美元：2025 年 6 月前先在南非部署 3,000 顆 Nvidia GPU，三到四年內在南非、埃及、奈及利亞、肯亞、摩洛哥共裝 12,000 顆（每顆 4.5–6 萬美元）。非洲本地業者以美國晶片自建算力，服務大學、新創與政府。
+SRC https://techcentral.co.za/cassava-african-ai-factory-720-million/261991/
+
+## S6-T302 2025 Uganda;Kenya;United States | Fairwork 評估 Sama 東非資料標註中心 (Fairwork AI supply chain assessment of Sama, Kenya and Uganda)
+Fairwork 2025 年報告指出，Sama 在肯亞奈洛比與烏干達古盧（及先前的坎帕拉）設標註中心，肯亞逾 3,000 人、烏干達約 300 人，替電腦視覺與生成式 AI 標註、驗證、評測資料；Sama 2023 年評分 5/10，2024/2025 年降為 3/10，生活工資、就業保障與集體代表仍有缺口。標註中心設在首都以外的烏干達北部城市古盧。
+SRC https://fairwork.oii.ox.ac.uk/wp-content/uploads/sites/17/2025/12/Fairwork-Report-Sama_2025.pdf
+

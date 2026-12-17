@@ -11,11 +11,20 @@ export function renderIssues(root: HTMLElement, t: Topic) {
   const groups = t.config.issueGroups;
   const ev = t.events.filter((e) => e.year_start !== null);
   if (!groups.length || !ev.length) { root.innerHTML = '<p class="empty">此主題沒有設定 issue 關鍵字群組，或沒有 timeline 資料。</p>'; return; }
-  const count = (k: string) => ev.filter((e) => e.issues.includes(k)).length;
+  // firstTag：只看 issue 的第一個標籤（S5 的三種作為、S6 的產業鏈層都寫在第一個標籤）
+  const tagsOf = (e: EventItem) => (t.config.thesis.firstTag ? e.issues.slice(0, 1) : e.issues);
+  const count = (k: string) => ev.filter((e) => tagsOf(e).includes(k)).length;
+  // barOrder 為 groups 時照群組順序排列（例如 S6 產業鏈由上游到下游），否則依出現次數
   const kws = groups.flatMap((g, gi) => g.keywords.map((k) => ({ k, g, gi, n: count(k) }))).filter((x) => x.n > 0)
-    .sort((a, b) => b.n - a.n || a.k.localeCompare(b.k));
+    .sort((a, b) => (t.config.thesis.barOrder === 'groups' ? a.gi - b.gi : 0) || b.n - a.n || a.k.localeCompare(b.k));
+  // 群組超過色槽數（例如 S6 的 13 層）時不用顏色區分群組，全部用同一色
+  const manyGroups = groups.length > 8;
+  const gcolor = (gi: number) => (manyGroups ? slotVar(0) : slotVar(gi));
+  // 每組只有一個關鍵字時（S5、S6），表格與長條直接以群組名稱標示，不另列群組標題
+  const singleKw = groups.every((g) => g.keywords.length === 1);
+  const kwLabel = (x: { k: string; g: IssueGroup }) => (singleKw ? `${x.g.label}（${x.k}）` : x.k);
   const groupOf = (key: string) => groups.find((g) => g.key === key);
-  const has = (e: EventItem, g: IssueGroup) => e.issues.some((i) => g.keywords.includes(i));
+  const has = (e: EventItem, g: IssueGroup) => tagsOf(e).some((i) => g.keywords.includes(i));
 
   // ---- 一眼可見的比較 ----
   const [ka, kb] = t.config.thesis.compare;
@@ -38,8 +47,8 @@ export function renderIssues(root: HTMLElement, t: Topic) {
     ${t.config.thesis.claim ? `<div class="card claim"><p>${esc(t.config.thesis.claim)}</p>${t.config.thesis.note ? `<p class="muted small claim-note">${esc(t.config.thesis.note)}<br>目前分組：${groups.map((g) => `<b>${esc(g.label)}</b>（${esc(g.keywords.join('、'))}）`).join('；')}</p>` : ''}</div>` : ''}
     ${tiles.length ? `<div class="stat-row">${tiles.join('')}</div>` : ''}
     <div class="card"><h3>關鍵字出現次數</h3>
-      <p class="muted small">每個事件可以有多個 issue 關鍵字，這裡計算每個關鍵字出現在幾筆事件（共 ${ev.length} 筆）。顏色代表關鍵字群組，群組依 <code>site/topic-config.json</code> 的設定${t.config.thesis.note ? '（見頁首說明）' : '（取自主題 <code>data/README.md</code> 的分類）'}。</p>
-      <div class="legend">${groups.map((g, i) => `<span class="legend-item"><i style="background:${slotVar(i)}"></i>${esc(g.label)}</span>`).join('')}</div>
+      <p class="muted small">每個事件可以有多個 issue 關鍵字，這裡計算每個關鍵字出現在幾筆事件（共 ${ev.length} 筆${t.config.thesis.firstTag ? '；只算 issue 的第一個標籤' : ''}）。${manyGroups || singleKw ? '' : '顏色代表關鍵字群組，'}群組依 <code>site/topic-config.json</code> 的設定${t.config.thesis.note ? '（見頁首說明）' : '（取自主題 <code>data/README.md</code> 的分類）'}。</p>
+      ${manyGroups || singleKw ? '' : `<div class="legend">${groups.map((g, i) => `<span class="legend-item"><i style="background:${gcolor(i)}"></i>${esc(g.label)}</span>`).join('')}</div>`}
       <div id="kwbars"></div></div>
     ${t.config.thesis.groupTrend ? `<div class="card"><h3>各群組在各期的比重</h3>
       <p class="muted small">每一期開始的事件中，至少標了該群組一個關鍵字的比例（一筆事件可同時屬於多個群組，所以各線相加會超過 100%）。滑過看筆數。</p>
@@ -65,15 +74,15 @@ export function renderIssues(root: HTMLElement, t: Topic) {
     const host = root.querySelector('#kwbars') as HTMLElement;
     const W = Math.max(host.clientWidth, 300); const rowH = 22; const M = { l: Math.min(150, W * 0.36), r: 44, t: 2, b: 2 };
     const H = M.t + M.b + rowH * kws.length;
-    const x = d3.scaleLinear().domain([0, kws[0]?.n ?? 1]).range([0, W - M.l - M.r]);
+    const x = d3.scaleLinear().domain([0, d3.max(kws, (d) => d.n) ?? 1]).range([0, W - M.l - M.r]);
     const svg = d3.select(host).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '關鍵字出現次數');
     const g = svg.append('g').attr('transform', `translate(${M.l},${M.t})`);
     kws.forEach((d, i) => {
       const y = i * rowH;
-      g.append('text').attr('x', -8).attr('y', y + rowH / 2 + 4).attr('text-anchor', 'end').attr('class', 'bar-label').text(d.k);
+      g.append('text').attr('x', -8).attr('y', y + rowH / 2 + 4).attr('text-anchor', 'end').attr('class', 'bar-label').text(singleKw ? d.g.label : d.k);
       const w = x(d.n); const rr = Math.min(4, w, (rowH - 6) / 2);
       g.append('path').attr('d', `M0,${y + 3}H${w - rr}Q${w},${y + 3} ${w},${y + 3 + rr}V${y + rowH - 3 - rr}Q${w},${y + rowH - 3} ${w - rr},${y + rowH - 3}H0Z`)
-        .style('fill', slotVar(d.gi))
+        .style('fill', gcolor(d.gi))
         .on('mousemove', (e) => showTip(e, `<div class="tip-title">${esc(d.k)}</div>${esc(d.g.label)} · ${d.n} 筆（${Math.round((d.n / ev.length) * 100)}%）`))
         .on('mouseleave', hideTip);
       g.append('text').attr('x', w + 6).attr('y', y + rowH / 2 + 4).attr('class', 'bar-value').text(d.n);
@@ -97,7 +106,7 @@ export function renderIssues(root: HTMLElement, t: Topic) {
   const heat = (cols: { label: string; sub: string; title: string; test: (e: EventItem) => boolean }[], mode: string) => {
     const colEv = cols.map((c) => ev.filter(c.test));
     const val = (k: string, j: number) => {
-      const n = colEv[j].filter((e) => e.issues.includes(k)).length;
+      const n = colEv[j].filter((e) => tagsOf(e).includes(k)).length;
       return { n, v: mode === 'pct' ? (colEv[j].length ? n / colEv[j].length : 0) : n };
     };
     const all = rows.flatMap((r) => r.ks.flatMap((x) => cols.map((_c, j) => val(x.k, j).v)));
@@ -105,7 +114,7 @@ export function renderIssues(root: HTMLElement, t: Topic) {
     const color = d3.scaleSequential(d3.interpolateRgb('#cde2fb', '#104281')).domain([0, max]);
     return `<div class="table-wrap"><table class="heat"><thead><tr><th></th>${cols.map((c) => `<th title="${esc(c.title)}">${esc(c.label)}${c.sub ? `<div class="muted small">${esc(c.sub)}</div>` : ''}</th>`).join('')}</tr>
       <tr class="col-n"><th class="muted small">該欄事件數</th>${colEv.map((x) => `<td class="muted small">${x.length}</td>`).join('')}</tr></thead><tbody>${
-      rows.map((r) => `<tr class="group-row"><th colspan="${cols.length + 1}"><i class="sw" style="background:${slotVar(r.gi)}"></i>${esc(r.g.label)}</th></tr>${r.ks.map((x) => `<tr><th>${esc(x.k)}</th>${cols.map((c, j) => {
+      rows.map((r) => `${singleKw ? '' : `<tr class="group-row"><th colspan="${cols.length + 1}"><i class="sw" style="background:${gcolor(r.gi)}"></i>${esc(r.g.label)}</th></tr>`}${r.ks.map((x) => `<tr><th>${esc(kwLabel(x))}</th>${cols.map((c, j) => {
         const { n, v } = val(x.k, j);
         const bg = n ? color(v) : 'transparent'; const dark = n && d3.hsl(color(v)).l < 0.55;
         const shown = mode === 'pct' ? (n ? `${Math.round(v * 100)}%` : '') : (n || '');
@@ -163,7 +172,7 @@ export function renderIssues(root: HTMLElement, t: Topic) {
     const color = d3.scaleSequential(d3.interpolateRgb('#cde2fb', '#104281')).domain([0, 1]);
     grHost.innerHTML = `<div class="table-wrap"><table class="heat"><thead><tr><th></th>${regs.map((r) => `<th>${esc(regionZh(r))}</th>`).join('')}</tr>
       <tr class="col-n"><th class="muted small">該區域事件數</th>${regEv.map((x) => `<td class="muted small">${x.length}</td>`).join('')}</tr></thead><tbody>${
-      groups.map((g, gi) => `<tr><th><i class="sw" style="background:${slotVar(gi)}"></i>${esc(g.label)}</th>${regEv.map((x, j) => {
+      groups.map((g, gi) => `<tr><th>${manyGroups ? '' : `<i class="sw" style="background:${gcolor(gi)}"></i>`}${esc(g.label)}</th>${regEv.map((x, j) => {
         const n = x.filter((e) => has(e, g)).length; const v = x.length ? n / x.length : 0;
         const dark = n && d3.hsl(color(v)).l < 0.55;
         return `<td style="background:${n ? color(v) : 'transparent'};color:${dark ? '#fff' : '#0b0b0b'}" title="${esc(g.label)} · ${esc(regionZh(regs[j]))}：${n} / ${x.length} 筆（${Math.round(v * 100)}%）">${n ? `${Math.round(v * 100)}%` : ''}</td>`;

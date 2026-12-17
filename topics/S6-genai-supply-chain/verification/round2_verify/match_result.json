@@ -1,0 +1,2880 @@
+{
+"S6-T001": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "2/3",
+"pending": false
+},
+"S6-T002": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T003": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 3,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T004": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T005": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T006": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T007": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T008": {
+"cls": "CHECK",
+"nsrc": 4,
+"usable": 3,
+"nums": 5,
+"miss": [
+"7624億",
+"9040億"
+],
+"keys": "1/1",
+"pending": false
+},
+"S6-T009": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T010": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 5,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T011": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T012": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T013": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T014": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 4,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T015": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [
+"4.44億",
+"3646萬",
+"23.47億"
+],
+"keys": "0/2",
+"pending": false
+},
+"S6-T016": {
+"cls": "CHECK",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [
+"24.9%"
+],
+"keys": "3/3",
+"pending": false
+},
+"S6-T017": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": true
+},
+"S6-T018": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T019": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 5,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T020": {
+"cls": "PASS",
+"nsrc": 4,
+"usable": 4,
+"nums": 3,
+"miss": [],
+"keys": "1/1",
+"pending": true
+},
+"S6-T021": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 1,
+"nums": 2,
+"miss": [
+"5000"
+],
+"keys": "1/3",
+"pending": true
+},
+"S6-T022": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T023": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T024": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T025": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T026": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 3,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T027": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T028": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 5,
+"miss": [],
+"keys": "3/4",
+"pending": false
+},
+"S6-T029": {
+"cls": "PASS",
+"nsrc": 6,
+"usable": 6,
+"nums": 5,
+"miss": [],
+"keys": "2/2",
+"pending": true
+},
+"S6-T030": {
+"cls": "PASS",
+"nsrc": 5,
+"usable": 3,
+"nums": 6,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T031": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T032": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 5,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T033": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T034": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T035": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T036": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 6,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T037": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T038": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T039": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 3,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T040": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 4,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T041": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "3/3",
+"pending": true
+},
+"S6-T042": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T043": {
+"cls": "PASS",
+"nsrc": 4,
+"usable": 3,
+"nums": 3,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T044": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 3,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T045": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T046": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T047": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T048": {
+"cls": "CHECK",
+"nsrc": 5,
+"usable": 4,
+"nums": 7,
+"miss": [
+"1365萬",
+"165萬"
+],
+"keys": "2/2",
+"pending": true
+},
+"S6-T049": {
+"cls": "CHECK",
+"nsrc": 3,
+"usable": 2,
+"nums": 1,
+"miss": [
+"5000"
+],
+"keys": "2/2",
+"pending": false
+},
+"S6-T050": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "1/2",
+"pending": true
+},
+"S6-T051": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T052": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T053": {
+"cls": "NOFETCH",
+"nsrc": 2,
+"usable": 0,
+"nums": 1,
+"miss": [
+"42%"
+],
+"keys": "0/3",
+"pending": true
+},
+"S6-T054": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T055": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T056": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T057": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T058": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T059": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T060": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T061": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T062": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 1,
+"nums": 4,
+"miss": [
+"120億"
+],
+"keys": "1/1",
+"pending": true
+},
+"S6-T063": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 6,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T064": {
+"cls": "CHECK",
+"nsrc": 3,
+"usable": 2,
+"nums": 3,
+"miss": [
+"440億"
+],
+"keys": "4/4",
+"pending": false
+},
+"S6-T065": {
+"cls": "CHECK",
+"nsrc": 3,
+"usable": 3,
+"nums": 6,
+"miss": [
+"151"
+],
+"keys": "1/1",
+"pending": true
+},
+"S6-T066": {
+"cls": "CHECK",
+"nsrc": 4,
+"usable": 2,
+"nums": 4,
+"miss": [
+"177",
+"13500"
+],
+"keys": "2/2",
+"pending": true
+},
+"S6-T067": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T068": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 4,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T069": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T070": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T071": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T072": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T073": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T074": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 5,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T075": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T076": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T077": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T078": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 5,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T079": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T080": {
+"cls": "CHECK",
+"nsrc": 3,
+"usable": 3,
+"nums": 6,
+"miss": [
+"7.5億",
+"6.654億"
+],
+"keys": "3/3",
+"pending": false
+},
+"S6-T081": {
+"cls": "CHECK",
+"nsrc": 5,
+"usable": 3,
+"nums": 3,
+"miss": [
+"2.2"
+],
+"keys": "2/3",
+"pending": true
+},
+"S6-T082": {
+"cls": "CHECK",
+"nsrc": 4,
+"usable": 4,
+"nums": 9,
+"miss": [
+"187"
+],
+"keys": "6/6",
+"pending": false
+},
+"S6-T083": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T084": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T085": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 4,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T086": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 4,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T087": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 4,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T088": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 7,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T089": {
+"cls": "PASS",
+"nsrc": 5,
+"usable": 3,
+"nums": 4,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T090": {
+"cls": "PASS",
+"nsrc": 4,
+"usable": 4,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T091": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T092": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T093": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 0,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T094": {
+"cls": "PASS",
+"nsrc": 4,
+"usable": 4,
+"nums": 2,
+"miss": [],
+"keys": "1/2",
+"pending": false
+},
+"S6-T095": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T096": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 5,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T097": {
+"cls": "CHECK",
+"nsrc": 5,
+"usable": 3,
+"nums": 7,
+"miss": [
+"62%"
+],
+"keys": "1/1",
+"pending": false
+},
+"S6-T098": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 3,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T099": {
+"cls": "PASS",
+"nsrc": 5,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T100": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T101": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T102": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 1,
+"nums": 4,
+"miss": [
+"49000",
+"167",
+"1.6億",
+"1400萬"
+],
+"keys": "0/1",
+"pending": true
+},
+"S6-T103": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T104": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T105": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T106": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T107": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 5,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T108": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T109": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T110": {
+"cls": "NOFETCH",
+"nsrc": 1,
+"usable": 0,
+"nums": 1,
+"miss": [
+"19.6萬"
+],
+"keys": "0/3",
+"pending": false
+},
+"S6-T111": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T112": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T113": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T114": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 5,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T115": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T116": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T117": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T118": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [
+"4400萬"
+],
+"keys": "3/3",
+"pending": false
+},
+"S6-T119": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T120": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T121": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T122": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "6/6",
+"pending": false
+},
+"S6-T123": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T124": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [
+"4.89億"
+],
+"keys": "2/2",
+"pending": false
+},
+"S6-T125": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T126": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T127": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T128": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T129": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 2,
+"nums": 4,
+"miss": [
+"118.8萬"
+],
+"keys": "3/3",
+"pending": false
+},
+"S6-T130": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 4,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T131": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T132": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T133": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 1,
+"nums": 3,
+"miss": [
+"402",
+"100萬"
+],
+"keys": "2/3",
+"pending": false
+},
+"S6-T134": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T135": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T136": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T137": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [
+"500萬"
+],
+"keys": "1/1",
+"pending": false
+},
+"S6-T138": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T139": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T140": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T141": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T142": {
+"cls": "PASS",
+"nsrc": 4,
+"usable": 4,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T143": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T144": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 5,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T145": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [
+"0.9"
+],
+"keys": "1/1",
+"pending": false
+},
+"S6-T146": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 6,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T147": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T148": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 4,
+"miss": [
+"150億"
+],
+"keys": "1/1",
+"pending": false
+},
+"S6-T149": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T150": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T151": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T152": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T153": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T154": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 4,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T155": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": true
+},
+"S6-T156": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 0,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T157": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T158": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T159": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 5,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T160": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T161": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "1/2",
+"pending": false
+},
+"S6-T162": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T163": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "1/2",
+"pending": false
+},
+"S6-T164": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T165": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T166": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T167": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T168": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "0/5",
+"pending": false
+},
+"S6-T169": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T170": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T171": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T172": {
+"cls": "NOFETCH",
+"nsrc": 1,
+"usable": 0,
+"nums": 3,
+"miss": [
+"302",
+"238",
+"105"
+],
+"keys": "0/0",
+"pending": false
+},
+"S6-T173": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 7,
+"miss": [],
+"keys": "0/0",
+"pending": false
+},
+"S6-T174": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T175": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [
+"17億",
+"13億",
+"117億"
+],
+"keys": "2/3",
+"pending": true
+},
+"S6-T176": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T177": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T178": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 5,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T179": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [
+"59億",
+"806億"
+],
+"keys": "0/3",
+"pending": false
+},
+"S6-T180": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [
+"330億"
+],
+"keys": "2/3",
+"pending": true
+},
+"S6-T181": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T182": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T183": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 6,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T184": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "1/2",
+"pending": false
+},
+"S6-T185": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 5,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T186": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T187": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 5,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T188": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 8,
+"miss": [
+"7.0"
+],
+"keys": "3/3",
+"pending": false
+},
+"S6-T189": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T190": {
+"cls": "NOFETCH",
+"nsrc": 1,
+"usable": 0,
+"nums": 3,
+"miss": [
+"14%",
+"170萬",
+"355億"
+],
+"keys": "0/1",
+"pending": false
+},
+"S6-T191": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "1/2",
+"pending": false
+},
+"S6-T192": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 5,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T193": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T194": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 5,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T195": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 4,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T196": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [
+"600"
+],
+"keys": "3/3",
+"pending": false
+},
+"S6-T197": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [
+"9.25億"
+],
+"keys": "3/3",
+"pending": true
+},
+"S6-T198": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T199": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "1/2",
+"pending": false
+},
+"S6-T200": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 7,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T201": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 2,
+"nums": 4,
+"miss": [
+"500萬"
+],
+"keys": "4/4",
+"pending": false
+},
+"S6-T202": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T203": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T204": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T205": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T206": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T207": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T208": {
+"cls": "NOFETCH",
+"nsrc": 1,
+"usable": 0,
+"nums": 1,
+"miss": [
+"2.5萬"
+],
+"keys": "0/4",
+"pending": false
+},
+"S6-T209": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T210": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T211": {
+"cls": "NOFETCH",
+"nsrc": 2,
+"usable": 0,
+"nums": 0,
+"miss": [],
+"keys": "0/3",
+"pending": true
+},
+"S6-T212": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T213": {
+"cls": "PASS",
+"nsrc": 4,
+"usable": 4,
+"nums": 3,
+"miss": [],
+"keys": "3/3",
+"pending": true
+},
+"S6-T214": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": true
+},
+"S6-T215": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T216": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T217": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T218": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T219": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 4,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T220": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T221": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 3,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T222": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T223": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T224": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T225": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T226": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T227": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 4,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T228": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T229": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T230": {
+"cls": "CHECK",
+"nsrc": 3,
+"usable": 3,
+"nums": 3,
+"miss": [
+"96600",
+"87000",
+"9600"
+],
+"keys": "0/0",
+"pending": false
+},
+"S6-T231": {
+"cls": "PASS",
+"nsrc": 5,
+"usable": 5,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T232": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T233": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 5,
+"miss": [],
+"keys": "1/1",
+"pending": true
+},
+"S6-T234": {
+"cls": "PASS",
+"nsrc": 4,
+"usable": 4,
+"nums": 5,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T235": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 3,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T236": {
+"cls": "PASS",
+"nsrc": 3,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T237": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T238": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T239": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T240": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T241": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T242": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T243": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "0/5",
+"pending": false
+},
+"S6-T244": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 5,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T245": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 6,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T246": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [
+"7280億",
+"7280",
+"6000"
+],
+"keys": "8/8",
+"pending": false
+},
+"S6-T247": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 5,
+"miss": [],
+"keys": "0/0",
+"pending": false
+},
+"S6-T248": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T249": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T250": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T251": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T252": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T253": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 5,
+"miss": [],
+"keys": "0/0",
+"pending": false
+},
+"S6-T254": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T255": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 6,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T256": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 4,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T257": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T258": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 4,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T259": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T260": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T261": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T262": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T263": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 2,
+"nums": 4,
+"miss": [
+"4.65億",
+"6500"
+],
+"keys": "3/3",
+"pending": false
+},
+"S6-T264": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T265": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 5,
+"miss": [
+"2820萬",
+"5.55",
+"530萬"
+],
+"keys": "1/1",
+"pending": false
+},
+"S6-T266": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 7,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T267": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 4,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T268": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "0/2",
+"pending": false
+},
+"S6-T269": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "2/3",
+"pending": false
+},
+"S6-T270": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 5,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T271": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T272": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 6,
+"miss": [
+"700億"
+],
+"keys": "1/2",
+"pending": false
+},
+"S6-T273": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 1,
+"nums": 7,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T274": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 1,
+"nums": 8,
+"miss": [
+"14.4萬",
+"35.4萬",
+"8700萬",
+"3200萬"
+],
+"keys": "1/1",
+"pending": false
+},
+"S6-T275": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 4,
+"miss": [
+"911"
+],
+"keys": "4/4",
+"pending": false
+},
+"S6-T276": {
+"cls": "NOFETCH",
+"nsrc": 1,
+"usable": 0,
+"nums": 3,
+"miss": [
+"1.2億",
+"2.9億",
+"8.5萬"
+],
+"keys": "0/3",
+"pending": false
+},
+"S6-T277": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T278": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T279": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T280": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 6,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T281": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T282": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 1,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T283": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "2/3",
+"pending": false
+},
+"S6-T284": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 0,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T285": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T286": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 4,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T287": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T288": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 5,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T289": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 4,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T290": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "4/5",
+"pending": false
+},
+"S6-T291": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 3,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T292": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T293": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 0,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T294": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T295": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 5,
+"miss": [
+"7.2億",
+"3000",
+"12000",
+"4.5"
+],
+"keys": "4/4",
+"pending": false
+},
+"S6-T296": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "1/1",
+"pending": false
+},
+"S6-T297": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T298": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 4,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T299": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T300": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 4,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T301": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 3,
+"miss": [],
+"keys": "2/2",
+"pending": false
+},
+"S6-T302": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "4/4",
+"pending": false
+},
+"S6-T303": {
+"cls": "PASS",
+"nsrc": 1,
+"usable": 1,
+"nums": 2,
+"miss": [],
+"keys": "3/3",
+"pending": false
+},
+"S6-T304": {
+"cls": "PASS",
+"nsrc": 2,
+"usable": 2,
+"nums": 1,
+"miss": [],
+"keys": "5/5",
+"pending": false
+},
+"S6-T305": {
+"cls": "CHECK",
+"nsrc": 2,
+"usable": 2,
+"nums": 4,
+"miss": [
+"4.97億",
+"2.3",
+"3.4"
+],
+"keys": "2/2",
+"pending": false
+},
+"S6-T306": {
+"cls": "CHECK",
+"nsrc": 1,
+"usable": 1,
+"nums": 8,
+"miss": [
+"6000萬"
+],
+"keys": "5/5",
+"pending": false
+}
+}

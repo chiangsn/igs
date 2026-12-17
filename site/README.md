@@ -92,6 +92,8 @@ npm run data       # 只重跑資料管線（更新 public/data/ 與 data-report
 | `groupTrend` | `issues` 用：`true` 時加一張「各群組在各期的比重」折線圖 |
 | `regionHeat` | `issues` 用：`true` 時加一張「區域 × 分期」熱圖（含 Global 與非 Global 比例），用來呈現不是 issue 詞彙的區域論點（S4 的「南方的回應」） |
 | `groupRegion` | `issues` 用：`true` 時加一張「各群組在各區域的比重」熱圖 |
+| `firstTag` | `issues` 用：`true` 時只看 `issue` 的第一個標籤（S5 的三種作為、S6 的產業鏈層都寫在第一個標籤） |
+| `barOrder` | `issues` 用：`"groups"` 時關鍵字長條照 `issueGroups` 的順序排列（S6 由上游到下游），預設依出現次數 |
 | `readingTagTrend` | `issues` 用：`{ "title", "tags": [...], "labels": {...} }`，畫讀物上這些標籤依出版年代（每十年）的分布。直接用主題 session 標的標籤，不經過 issue 分組（S3 的三個概念） |
 
 ### `issueGroups`：issue 關鍵字的群組
@@ -121,6 +123,7 @@ npm run data       # 只重跑資料管線（更新 public/data/ 與 data-report
 - `names`：標籤的顯示名稱。
 - `namesFrom`：從子資料夾取名稱：標籤 `M05` 對應 `modules/M05-….md` 的標題。找不到對應檔案時寫進 `data-report.md`。
 - `order`：選單的排列順序（例如時期標籤依年代）；沒有設定時依代號排序。
+- `firstOnly`：`true` 時只看 `tags` 的第一個標籤（S6 的產業鏈層寫在第一個標籤，後面的同名標籤是領域詞，不算）。
 - 讀物卡片上屬於 facet 的標籤以虛線框顯示（有中文名稱就顯示名稱），點擊會套用該篩選。
 - 每個 facet 的值與涵蓋的讀物數會寫進 `data-report.md` 的「說明」。
 
@@ -150,7 +153,10 @@ npm run data       # 只重跑資料管線（更新 public/data/ 與 data-report
 
 ### `conceptGroups`：概念分組
 
-`[{ "label": "技術移轉與現代化", "first": "Technology transfer" }, …]`。依 `concepts.csv` 的排列切段：每組從 `first`（概念名稱的開頭）開始，到下一組開始前為止，最後一組延續到檔尾。概念系譜圖依組上色，概念列表依組分段。另可用 `conceptGroupAssign`（`{ "概念名稱開頭": "組名" }`）把個別概念指定到某組。
+兩種寫法：
+
+- **依欄位**：`[{ "label": "A 礦產與上游材料", "field": "layer", "value": "materials" }, …]`，概念的 `field` 欄等於 `value` 就歸該組（S6 的 `layer` 欄）。`concepts.csv` 的 `layer` 是網站支援的選用欄位。值不在清單中的概念列入警告。
+- **依檔案順序**：`[{ "label": "技術移轉與現代化", "first": "Technology transfer" }, …]`。依 `concepts.csv` 的排列切段：每組從 `first`（概念名稱的開頭）開始，到下一組開始前為止，最後一組延續到檔尾。概念系譜圖依組上色，概念列表依組分段。另可用 `conceptGroupAssign`（`{ "概念名稱開頭": "組名" }`）把個別概念指定到某組。
 
 ### `otherLanguageTag`
 
@@ -172,6 +178,27 @@ npm run data       # 只重跑資料管線（更新 public/data/ 與 data-report
   ]
 }
 ```
+
+### 沒有分期的主題
+
+主題的 `overview.md` 沒有「第N期」標題時，網站不當成錯誤，也不寫進報告：時間軸不畫分期色帶，總覽沒有「歷史分期」卡片，論點視圖與區域比較的熱圖改用年代（每十年一欄）當橫軸，「各群組在各期的比重」折線圖也改以年代為橫軸（S6 不開這張圖）。之後主題補上分期標題與 `data/README.md` 的分期分布行，重新 build 就會改用分期。
+
+### 範例：S6 的設定
+
+```json
+"S6": {
+  "thesis": { "view": "issues", "label": "產業鏈", "claim": "生成式 AI 常被想像成「雲端」上的軟體…",
+              "note": "分組直接取自 timeline 的 issue 第一個標籤（13 層）…", "compare": [],
+              "groupTrend": false, "groupRegion": true, "barOrder": "groups", "firstTag": true },
+  "issueGroups": [ { "key": "materials", "label": "A 礦產與上游材料", "keywords": ["materials"] }, …（13 組） ],
+  "conceptGroups": [ { "label": "A 礦產與上游材料", "field": "layer", "value": "materials" }, … ],
+  "readingFacets": [ { "label": "產業鏈的層", "pattern": "^(materials|equipment|…|governance)$", "firstOnly": true, "names": { … }, "order": [ … ] } ],
+  "networkNote": "…"
+}
+```
+
+- 群組超過 8 個（色槽數）時，論點視圖的長條改用同一個顏色、不畫群組圖例；每組只有一個關鍵字時（S5、S6），長條與熱圖直接以群組名稱標示，不另列群組標題列。
+- S6 沒有統計表、不推導事件內的負擔轉嫁、沒有分期。
 
 ### 範例：S5 的設定
 

@@ -25,7 +25,9 @@ export function renderReadings(root: HTMLElement, t: Topic, params: URLSearchPar
 
   const facets = t.config.readingFacets;
   const facetRes = facets.map((fc) => new RegExp(fc.pattern));
-  const facetOf = (tag: string) => facetRes.findIndex((re) => re.test(tag));
+  // 某個 facet 只看第一個標籤時，其他位置的同名標籤不算
+  const facetOf = (tag: string, pos: number) => facetRes.findIndex((re, i) => re.test(tag) && (!facets[i].firstOnly || pos === 0));
+  const hasFacet = (r: Reading, i: number, v: string) => (facets[i].firstOnly ? r.tags[0] === v : r.tags.includes(v));
   root.innerHTML = `
     <div class="filterbar"><div class="frow wrap">
       <input type="search" data-k="q" class="search wide" placeholder="搜尋書名、作者、摘要、出處…" value="${esc(f.q)}">
@@ -35,7 +37,7 @@ export function renderReadings(root: HTMLElement, t: Topic, params: URLSearchPar
       ${opt('type', '類型', uniq((r) => [r.type]), (v) => TYPE_ZH[v] ?? v)}
       ${opt('region', '區域', uniq((r) => r.regions), regionZh)}
       ${facets.map((fc, i) => {
-        const n = (v: string) => t.readings.filter((r) => r.tags.includes(v)).length;
+        const n = (v: string) => t.readings.filter((r) => hasFacet(r, i, v)).length;
         return `<select data-facet="${i}" aria-label="${esc(fc.label)}"><option value="">${esc(fc.label)}：全部</option>${fc.values.map((v) => `<option value="${esc(v)}" ${f.facets[i] === v ? 'selected' : ''}>${esc(facetName(fc, v))}（${n(v)}）</option>`).join('')}</select>`;
       }).join('')}
       ${opt('tag', 'Tag', uniq((r) => r.tags))}
@@ -58,7 +60,7 @@ export function renderReadings(root: HTMLElement, t: Topic, params: URLSearchPar
     const rows = t.readings.filter((r) =>
       (!f.language || langKey(r) === f.language) && (!f.level || r.level === f.level) && (!f.access || r.access === f.access) &&
       (!f.type || r.type === f.type) && (!f.tag || r.tags.includes(f.tag)) && (!f.region || r.regions.includes(f.region)) &&
-      (!f.pendingOnly || r.pending) && facets.every((_fc, i) => !f.facets[i] || r.tags.includes(f.facets[i])) &&
+      (!f.pendingOnly || r.pending) && facets.every((_fc, i) => !f.facets[i] || hasFacet(r, i, f.facets[i])) &&
       (!q || [r.id, r.title, r.authors.join(' '), r.summary, r.source, r.tags.join(' ')].join(' ').toLowerCase().includes(q)));
     const cmp: Record<string, (a: Reading, b: Reading) => number> = {
       'year-desc': (a, b) => (b.year ?? 0) - (a.year ?? 0), 'year-asc': (a, b) => (a.year ?? 0) - (b.year ?? 0),
@@ -80,8 +82,8 @@ export function renderReadings(root: HTMLElement, t: Topic, params: URLSearchPar
         <h3 class="reading-title">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}</h3>
         <div class="reading-meta">${esc(r.authors.join('、'))}${r.year ? ` · ${r.year}` : ''}${r.source ? ` · <i>${esc(r.source)}</i>` : ''}</div>
         <p>${esc(r.summary).replace(/待查證/g, '<span class="pending-text">待查證</span>')}</p>
-        <div class="chips">${r.tags.map((g) => {
-          const fi = facetOf(g);
+        <div class="chips">${r.tags.map((g, pos) => {
+          const fi = facetOf(g, pos);
           if (fi < 0) return `<button class="chip ghost tag" data-tag="${esc(g)}">${esc(g)}</button>`;
           const name = facets[fi].names[g] ?? '';
           // 有中文名稱且不以代號開頭（例如 hist:envhist → 環境史）時顯示名稱；單元代號照原樣顯示，名稱放在提示

@@ -9,7 +9,8 @@
 |---|---|---|
 | S0 | 技術顧問與助理：撰寫 prompt、維護 `CLAUDE.md` 與 `REGISTRY.md`（各 session 由使用者直接主導） | 根目錄 |
 | S1、S2… | 主題 session：每個負責一個主題的教材蒐集，啟動 prompt 存在 `prompts/` | `topics/<編號-slug>/` |
-| SY | 課程大綱 session：整理既有大綱與學生蒐集的大綱、發展本院大綱 | `syllabi/` |
+| S7 | 外部課程大綱盤點：其他學校、教科書、學會的 Introduction to Global Studies 課程結構 | `syllabi/S7-external/` |
+| SY | 課程大綱 session：以 S7 的盤點為基礎，發展本院的課程大綱 | `syllabi/SY-own/` |
 | SZ | 視覺化網站 session：build 時讀取 `topics/` 資料，做內部分析網站；專案中唯一負責 git commit/push 的 session（repo：github.com/chiangsn/igs） | `site/` |
 
 **規則：每個 session 只寫自己的資料夾。** 需要改動共用檔（本檔、`REGISTRY.md`）時，回報給 S0 處理。

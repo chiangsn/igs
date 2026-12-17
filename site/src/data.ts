@@ -69,6 +69,10 @@ export interface TopicConfig {
     groupRegion: boolean;
     /** 讀物上的指定標籤依出版年代的分布 */
     readingTagTrend: { title: string; tags: string[]; labels: Record<string, string> } | null;
+    /** 'groups'：關鍵字長條依群組順序排列（S6 產業鏈由上游到下游），預設依出現次數 */
+    barOrder?: string;
+    /** 只看 issue 的第一個標籤 */
+    firstTag?: boolean;
   };
   issueGroups: IssueGroup[];
   subdirs: { dir: string; label: string; tab: boolean }[];
@@ -84,7 +88,9 @@ export interface TopicConfig {
 }
 
 /** 讀物標籤篩選：pattern 挑出 tags，values 為實際出現的值，names 為顯示名稱 */
-export interface ReadingFacet { label: string; pattern: string; values: string[]; names: Record<string, string> }
+export interface ReadingFacet { label: string; pattern: string; values: string[]; names: Record<string, string>;
+  /** 只看 tags 的第一個標籤（S6 的產業鏈層） */
+  firstOnly?: boolean }
 
 export interface ChartSeries { col: string; label: string; low?: string; high?: string }
 export interface ChartExtra { col: string; label: string; suffix?: string }
