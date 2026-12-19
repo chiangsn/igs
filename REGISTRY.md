@@ -1,6 +1,6 @@
 # 任務登記表（由 S0 維護）
 
-最後更新：2026-12-17
+最後更新：2026-12-18
 
 交接制度見 `CLAUDE.md`「交接制度」一節。各 session 的工作回報是其資料夾內的 `STATUS.md`。
 
@@ -15,16 +15,16 @@
 | S3 | 科技全球發展史 | `topics/S3-technology-history` | `prompts/S3-technology-history.md`；`prompts/S3-links.md`（標記跨國連結，已完成：64 條） | 第六輪完成：238 事件全部逐筆核對、待查證 0；295 讀物（中文 37%、intro 103、公開取得 119，intro 摘要全數核對）、41 概念；已上網站（706e917），跨國連結 64 條已上網站（37fb189）；「三個概念」的 issue 分組草案待使用者確認 |
 | S4 | 永續發展的全球治理史 | `topics/S4-sustainable-development-governance` | `prompts/S4-sustainable-development-governance.md`；`prompts/S4-links.md`（標記跨國連結，已完成：90 條）；`prompts/S4-links-followup.md`（補 8 筆事件與連結，使用者決定不執行） | 三輪完成並補強東南亞與中東北非：248 事件、148 讀物（中文 16.9%）、40 概念、55 一手文件、14 專題單元；不排課程結構，以專題單元發展 |
 | S5 | 跨國天空的科技治理（無人機、衛星等） | `topics/S5-sky-governance` | `prompts/S5-sky-governance.md` | 三輪完成（2026-12-17）：256 事件、175 讀物（中文 53 筆）、32 概念、11 份區域報告、90 條跨國連結（27 條部分待查證），另有 3 份 CelesTrak 統計表；已上網站（2077087） |
-| S6 | GenAI 產業鏈：從原物料（例如稀土）到消費端與廢棄物處理 | `topics/S6-genai-supply-chain` | `prompts/S6-genai-supply-chain.md` | 八輪完成（2026-12-17）：306 事件、80 讀物（中文 16 筆）、15 案例、7 活動、32 概念、11 份區域報告、42 條跨國連結（4 條待查證）、學術史；尚未上網站 |
+| S6 | GenAI 產業鏈：從原物料（例如稀土）到消費端與廢棄物處理 | `topics/S6-genai-supply-chain` | `prompts/S6-genai-supply-chain.md` | 八輪完成（2026-12-17）：306 事件、80 讀物（中文 16 筆）、15 案例、7 活動、32 概念、11 份區域報告、42 條跨國連結（4 條待查證）、學術史；已上網站（f4ee577） |
 
 ## 綜合任務
 
 | 編號 | 角色 | 資料夾 | 交接檔 | 狀態 |
 |---|---|---|---|---|
 | S0 | 技術顧問與助理：撰寫交接檔、維護 `CLAUDE.md`、本表、`狀態摘要.md` | 根目錄 | — | 進行中 |
-| S7 | 外部課程大綱盤點：其他學校、教科書、學會的 IGS 課程結構有哪些做法 | `syllabi/S7-external` | `prompts/S7-external-syllabi.md` | 未開始：交接檔已備妥 |
+| S7 | 外部課程大綱盤點：其他學校、教科書、學會的 IGS 課程結構有哪些做法 | `syllabi/S7-external` | `prompts/S7-external-syllabi.md` | 兩輪完成（2026-12-17）：57 門課（大學部 48、研究所 9，台灣 10 門）、9 種結構類型、12 本教科書；手動下載清單使用者決定放棄；尚未上網站（任務檔 `prompts/SZ-S7-visualization.md` 已備妥） |
 | SY | 課程大綱：以 S7 的盤點為基礎，發展本院的課程大綱 | `syllabi/SY-own` | 尚未撰寫 | 未開始 |
-| SZ | 視覺化網站；專案中唯一做 git commit/push 的 session（GitHub chiangsn/igs → Render Blueprint） | `site/` | `prompts/SZ-visualization-site.md`；`prompts/SZ-S2-visualization.md`（S2 上網站，已完成）；`prompts/SZ-S4-visualization.md`（S4 上網站，已完成）；`prompts/SZ-links-views.md`（跨國連結新視圖，已完成）；`prompts/SZ-S3-visualization.md`（S3 上網站，已完成）；`prompts/SZ-S1-round4-update.md`（S1 第四輪上網站、使用限制、推導負擔轉嫁，已完成）；`prompts/SZ-links-v2.md`（連結指南第二版，並陸續接上 S2–S4 的連結；四個主題都已接上，37fb189）；`prompts/SZ-links-v2-addendum.md`（同國例外、S2 外部介入推導，使用者決定不執行）；`prompts/SZ-S5-visualization.md`（S5 上網站，已完成：2077087）；`prompts/SZ-S6-visualization.md`（S6 上網站） | 暫停：S1–S4 與四個主題的跨國連結都已上線（最新 37fb189）；網站上還有兩個「待確認」（S3 分組、S1 推導 48 筆），等使用者回覆 |
+| SZ | 視覺化網站；專案中唯一做 git commit/push 的 session（GitHub chiangsn/igs → Render Blueprint） | `site/` | `prompts/SZ-visualization-site.md`；`prompts/SZ-S2-visualization.md`（S2 上網站，已完成）；`prompts/SZ-S4-visualization.md`（S4 上網站，已完成）；`prompts/SZ-links-views.md`（跨國連結新視圖，已完成）；`prompts/SZ-S3-visualization.md`（S3 上網站，已完成）；`prompts/SZ-S1-round4-update.md`（S1 第四輪上網站、使用限制、推導負擔轉嫁，已完成）；`prompts/SZ-links-v2.md`（連結指南第二版，並陸續接上 S2–S4 的連結；四個主題都已接上，37fb189）；`prompts/SZ-links-v2-addendum.md`（同國例外、S2 外部介入推導，使用者決定不執行）；`prompts/SZ-S5-visualization.md`（S5 上網站，已完成：2077087）；`prompts/SZ-S6-visualization.md`（S6 上網站，已完成：f4ee577）；`prompts/SZ-S7-visualization.md`（S7 課程大綱頁） | 暫停：S1–S4 與四個主題的跨國連結都已上線（最新 37fb189）；網站上還有兩個「待確認」（S3 分組、S1 推導 48 筆），等使用者回覆 |
 
 ## 預定議題（尚未啟動，使用者通知後才開始蒐集）
 
@@ -60,4 +60,5 @@
 - 2026-12-17：取消 `readings.csv` 中文至少 15% 的規定，也取消讀物、事件、概念的數量下限；`overview.md` 的字數改為依內容需要、可以增減（S5、S6 交接檔同步修改）。理由：數量規定可能導致虛假或沒有必要的文獻。（使用者決定）
 - 2026-12-17：新增 S7 負責外部課程大綱的盤點；SY 改為只負責發展本院的課程大綱。使用者已經蒐集的資料放在 `syllabi/collected/`，S7 從這裡讀。這個資料夾不排除在 git 之外，由 SZ 照常 commit。（使用者決定）
 - 2026-12-17：S6 的跨國連結照 `link-typology.md` 的同國判斷（`country` 集合不同就算跨國），不採 S6 子代理較嚴的「實質上的國內發展不收」。（使用者在 S6 決定）
+- 2026-12-17：S7 做兩輪即結束；手動下載清單（24 項）放棄；研究所課程也收，但分開統計；土耳其歸 Middle East & North Africa。（使用者在 S7 決定）
 - 2026-11-27：南北分類當成一個議題，G77 成員與世界銀行所得分組兩種並列，網站可切換，並說明兩者的依據與爭議。（使用者在 SZ 決定）

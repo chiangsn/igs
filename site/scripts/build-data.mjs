@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'csv-parse/sync';
+import { categoryStats, code as unitCode, REGION_GROUPS, regionGroup, CAT, LABEL as CAT_LABEL } from './unit-codes.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '..');
@@ -50,6 +51,12 @@ const SCHEMAS = {
     required: ['id', 'from_id', 'to_id', 'flow', 'mechanism', 'direction'],
     // link-typology 第二版新增的選填欄位；第一版的檔案沒有這一欄，視為全部留空
     optional: ['mechanism_2'],
+  },
+  // S7 外部課程大綱盤點（syllabi/S7-external/）：一門課一列
+  syllabi: {
+    file: 'syllabi-catalog.csv',
+    columns: ['id', 'institution', 'country', 'region', 'course_title', 'program', 'year', 'language', 'structure_type', 'units', 'textbooks', 'assessment', 'url', 'access', 'source', 'notes'],
+    required: ['id', 'institution', 'country', 'region', 'course_title', 'structure_type', 'units'],
   },
   documents: {
     file: 'data/documents.csv',
@@ -799,7 +806,7 @@ function stats(t) {
   };
 }
 
-function renderReport(topics, generatedAt) {
+function renderReport(topics, generatedAt, syl) {
   const L = [];
   L.push('# 資料品質報告', '');
   L.push(`> 由 \`site/scripts/build-data.mjs\` 於 build 時自動產生（${generatedAt}）。請勿手動編輯；資料問題請轉告對應的主題 session 修正 \`topics/\` 下的檔案。`, '');
@@ -831,8 +838,172 @@ function renderReport(topics, generatedAt) {
     ];
     L.push(...(pend.length ? pend : ['- （無）']), '');
   }
+  L.push(...renderSyllabiReport(syl));
   if (structural.length) L.push('## 結構性錯誤（build 失敗）', '', ...structural.map((s) => `- ${s}`), '');
   return L.join('\n');
+}
+
+// ---------- S7 外部課程大綱盤點（syllabi/S7-external/）----------
+// 不是主題資料：沒有時間軸與分期，不套用主題的驗證規則。單元編碼照 unit_stats.py（見 unit-codes.mjs），
+// 並與 structures.md 的表比對，不一致寫進報告。
+const SYL_DIR = process.env.IGS_SYLLABI_DIR ? path.resolve(process.env.IGS_SYLLABI_DIR) : path.join(ROOT, 'syllabi', 'S7-external');
+const SYL = 'S7';
+const STRUCTURE_TYPES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
+
+/** Markdown 表格的資料列（略過標題與分隔列） */
+function mdTableRows(md) {
+  return md.split(/\r?\n/).filter((l) => /^\|/.test(l.trim()) && !/^\|[\s|:-]+\|$/.test(l.trim()))
+    .map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+}
+/** 取出某個標題到下一個同級或更高標題之間的內容 */
+function mdSection(md, re, level) {
+  const lines = md.split(/\r?\n/);
+  const i = lines.findIndex((l) => re.test(l));
+  if (i < 0) return null;
+  const stop = new RegExp(`^#{1,${level}}\\s`);
+  let j = i + 1;
+  while (j < lines.length && !stop.test(lines[j])) j++;
+  return lines.slice(i + 1, j).join('\n').trim();
+}
+
+function buildSyllabi() {
+  if (!fs.existsSync(SYL_DIR)) return null;
+  report[SYL] = { warnings: [], notes: [] };
+  const rows = readCsv(SYL, SYL_DIR, 'syllabi') ?? [];
+  const seen = new Set();
+  const courses = rows.map((r) => {
+    const label = `syllabi-catalog.csv 第 ${r.__line} 列（${r.id || '無 id'}）`;
+    if (r.id && !/^S7-C\d{3}$/.test(r.id)) warn(SYL, label, 'id 格式應為 `S7-C###`');
+    if (seen.has(r.id)) warn(SYL, label, `id 重複：${r.id}`);
+    seen.add(r.id);
+    if (r.region && !REGIONS.includes(r.region)) warn(SYL, label, `region「${r.region}」不在固定區域分類中`);
+    if (r.structure_type && !STRUCTURE_TYPES.includes(r.structure_type) && r.structure_type !== PENDING) warn(SYL, label, `structure_type「${r.structure_type}」不是 A–I 或「待查證」`);
+    if (r.url && !/^https?:\/\//.test(r.url)) warn(SYL, label, `url 不是 http(s) 網址：${r.url}`);
+    if (r.access && !ENUMS.readings.access.includes(r.access)) warn(SYL, label, `access「${r.access}」不在 open / library / paywall 中`);
+    if (r.language && !ENUMS.readings.language.includes(r.language)) warn(SYL, label, `language「${r.language}」不在 en / zh / other 中`);
+    const units = splitList(r.units).map((u) => ({ text: u, cats: unitCode(u) }));
+    return {
+      id: r.id, institution: r.institution, country: r.country, region: r.region, title: r.course_title, program: r.program,
+      year: r.year, language: r.language, type: r.structure_type,
+      level: r.notes.startsWith('[研究所]') ? 'grad' : 'undergrad',
+      units, textbooks: splitList(r.textbooks), assessment: r.assessment, url: r.url, access: r.access, source: r.source,
+      // notes 以「 / 」分段（學校類型、取得、分組、活動…）；研究所標記另外顯示
+      notes: r.notes.replace(/^\[研究所\]\s*/, '').split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean),
+      pending: hasPending(r), regionGroup: regionGroup({ country: r.country, region: r.region }),
+    };
+  });
+
+  // readings.csv：沿用主題讀物的欄位與檢查
+  const rd = readCsv(SYL, SYL_DIR, 'readings') ?? [];
+  const readings = rd.map((r) => {
+    const label = `readings.csv 第 ${r.__line} 列（${r.id || '無 id'}）`;
+    if (r.id && !/^S7-\d+$/.test(r.id)) warn(SYL, label, 'id 格式應為 `S7-###`');
+    checkEnums(SYL, 'readings', r, label);
+    if (r.year && toInt(r.year) === null) warn(SYL, label, `year「${r.year}」不是整數年份`);
+    if (r.url && !/^https?:\/\//.test(r.url)) warn(SYL, label, `url 不是 http(s) 網址：${r.url}`);
+    const tags = splitList(r.tags);
+    return {
+      id: r.id, title: r.title, authors: splitList(r.authors), year: toInt(r.year), type: r.type, language: r.language, level: r.level,
+      source: r.source, url: r.url, access: r.access, summary: r.summary, tags, pending: hasPending(r),
+      regions: tags.filter((t) => REGIONS.includes(t)), langDetail: '',
+    };
+  });
+
+  // 文件
+  const docs = [];
+  for (const f of ['overview.md', 'structures.md']) {
+    const md = read(path.join(SYL_DIR, f));
+    if (md === null) { note(SYL, `缺少 \`${f}\`。`); continue; }
+    docs.push({ slug: f.replace(/\.md$/, ''), file: f, group: 'main', title: mdTitle(md, f), md });
+  }
+  const structuresMd = docs.find((d) => d.file === 'structures.md')?.md ?? '';
+
+  // 統計（照 unit_stats.py：structure_type 為「待查證」的課不算）
+  const counted = courses.filter((c) => c.type !== PENDING);
+  const ug = counted.filter((c) => c.level === 'undergrad');
+  const gr = counted.filter((c) => c.level === 'grad');
+  const stats = { undergrad: categoryStats(ug), grad: categoryStats(gr) };
+  const regionTable = REGION_GROUPS.map((g) => {
+    const G = ug.filter((c) => c.regionGroup === g);
+    return { group: g, n: G.length, counts: Object.fromEntries(CAT.map(([k]) => [k, G.filter((c) => c.units.some((u) => u.cats.includes(k))).length])) };
+  });
+  const uncoded = counted.reduce((n, c) => n + c.units.filter((u) => !u.cats.length).length, 0);
+  const totalUnits = counted.reduce((n, c) => n + c.units.length, 0);
+
+  // 結構類型：structures.md 第一節的表（名稱、原則、教科書對應）與第二節各類型的說明
+  const typeRows = mdTableRows(mdSection(structuresMd, /^##\s*一、/, 2) ?? '').filter((c) => STRUCTURE_TYPES.includes(c[0]));
+  const types = STRUCTURE_TYPES.map((k) => {
+    const row = typeRows.find((c) => c[0] === k);
+    const head = structuresMd.split(/\r?\n/).find((l) => new RegExp(`^###\\s*${k}\\s`).test(l)) ?? '';
+    const body = head ? mdSection(structuresMd, new RegExp(`^###\\s*${k}\\s`), 3) : '';
+    if (!row) warn(SYL, 'structures.md 第一節', `類型總覽表沒有 ${k}`);
+    return {
+      key: k, name: row?.[1] ?? '', principle: row?.[2] ?? '', textbook: row?.[5] ?? '',
+      heading: head.replace(/^###\s*/, ''), md: body ?? '',
+      undergrad: ug.filter((c) => c.type === k).length, grad: gr.filter((c) => c.type === k).length,
+      docUndergrad: row ? toInt(row[3]) : null, docGrad: row ? toInt(row[4]) : null,
+    };
+  });
+  const head = (m) => (structuresMd.match(m) ?? [])[1] ?? '';
+  const caveats = mdSection(structuresMd, /^##\s*四、/, 2) ?? '';
+
+  // 和 structures.md 比對（可重做的檢查）
+  const checks = [];
+  for (const t of types) {
+    if (t.docUndergrad !== null && t.docUndergrad !== t.undergrad) checks.push(`類型 ${t.key}：大學部 structures.md ${t.docUndergrad}，資料 ${t.undergrad}`);
+    if (t.docGrad !== null && t.docGrad !== t.grad) checks.push(`類型 ${t.key}：研究所 structures.md ${t.docGrad}，資料 ${t.grad}`);
+  }
+  const ugRows = mdTableRows(mdSection(structuresMd, /^###\s*3\.1/, 3) ?? '');
+  let compared = 0;
+  for (const s of stats.undergrad) {
+    const row = ugRows.find((c) => c[0] === s.label);
+    if (!row) { checks.push(`常見單元：structures.md 3.1 的表沒有「${s.label}」`); continue; }
+    compared++;
+    const docN = toInt(row[1]); const docMean = parseFloat(row[3]);
+    if (docN !== s.n) checks.push(`常見單元「${s.label}」：課數 structures.md ${docN}，網站 ${s.n}`);
+    if (s.mean !== null && docMean.toFixed(2) !== s.mean.toFixed(2)) checks.push(`常見單元「${s.label}」：平均位置 structures.md ${docMean.toFixed(2)}，網站 ${s.mean.toFixed(2)}`);
+  }
+  const regRows = mdTableRows(mdSection(structuresMd, /^###\s*3\.3/, 3) ?? '');
+  const regHead = regRows[0] ?? [];
+  let regCompared = 0;
+  for (const row of regRows.slice(1)) {
+    const k = Object.keys(CAT_LABEL).find((x) => CAT_LABEL[x] === row[0] || CAT_LABEL[x].startsWith(row[0]));
+    if (!k) continue;
+    REGION_GROUPS.forEach((g, i) => {
+      const doc = toInt(row[i + 1]); const v = regionTable[i].counts[k];
+      regCompared++;
+      if (doc !== v) checks.push(`依地區「${row[0]}」${g}：structures.md ${doc}，網站 ${v}`);
+    });
+  }
+  REGION_GROUPS.forEach((g, i) => {
+    const m = (regHead[i + 1] ?? '').match(/（(\d+)）/);
+    if (m && +m[1] !== regionTable[i].n) checks.push(`依地區的課數 ${g}：structures.md ${m[1]}，網站 ${regionTable[i].n}`);
+  });
+  for (const c of checks) warn(SYL, 'structures.md 與資料比對', c);
+  note(SYL, `課程 ${courses.length} 門（大學部 ${courses.filter((c) => c.level === 'undergrad').length}、研究所 ${courses.filter((c) => c.level === 'grad').length}）；structure_type 為「待查證」的 ${courses.length - counted.length} 門不算進統計，統計用大學部 ${ug.length}、研究所 ${gr.length}。`);
+  note(SYL, `單元編碼照 \`scripts/unit_stats.py\`（網站移植在 \`site/scripts/unit-codes.mjs\`）：${totalUnits} 個單元中 ${uncoded} 個編不進任何類別（考試、假期、報告週等），不算位置。`);
+  note(SYL, `和 \`structures.md\` 比對：類型總覽 ${types.length} 類 × 大學部／研究所、3.1 表 ${compared} 個類別的課數與平均位置、3.3 表 ${regCompared} 格；${checks.length ? `${checks.length} 處不一致（見警告）` : '全部一致'}。`);
+
+  return {
+    code: SYL, name: '外部 IGS 導論課盤點', folder: 'syllabi/S7-external', courses, readings, docs, types, stats, regionTable,
+    regionGroups: REGION_GROUPS, categories: CAT.map(([k]) => ({ key: k, label: CAT_LABEL[k] })),
+    caveats, undergradHead: head(/^###\s*3\.1\s*(.+)$/m), checks,
+  };
+}
+
+function renderSyllabiReport(s) {
+  if (!s) return [];
+  const r = report[SYL];
+  const L = [`## ${SYL}：外部課程大綱盤點`, '', `資料夾：\`${s.folder}\`（不是主題資料：不要求時間軸與分期）`, '', `### 警告（${r.warnings.length}）`, ''];
+  if (!r.warnings.length) L.push('沒有發現格式問題。');
+  else {
+    L.push('| 位置 | 問題 |', '|---|---|');
+    for (const w of r.warnings) L.push(`| ${w.where.replace(/\|/g, '\\|')} | ${w.msg.replace(/\|/g, '\\|')} |`);
+  }
+  L.push('', '### 說明', '', ...r.notes.map((n) => `- ${n}`), '');
+  const pend = s.courses.filter((c) => c.pending);
+  L.push('### 待查證項目', '', `${pend.length} 門課的某些欄位含「待查證」：${pend.map((c) => `\`${c.id}\``).join('、') || '（無）'}`, '');
+  return L;
 }
 
 // ---------- main ----------
@@ -853,9 +1024,10 @@ function main() {
   // 網站上有哪些主題（前端只連結這些主題的 id）
   for (const t of topics) t.siteTopics = topics.map((x) => x.code);
   for (const t of topics) t.stats = stats(t);
+  const syl = buildSyllabi();
 
   const generatedAt = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
-  const md = renderReport(topics, generatedAt);
+  const md = renderReport(topics, generatedAt, syl);
   fs.writeFileSync(REPORT_PATH, md);
 
   if (structural.length) {
@@ -869,11 +1041,18 @@ function main() {
   const index = {
     generatedAt, regions: REGIONS, crossLinks,
     topics: topics.map(({ code, folder, name, status, stats, has, periods }) => ({ code, folder, name, status, stats, has, periodCount: periods.length })),
+    // S7 外部課程大綱盤點（首頁卡片與導覽列用）；沒有 syllabi/S7-external/ 時為 null
+    syllabi: syl ? {
+      courses: syl.courses.length, undergrad: syl.courses.filter((c) => c.level === 'undergrad').length, grad: syl.courses.filter((c) => c.level === 'grad').length,
+      readings: syl.readings.length, types: syl.types.filter((t) => t.undergrad + t.grad).length,
+      countries: new Set(syl.courses.map((c) => c.country)).size, warnings: report[SYL].warnings.length,
+    } : null,
   };
+  if (syl) fs.writeFileSync(path.join(OUT_DIR, 'syllabi.json'), JSON.stringify(syl));
   fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify(index));
   fs.writeFileSync(path.join(OUT_DIR, 'report.md'), md);
   const w = topics.reduce((n, t) => n + t.stats.warnings, 0);
-  console.log(`build-data：${topics.length} 個主題，${w} 則警告，報告寫入 site/data-report.md`);
+  console.log(`build-data：${topics.length} 個主題，${w} 則警告${syl ? `；S7 課程大綱 ${syl.courses.length} 門，${report[SYL].warnings.length} 則警告` : ''}，報告寫入 site/data-report.md`);
 }
 
 main();

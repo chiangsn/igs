@@ -1,9 +1,10 @@
-// 進入點：hash 路由（#/、#/t/S1/<分頁>、#/links、#/quality），不需伺服器端 rewrite
+// 進入點：hash 路由（#/、#/t/S1/<分頁>、#/links、#/syllabi/<分頁>、#/quality），不需伺服器端 rewrite
 import './style.css';
-import { loadIndex, loadTopic } from './data';
+import { loadIndex, loadSyllabi, loadTopic } from './data';
 import { renderHome } from './pages/home';
 import { renderLinks } from './pages/links';
 import { renderQuality } from './pages/quality';
+import { renderSyllabi } from './pages/syllabi';
 import { renderTopic } from './pages/topic';
 import { closeDrawer, esc, hideTip } from './ui';
 
@@ -23,6 +24,7 @@ async function route() {
     nav.innerHTML = `<a href="#/" class="${parts.length ? '' : 'on'}">首頁</a>` +
       idx.topics.map((t) => `<a href="#/t/${esc(t.code)}" class="${parts[1] === t.code ? 'on' : ''}" title="${esc(t.name)}">${esc(t.code)}</a>`).join('') +
       (idx.crossLinks.length ? `<a href="#/links" class="${parts[0] === 'links' ? 'on' : ''}">跨主題</a>` : '') +
+      (idx.syllabi ? `<a href="#/syllabi" class="${parts[0] === 'syllabi' ? 'on' : ''}" title="S7 外部 IGS 導論課盤點">課程大綱</a>` : '') +
       `<a href="#/quality" class="${parts[0] === 'quality' ? 'on' : ''}">資料品質</a>`;
     if (parts[0] === 't' && parts[1]) {
       if (!idx.topics.some((t) => t.code === parts[1])) throw new Error(`找不到主題 ${parts[1]}`);
@@ -32,6 +34,10 @@ async function route() {
     } else if (parts[0] === 'links') {
       document.title = '跨主題連結｜IGS 課程發展';
       renderLinks(app, idx);
+    } else if (parts[0] === 'syllabi' && idx.syllabi) {
+      const s = await loadSyllabi();
+      document.title = '課程大綱（外部導論課盤點）｜IGS 課程發展';
+      renderSyllabi(app, s, parts[1] ?? '', parts.slice(2), params);
     } else if (parts[0] === 'quality') {
       document.title = '資料品質｜IGS 課程發展';
       await renderQuality(app);

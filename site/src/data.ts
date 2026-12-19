@@ -138,7 +138,29 @@ export interface Topic extends TopicSummary {
 
 export interface CrossLink { from: ExternalEvent; to: ExternalEvent }
 
-export interface SiteIndex { generatedAt: string; regions: string[]; topics: TopicSummary[]; crossLinks: CrossLink[] }
+// ---------- S7 外部課程大綱盤點（syllabi.json）----------
+export interface SyllabusUnit { text: string; cats: string[] }
+export interface Course {
+  id: string; institution: string; country: string; region: string; title: string; program: string; year: string; language: string;
+  /** 結構類型 A–I 或「待查證」 */
+  type: string; level: 'undergrad' | 'grad'; units: SyllabusUnit[]; textbooks: string[]; assessment: string;
+  url: string; access: string; source: string; notes: string[]; pending: boolean; regionGroup: string;
+}
+export interface CategoryStat { key: string; label: string; n: number; of: number; mean: number | null; band: string }
+export interface StructureType {
+  key: string; name: string; principle: string; textbook: string; heading: string; md: string; undergrad: number; grad: number;
+}
+export interface Syllabi {
+  code: string; name: string; folder: string; courses: Course[]; readings: Reading[]; docs: Doc[]; types: StructureType[];
+  stats: { undergrad: CategoryStat[]; grad: CategoryStat[] };
+  regionTable: { group: string; n: number; counts: Record<string, number> }[];
+  regionGroups: string[]; categories: { key: string; label: string }[];
+  /** structures.md 第四節「方法與限制」 */
+  caveats: string; checks: string[];
+}
+export interface SyllabiSummary { courses: number; undergrad: number; grad: number; readings: number; types: number; countries: number; warnings: number }
+
+export interface SiteIndex { generatedAt: string; regions: string[]; topics: TopicSummary[]; crossLinks: CrossLink[]; syllabi: SyllabiSummary | null }
 
 const base = import.meta.env.BASE_URL;
 let indexPromise: Promise<SiteIndex> | null = null;
@@ -157,6 +179,11 @@ export function loadIndex(): Promise<SiteIndex> {
 export function loadTopic(code: string): Promise<Topic> {
   if (!topicCache.has(code)) topicCache.set(code, getJson<Topic>(`topics/${code}.json`));
   return topicCache.get(code)!;
+}
+
+let syllabiPromise: Promise<Syllabi> | null = null;
+export function loadSyllabi(): Promise<Syllabi> {
+  return (syllabiPromise ??= getJson<Syllabi>('syllabi.json'));
 }
 
 export async function loadReport(): Promise<string> {
