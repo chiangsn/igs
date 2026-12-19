@@ -10,6 +10,9 @@ import { closeDrawer, esc, hideTip } from './ui';
 
 const app = document.getElementById('app')!;
 const nav = document.getElementById('topnav')!;
+const topicNav = document.getElementById('topicnav')!;
+/** 導覽列用的主題標題：去掉「：」之後的副標與括號補充，完整名稱放在 title */
+const navTitle = (name: string) => name.replace(/[：:].*$/, '').replace(/（.*?）|\(.*?\)/g, '').trim() || name;
 let cleanup: (() => void) | undefined;
 
 async function route() {
@@ -21,15 +24,19 @@ async function route() {
   const params = new URLSearchParams(query);
   try {
     const idx = await loadIndex();
+    // 第二列：各主題（顯示標題，不顯示代號）
+    topicNav.innerHTML = idx.topics.map((t) => `<a href="#/t/${esc(t.code)}" class="${parts[0] === 't' && parts[1] === t.code ? 'on' : ''}" title="${esc(t.name)}">${esc(navTitle(t.name))}</a>`).join('');
+    // 手機上主題列可以橫向捲動：把目前的主題捲進畫面
+    const onTopic = topicNav.querySelector<HTMLElement>('a.on');
+    topicNav.scrollLeft = onTopic ? onTopic.offsetLeft - 24 : 0;
     nav.innerHTML = `<a href="#/" class="${parts.length ? '' : 'on'}">首頁</a>` +
-      idx.topics.map((t) => `<a href="#/t/${esc(t.code)}" class="${parts[1] === t.code ? 'on' : ''}" title="${esc(t.name)}">${esc(t.code)}</a>`).join('') +
       (idx.crossLinks.length ? `<a href="#/links" class="${parts[0] === 'links' ? 'on' : ''}">跨主題</a>` : '') +
-      (idx.syllabi ? `<a href="#/syllabi" class="${parts[0] === 'syllabi' ? 'on' : ''}" title="S7 外部 IGS 導論課盤點">課程大綱</a>` : '') +
+      (idx.syllabi ? `<a href="#/syllabi" class="${parts[0] === 'syllabi' ? 'on' : ''}" title="外部 IGS 導論課盤點">課程大綱</a>` : '') +
       `<a href="#/quality" class="${parts[0] === 'quality' ? 'on' : ''}">資料品質</a>`;
     if (parts[0] === 't' && parts[1]) {
       if (!idx.topics.some((t) => t.code === parts[1])) throw new Error(`找不到主題 ${parts[1]}`);
       const t = await loadTopic(parts[1]);
-      document.title = `${t.code} ${t.name}｜IGS 課程發展`;
+      document.title = `${t.name}｜IGS 課程發展`;
       cleanup = renderTopic(app, t, parts[2] ?? '', parts.slice(3), params);
     } else if (parts[0] === 'links') {
       document.title = '跨主題連結｜IGS 課程發展';

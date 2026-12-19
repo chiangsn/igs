@@ -36,7 +36,7 @@ type Cleanup = (() => void) | undefined;
 export function renderTopic(root: HTMLElement, t: Topic, tab: string, rest: string[], params: URLSearchParams): Cleanup {
   const tabs = topicTabs(t);
   root.innerHTML = `
-    <div class="topic-head"><span class="topic-code">${esc(t.code)}</span><h1>${esc(t.name)}</h1></div>
+    <div class="topic-head"><h1>${esc(t.name)}</h1></div>
     <nav class="tabs">${tabs.map(([k, label]) => `<a href="#/t/${t.code}${k ? '/' + k : ''}" class="${k === tab ? 'on' : ''}">${esc(label)}</a>`).join('')}</nav>
     <div id="tab"></div>`;
   const host = root.querySelector('#tab') as HTMLElement;

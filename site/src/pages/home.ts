@@ -18,7 +18,6 @@ export function renderHome(root: HTMLElement, idx: SiteIndex) {
       const regs = Object.entries(s.regionCounts).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       const max = Math.max(1, ...regs.map((r) => r[1]));
       return `<a class="topic-card" href="#/t/${esc(t.code)}">
-        <div class="topic-code">${esc(t.code)}</div>
         <h3>${esc(t.name)}</h3>
         ${t.status ? `<p class="muted small">${esc(t.status)}</p>` : ''}
         <div class="mini-stats">
@@ -36,7 +35,6 @@ export function renderHome(root: HTMLElement, idx: SiteIndex) {
     }).join('') || '<p class="empty">topics/ 底下還沒有主題。</p>'}</div>
     ${idx.syllabi ? `<h2>課程大綱</h2>
     <div class="topic-grid"><a class="topic-card" href="#/syllabi">
-      <div class="topic-code">S7</div>
       <h3>外部 IGS 導論課盤點</h3>
       <p class="muted small">其他學校、教科書與學會的導論課怎麼組織一學期：課程清單、結構類型、常見單元。是外部課程的盤點，不是本院的課程設計。</p>
       <div class="mini-stats">

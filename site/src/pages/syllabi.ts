@@ -18,7 +18,7 @@ export function renderSyllabi(root: HTMLElement, s: Syllabi, tab: string, rest: 
   const ug = s.courses.filter((c) => c.level === 'undergrad').length;
   const countries = new Set(s.courses.map((c) => c.country)).size;
   root.innerHTML = `
-    <div class="topic-head"><span class="topic-code">${esc(s.code)}</span><h1>課程大綱：${esc(s.name)}</h1></div>
+    <div class="topic-head"><h1>課程大綱：${esc(s.name)}</h1></div>
     <div class="card claim">
       <p>這裡是其他學校、教科書與學會的 Introduction to Global Studies 導論課盤點（S7），看外部怎麼組織一學期：${s.courses.length} 門課（大學部 ${ug}、研究所 ${s.courses.length - ug}），來自 ${countries} 個國家或地區。<b>這是外部課程的盤點，不是本院的課程設計</b>；本院的大綱由 SY 另外發展。</p>
       <p class="claim-note muted">單元類別是用關鍵字粗略編碼的（S7 的 <code>scripts/unit_stats.py</code>），只看趨勢：一個單元可以同時編進好幾類；各課的單元粒度不一，比例算的是「有沒有」這類單元，不是花了幾週；樣本取決於哪些學校公開大綱（北美與亞洲較多），不是隨機抽樣。（取自 <code>structures.md</code> 第四節）</p>
