@@ -2,6 +2,7 @@
 import * as d3 from 'd3';
 import type { Concept, Topic } from '../data';
 import { regionZh } from '../data';
+import { drawBreak, timeScale } from '../timescale';
 import { bindEventRefs, esc, hideTip, linkifyIds, pendingBadge, showTip, slotVar, sourceHtml, yearText } from '../ui';
 
 const LANES = ['East Asia', 'Southeast Asia', 'South Asia', 'Middle East & North Africa', 'Sub-Saharan Africa', 'Europe', 'North America', 'Latin America & Caribbean', 'Oceania & Pacific', 'Arctic', 'Global'];
@@ -19,11 +20,11 @@ export function renderConcepts(root: HTMLElement, t: Topic) {
       <span class="muted small" id="ccount"></span>
     </div></div>
     <div class="card"><h3>概念系譜圖</h3>
-      <p class="muted small">橫軸為概念首次提出或制度化的大致年份，縱軸為起源區域。一個概念有多個起源區域時，以垂直線連接。<span class="pending-text">橙色外框＝待查證</span>。點擊看定義。</p>
+      <p class="muted small">橫軸為概念首次提出或制度化的大致年份，縱軸為起源區域。一個概念有多個起源區域時，以垂直線連接。概念較少的早期會壓縮在虛線左側。<span class="pending-text">橙色外框＝待查證</span>。點擊看定義。</p>
       ${cgroups.length ? `<div class="legend">${cgroups.map((g, i) => `<span class="legend-item"><i style="background:${slotVar(i)}"></i>${esc(g.label)}</span>`).join('')}<span class="muted small">（依 topic-config.json 的 conceptGroups，按 concepts.csv 的排列分組）</span></div>` : ''}
       <div id="cchart" class="timeline"></div></div>
     <div class="grid-side">
-      <div class="card" id="cdetail"><p class="muted">點選圖上的概念或下方列表查看定義。</p></div>
+      <div class="card sticky-side" id="cdetail"><p class="muted">點選圖上的概念或列表查看定義。</p></div>
       <div class="card"><h3>概念列表</h3><div id="clist"></div></div>
     </div>`;
 
@@ -55,9 +56,9 @@ export function renderConcepts(root: HTMLElement, t: Topic) {
     (root.querySelector('#ccount') as HTMLElement).textContent = `${list.length} / ${t.concepts.length} 個概念`;
     host.innerHTML = '';
     const lanes = LANES.filter((r) => t.concepts.some((c) => c.regions.includes(r)));
-    const W = Math.max(host.clientWidth, 700); const M = { l: 140, r: 150, t: 10, b: 26 };
+    const W = Math.max(host.clientWidth, 700); const M = { l: 140, r: 150, t: 10, b: 36 };
     const years = t.concepts.map((c) => c.year).filter((y): y is number => y !== null);
-    const x = d3.scaleLinear().domain([Math.floor((d3.min(years)! - 3) / 5) * 5, d3.max(years)! + 3]).range([0, W - M.l - M.r]);
+    const ts = timeScale(years, [0, W - M.l - M.r], [3, 3]); const x = ts.x;
     // 標籤排版：每個泳道內分列放置，水平重疊就往下一列，避免文字互相覆蓋
     const ROW = 15; const PAD = 8;
     const textW = (s: string) => [...s].reduce((w, ch) => w + (/[⺀-￿]/.test(ch) ? 12 : 6.6), 0);
@@ -81,7 +82,8 @@ export function renderConcepts(root: HTMLElement, t: Topic) {
     const py = (p: Placed) => laneTop.get(p.region)! + 10 + p.row * ROW;
     const svg = d3.select(host).append('svg').attr('width', W).attr('height', H);
     const g = svg.append('g').attr('transform', `translate(${M.l},${M.t})`);
-    g.append('g').attr('class', 'axis grid').attr('transform', `translate(0,${acc})`).call(d3.axisBottom(x).ticks(10).tickFormat(d3.format('d')).tickSize(-acc));
+    g.append('g').attr('class', 'axis grid').attr('transform', `translate(0,${acc})`).call(d3.axisBottom(x).tickValues(ts.ticks).tickFormat(d3.format('d')).tickSize(-acc));
+    drawBreak(g, ts, 0, acc);
     lanes.forEach((r, i) => {
       g.append('text').attr('x', -10).attr('y', laneTop.get(r)! + 14).attr('text-anchor', 'end').attr('class', 'lane-label').text(regionZh(r));
       if (i) g.append('line').attr('x1', -M.l).attr('x2', W - M.l - M.r).attr('y1', laneTop.get(r)!).attr('y2', laneTop.get(r)!).attr('class', 'lane-sep');

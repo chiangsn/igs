@@ -1,7 +1,7 @@
 // 網絡圖：linked_ids 合併為無向邊；節點依區域聚集，跨區域的邊以強調色顯示
 import * as d3 from 'd3';
 import type { EventItem, ExternalEvent, Topic } from '../data';
-import { regionZh } from '../data';
+import { regionZh, topicTitle } from '../data';
 import { filterEvents, getFilters, renderFilterBar } from '../filters';
 import { esc, eventHref, eventTip, hideTip, legendHtml, palette, showEvent, showTip, slotVar } from '../ui';
 
@@ -71,7 +71,7 @@ export function renderNetwork(root: HTMLElement, t: Topic) {
     const extTopics = [...new Set(nodes.filter((n) => n.ext).map((n) => n.ext!.topic))];
     (root.querySelector('#netStats') as HTMLElement).textContent =
       `${nodes.length - nodes.filter((n) => n.ext).length} 個事件、${local.length} 條連結，其中跨區域 ${cross} 條（${local.length ? Math.round((cross / local.length) * 100) : 0}%）` +
-      (extPairs.length ? `；另有 ${extPairs.length} 條連到 ${extTopics.join('、')}` : '');
+      (extPairs.length ? `；另有 ${extPairs.length} 條連到${extTopics.map((c) => `「${topicTitle(c)}」`).join('')}` : '');
     const p = palette(t, f.colorBy);
     (root.querySelector('#legend') as HTMLElement).innerHTML = legendHtml(p);
 
@@ -86,16 +86,13 @@ export function renderNetwork(root: HTMLElement, t: Topic) {
     const svg = d3.select(host).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '事件網絡圖');
     const zoomG = svg.append('g');
     svg.call(d3.zoom<SVGSVGElement, unknown>().scaleExtent([0.4, 4]).on('zoom', (ev) => zoomG.attr('transform', ev.transform)));
-    for (const [r, [ax, ay]] of anchor) {
-      zoomG.append('text').attr('x', ax).attr('y', ay - 52).attr('text-anchor', 'middle').attr('class', 'net-region').text(regionZh(r));
-    }
     const linkSel = zoomG.append('g').selectAll('line').data(links).join('line')
       .attr('class', (d) => (d.ext ? 'edge ext' : d.cross ? 'edge cross' : 'edge'));
     const r = (n: N) => 4 + Math.sqrt(n.deg) * 2;
     const nodeSel = zoomG.append('g').selectAll<SVGCircleElement, N>('circle').data(nodes).join('circle')
       .attr('r', r).attr('class', (d) => `node${d.ext ? ' ext' : ''}${d.e.pending ? ' ev-pending' : ''}`).style('fill', (d) => (d.ext ? null : slotVar(p.slot(d.e))))
       .on('mousemove', (ev, d) => {
-        showTip(ev, (d.ext ? `<div class="muted">${esc(d.ext.topic)} 的事件（點擊前往）</div>` : '') + eventTip(d.e) + `<div class="muted">連結 ${d.deg}</div>`);
+        showTip(ev, (d.ext ? `<div class="muted">${esc(topicTitle(d.ext.topic))} 的事件（點擊前往）</div>` : '') + eventTip(d.e) + `<div class="muted">連結 ${d.deg}</div>`);
         const nb = new Set([d.e.id]);
         for (const l of links) { const s = (l.source as N).e.id; const tt = (l.target as N).e.id; if (s === d.e.id) nb.add(tt); if (tt === d.e.id) nb.add(s); }
         nodeSel.classed('dim', (n) => !nb.has(n.e.id));
@@ -108,6 +105,17 @@ export function renderNetwork(root: HTMLElement, t: Topic) {
         .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
         .on('end', (ev, d) => { if (!ev.active) sim!.alphaTarget(0); d.fx = null; d.fy = null; }));
 
+    // 區域名稱畫在最上層、放在該群最高的點上方，才不會被點蓋住
+    const labelSel = zoomG.append('g').selectAll<SVGTextElement, string>('text').data(lanes).join('text')
+      .attr('text-anchor', 'middle').attr('class', 'net-region').text(regionZh);
+    const byLane = d3.group(nodes, (n) => n.e.region);
+    const placeLabels = () => labelSel.each(function (rg) {
+      const [ax, ay] = anchor.get(rg)!;
+      const near = byLane.get(rg)!.filter((n) => Math.hypot(n.x! - ax, n.y! - ay) < 95 && Math.abs(n.x! - ax) < 50);
+      const top = near.length ? d3.min(near, (n) => n.y! - r(n))! : ay;
+      d3.select(this).attr('x', ax).attr('y', Math.max(top - 8, 14));
+    });
+
     sim = d3.forceSimulation(nodes)
       .force('link', d3.forceLink<N, E>(links).distance((l) => (l.cross ? 120 : 30)).strength((l) => (l.cross ? 0.02 : 0.3)))
       .force('charge', d3.forceManyBody().strength(-18))
@@ -115,9 +123,11 @@ export function renderNetwork(root: HTMLElement, t: Topic) {
       .force('y', d3.forceY<N>((n) => anchor.get(n.e.region)?.[1] ?? H / 2).strength(0.12))
       .force('collide', d3.forceCollide<N>((n) => r(n) + 1.5))
       .on('tick', () => {
+        for (const n of nodes) { const k = r(n) + 2; n.x = Math.max(k, Math.min(W - k, n.x!)); n.y = Math.max(k + 20, Math.min(H - k, n.y!)); }
         linkSel.attr('x1', (d) => (d.source as N).x!).attr('y1', (d) => (d.source as N).y!)
           .attr('x2', (d) => (d.target as N).x!).attr('y2', (d) => (d.target as N).y!);
         nodeSel.attr('cx', (d) => d.x!).attr('cy', (d) => d.y!);
+        placeLabels();
       });
 
     // ---- 矩陣 ----

@@ -1,6 +1,6 @@
 // 共用 UI 工具：元素建立、色彩、徽章、事件詳情面板、tooltip
 import type { DerivedBurden, EventItem, ExternalEvent, Link, Topic } from './data';
-import { FLOW_ZH, FLOWS, MECH_ZH, regionZh, TYPE_ZH } from './data';
+import { FLOW_ZH, FLOWS, MECH_ZH, regionZh, topicTitle, TYPE_ZH } from './data';
 
 export function esc(s: unknown): string {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -198,7 +198,7 @@ export function endpoint(id: string, t: Topic): (EventItem | ExternalEvent) & { 
 const endHtml = (id: string, t: Topic) => {
   const e = endpoint(id, t);
   if (!e) return `<span class="muted">${esc(id)}</span>`;
-  const a = e.ext ? `<span class="topic-chip">${esc((e as ExternalEvent).topic)}</span> <a href="${eventHref(id)}">${esc(e.name)}</a>`
+  const a = e.ext ? `<span class="topic-chip">${esc(topicTitle((e as ExternalEvent).topic))}</span> <a href="${eventHref(id)}">${esc(e.name)}</a>`
     : `<a href="#" data-event="${id}">${esc(e.name)}</a>`;
   return `${a}<div class="muted small">${esc(id)} · ${yearText(e)} · ${esc(regionZh(e.region))}${e.countries.length ? ' · ' + esc(e.countries.join('、')) : ''}</div>`;
 };
@@ -277,7 +277,7 @@ export function showEvent(e: EventItem, t: Topic) {
     }).join('')}</ul>` : ''}
     ${other.length ? `<h4>其他主題的相關事件（${other.length}）</h4><ul class="linked">${other.map((id) => {
       const x = t.external?.[id];
-      return x ? `<li><span class="topic-chip">${esc(x.topic)}</span> <a href="${eventHref(id)}">${esc(x.name)}</a> <span class="muted small">${yearText(x)} · ${esc(regionZh(x.region))}</span></li>`
+      return x ? `<li><span class="topic-chip">${esc(topicTitle(x.topic))}</span> <a href="${eventHref(id)}">${esc(x.name)}</a> <span class="muted small">${yearText(x)} · ${esc(regionZh(x.region))}</span></li>`
         : `<li class="muted">${esc(id)}（網站上沒有這個主題或 id）</li>`;
     }).join('')}</ul>` : ''}
   `;

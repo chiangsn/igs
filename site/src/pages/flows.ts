@@ -4,8 +4,9 @@ import * as d3 from 'd3';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { EventItem, ExternalEvent, Link, Topic } from '../data';
-import { FLOW_ZH, FLOWS, MECH_ZH, MECHANISMS, regionZh } from '../data';
+import { FLOW_ZH, FLOWS, MECH_ZH, MECHANISMS, regionZh, topicTitle } from '../data';
 import type { DerivedBurden } from '../data';
+import { drawBreak, timeScale } from '../timescale';
 import { renderMarkdown } from '../markdown';
 import { endpoint, esc, hideTip, mutualLabel, showDerived, showLink, showTip, slotHex, slotVar } from '../ui';
 
@@ -34,6 +35,10 @@ export function renderFlows(root: HTMLElement, t: Topic): () => void {
   // 使用限制（data/links-caveats.md）：一句話放在每個視圖頂端，詳細說明放在可展開的區塊
   const cav = t.linksCaveats;
   const caveatLine = cav ? `<p class="caveat-line">⚠ ${esc(cav.short)}</p>` : '';
+  // 泳道底部的分布：事件集中在最近十幾年的主題用逐年，其他用十年一格
+  const laneYears = [...t.events.map((e) => e.year_start), ...[...ends.values()].map((e) => e.year_start)].filter((y): y is number => y !== null);
+  const laneScale = timeScale(laneYears, [0, 1000]);
+  const laneBin = laneScale.brk !== null && d3.max(laneYears)! - laneScale.brk < 15 ? 1 : 10;
   const distNote = '數量反映的是哪些關係留下了可查的文獻，不等於歷史上的實際分布。';
   const npend = cnt((l) => l.pending);
 
@@ -66,7 +71,7 @@ export function renderFlows(root: HTMLElement, t: Topic): () => void {
       <p class="muted small">弧線連接兩端事件的地點；單向連結有箭頭。<b>全球層級的事件</b>（國際公約、會議、組織）畫在通過地或會議地點，用<span class="key-global">方框</span>標示、弧線改為虛線：那個地點代表的是一個全球制度，不是一國對一國的流動。<span class="key-ext">虛線圓圈</span>是其他主題的事件。橙色光暈＝待查證的連結。${t.derived.length ? '<span class="derived-key"></span>點線（打開開關後）＝<b>網站依事件的國家欄位推導的事件內負擔轉嫁，不是人工標記</b>；兩端畫在國家的代表座標（首都），不是事件地點。' : ''}</p>
       <div id="lmap" class="map"></div></div>
     <div class="card">${caveatLine}<div class="card-head"><h3>區域泳道弧線圖</h3></div>
-      <p class="muted small">每個區域一條泳道（全球層級在最上方），橫軸為年代。泳道底部的淺色長條是該區域<b>所有事件</b>的十年分布（看事件何時變多）；實心點是有跨國連結的事件，弧線是連結（顏色＝第一個 flow，箭頭＝單向；沒有箭頭＝${mutualLabel(t)}；橙色光暈＝待查證）。同一泳道內的跨國連結（例如兩個歐洲國家之間）畫在泳道上方。</p>
+      <p class="muted small">每個區域一條泳道（全球層級在最上方），橫軸為年代。泳道底部的淺色長條是該區域<b>所有事件</b>的${laneBin === 10 ? '十年' : '逐年'}分布（看事件何時變多）；實心點是有跨國連結的事件，弧線是連結（顏色＝第一個 flow，箭頭＝單向；沒有箭頭＝${mutualLabel(t)}；橙色光暈＝待查證）。同一泳道內的跨國連結（例如兩個歐洲國家之間）畫在泳道上方。事件較少的早期會壓縮在虛線左側。</p>
       <div id="llanes" class="lane-arcs"></div></div>
     <div class="card">${caveatLine}<div class="card-head"><h3>斷裂圖：區域 × 分期的各種流動</h3>
       <div class="seg" id="dmode"><button class="on" data-v="n">連結數</button><button data-v="pct">比重</button></div></div>
@@ -162,7 +167,7 @@ export function renderFlows(root: HTMLElement, t: Topic): () => void {
     }
     for (const id of used) {
       const e = ends.get(id)!;
-      const tip = `<div class="tip-title">${esc(e.name)}</div><div class="muted">${e.ext ? `${esc((e as ExternalEvent).topic)} 的事件 · ` : ''}${esc(regionZh(e.region))} · ${e.year_start ?? ''}</div>`;
+      const tip = `<div class="tip-title">${esc(e.name)}</div><div class="muted">${e.ext ? `${esc(topicTitle((e as ExternalEvent).topic))} 的事件 · ` : ''}${esc(regionZh(e.region))} · ${e.year_start ?? ''}</div>`;
       const mk = e.region === 'Global'
         ? L.marker([e.lat!, e.lon!], { icon: L.divIcon({ className: 'global-mark', html: '<span></span>', iconSize: [12, 12] }) })
         : L.circleMarker([e.lat!, e.lon!], { radius: 5, fillColor: e.ext ? ring : ink, fillOpacity: e.ext ? 1 : 0.75, color: e.ext ? ink : ring, weight: e.ext ? 1.5 : 1.5, dashArray: e.ext ? '2 2' : undefined });
@@ -177,10 +182,10 @@ export function renderFlows(root: HTMLElement, t: Topic): () => void {
   const regionsPresent = LANES.filter((r) => t.events.some((e) => e.region === r) || [...ends.values()].some((e) => e.region === r));
   const drawLanes = (links: Link[]) => {
     laneHost.innerHTML = '';
-    const W = Math.max(laneHost.clientWidth, 640); const laneH = 44; const M = { l: 128, r: 16, t: 10, b: 26 };
+    const W = Math.max(laneHost.clientWidth, 640); const laneH = 44; const M = { l: 128, r: 16, t: 10, b: 36 };
     const H = M.t + M.b + laneH * regionsPresent.length;
     const years = [...t.events.map((e) => e.year_start), ...[...ends.values()].map((e) => e.year_start)].filter((y): y is number => y !== null);
-    const x = d3.scaleLinear().domain([Math.floor((d3.min(years)! - 2) / 10) * 10, d3.max(years)! + 2]).range([M.l, W - M.r]);
+    const ts = timeScale(years, [M.l, W - M.r]); const x = ts.x;
     const laneY = (r: string) => M.t + regionsPresent.indexOf(r) * laneH + laneH / 2;
     const svg = d3.select(laneHost).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '區域泳道弧線圖');
     const defs = svg.append('defs');
@@ -190,10 +195,12 @@ export function renderFlows(root: HTMLElement, t: Topic): () => void {
         .append('path').attr('d', 'M0,0 L10,5 L0,10 z').style('fill', flowColor(fl));
     }
     svg.append('g').attr('class', 'axis grid').attr('transform', `translate(0,${H - M.b})`)
-      .call(d3.axisBottom(x).ticks(Math.floor(W / 80)).tickFormat(d3.format('d')).tickSize(-(H - M.t - M.b)));
+      .call(d3.axisBottom(x).tickValues(ts.ticks).tickFormat(d3.format('d')).tickSize(-(H - M.t - M.b)));
+    drawBreak(svg.append('g'), ts, M.t, H - M.b);
     // 泳道與十年分布
-    const decades = d3.range(Math.floor(x.domain()[0] / 10) * 10, x.domain()[1], 10);
-    const dens = regionsPresent.map((r) => decades.map((d) => t.events.filter((e) => e.region === r && e.year_start !== null && Math.floor(e.year_start / 10) * 10 === d).length));
+    const bin = laneBin;
+    const decades = d3.range(Math.floor(x.domain()[0] / 10) * 10, x.domain()[x.domain().length - 1], bin);
+    const dens = regionsPresent.map((r) => decades.map((d) => t.events.filter((e) => e.region === r && e.year_start !== null && Math.floor(e.year_start / bin) * bin === d).length));
     const maxD = Math.max(1, ...dens.flat());
     regionsPresent.forEach((r, i) => {
       const y0 = M.t + i * laneH;
@@ -202,8 +209,8 @@ export function renderFlows(root: HTMLElement, t: Topic): () => void {
       decades.forEach((d, j) => {
         const n = dens[i][j]; if (!n) return;
         const h = (n / maxD) * (laneH - 10);
-        svg.append('rect').attr('x', x(d) + 1).attr('width', Math.max(x(d + 10) - x(d) - 2, 1)).attr('y', y0 + laneH - h).attr('height', h).attr('class', 'lane-density')
-          .on('mousemove', (ev) => showTip(ev, `<div class="tip-title">${esc(regionZh(r))} · ${d} 年代</div>${n} 筆事件（全部 timeline）`)).on('mouseleave', hideTip);
+        svg.append('rect').attr('x', x(d) + 1).attr('width', Math.max(x(d + bin) - x(d) - 2, 1)).attr('y', y0 + laneH - h).attr('height', h).attr('class', 'lane-density')
+          .on('mousemove', (ev) => showTip(ev, `<div class="tip-title">${esc(regionZh(r))} · ${d} 年${bin === 10 ? '代' : ''}</div>${n} 筆事件（全部 timeline）`)).on('mouseleave', hideTip);
       });
     });
     // 弧線
@@ -228,7 +235,7 @@ export function renderFlows(root: HTMLElement, t: Topic): () => void {
       const e = ends.get(id)!;
       svg.append('circle').attr('cx', x(e.year_start!)).attr('cy', laneY(e.region)).attr('r', 4)
         .attr('class', `lane-end${e.ext ? ' ext' : ''}`)
-        .on('mousemove', (ev) => showTip(ev, `<div class="tip-title">${esc(e.name)}</div><div class="muted">${e.ext ? `${esc((e as ExternalEvent).topic)} 的事件 · ` : ''}${esc(regionZh(e.region))} · ${e.year_start}</div>`))
+        .on('mousemove', (ev) => showTip(ev, `<div class="tip-title">${esc(e.name)}</div><div class="muted">${e.ext ? `${esc(topicTitle((e as ExternalEvent).topic))} 的事件 · ` : ''}${esc(regionZh(e.region))} · ${e.year_start}</div>`))
         .on('mouseleave', hideTip);
     }
   };

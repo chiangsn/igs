@@ -2,7 +2,7 @@
 import type { SiteIndex } from '../data';
 import { regionZh } from '../data';
 import { esc } from '../ui';
-import { linkPairs } from './links';
+import { pairBars } from './links';
 
 export function renderHome(root: HTMLElement, idx: SiteIndex) {
   root.innerHTML = `
@@ -17,10 +17,12 @@ export function renderHome(root: HTMLElement, idx: SiteIndex) {
       const pend = s.pending.events + s.pending.readings + s.pending.concepts + s.pending.documents + s.pending.links;
       const regs = Object.entries(s.regionCounts).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       const max = Math.max(1, ...regs.map((r) => r[1]));
+      // 數字方塊的欄數依個數決定，避免最後一個單獨落到下一行
+      const nStat = 4 + (s.documents ? 1 : 0) + (s.links ? 1 : 0) + (s.subdirTabs ?? []).length;
       return `<a class="topic-card" href="#/t/${esc(t.code)}">
         <h3>${esc(t.name)}</h3>
-        ${t.status ? `<p class="muted small">${esc(t.status)}</p>` : ''}
-        <div class="mini-stats">
+        ${t.status ? `<p class="muted small status-line" title="${esc(t.status)}">${esc(t.status)}</p>` : ''}
+        <div class="mini-stats" style="--cols:${nStat <= 5 ? nStat : Math.ceil(nStat / 2)}">
           <div><b>${s.events}</b><span>事件</span></div>
           <div><b>${s.readings}</b><span>讀物</span></div>
           <div><b>${s.concepts}</b><span>概念</span></div>
@@ -37,7 +39,7 @@ export function renderHome(root: HTMLElement, idx: SiteIndex) {
     <div class="topic-grid"><a class="topic-card" href="#/syllabi">
       <h3>外部 IGS 導論課盤點</h3>
       <p class="muted small">其他學校、教科書與學會的導論課怎麼組織一學期：課程清單、結構類型、常見單元。是外部課程的盤點，不是本院的課程設計。</p>
-      <div class="mini-stats">
+      <div class="mini-stats" style="--cols:3">
         <div><b>${idx.syllabi.courses}</b><span>門課</span></div>
         <div><b>${idx.syllabi.undergrad}</b><span>大學部</span></div>
         <div><b>${idx.syllabi.grad}</b><span>研究所</span></div>
@@ -47,7 +49,7 @@ export function renderHome(root: HTMLElement, idx: SiteIndex) {
       </div>
     </a></div>` : ''}
     ${idx.crossLinks.length ? `<h2>跨主題連結</h2>
-    <div class="stat-row">${linkPairs(idx.crossLinks).map((p) => `<a class="stat" href="#/links"><div class="stat-num">${p.links.length}</div><div class="stat-label">${esc(p.a)} ↔ ${esc(p.b)}：timeline 中互相引用的事件連結</div></a>`).join('')}</div>` : ''}
+    <div class="card">${pairBars(idx.crossLinks, () => '#/links')}</div>` : ''}
     <p class="muted small">資料產生時間：${esc(idx.generatedAt)} · <a href="#/quality">資料品質報告</a></p>
   `;
 }

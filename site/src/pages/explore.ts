@@ -4,6 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { EventItem, Topic } from '../data';
 import { regionZh, TYPE_ZH } from '../data';
+import { drawBreak, timeScale } from '../timescale';
 import { filterEvents, getFilters, renderFilterBar } from '../filters';
 import { esc, EVENT_TYPES, eventTip, hideTip, legendHtml, palette, pendingBadge, showEvent, showTip, slotHex, slotVar, yearText } from '../ui';
 
@@ -40,6 +41,10 @@ export function renderExplore(root: HTMLElement, t: Topic) {
   const f = getFilters(t.code);
   let cursor: number | null = null;
   let playing = 0;
+  const allYears = t.events.map((e) => e.year_start).filter((y): y is number => y !== null);
+  const lastEnd = d3.max(t.events, (e) => e.year_end ?? e.year_start ?? undefined)!;
+  const scaleBreak = timeScale(allYears, [0, 1000], [2, 2], lastEnd).brk;
+  const hasBands = t.periods.some((p) => p.start !== null || p.end !== null);
 
   // ---------- 地圖 ----------
   const map = L.map(root.querySelector('#map') as HTMLElement, { worldCopyJump: true, minZoom: 1 }).setView([20, 20], 2);
@@ -77,14 +82,10 @@ export function renderExplore(root: HTMLElement, t: Topic) {
     tlHost.innerHTML = '';
     const p = palette(t, f.colorBy);
     const W = Math.max(tlHost.clientWidth, 700);
-    const M = { top: 34, right: 16, bottom: 28, left: 128 };
-    const yMin = Math.floor(((t.stats.yearMin ?? 1900) - 2) / 10) * 10;
-    const yMax = (t.stats.yearMax ?? 2025) + 2;
+    const M = { top: 50, right: 16, bottom: 36, left: 128 };
     const iw = W - M.left - M.right;
-    const brk = yMin < 1950 && yMax > 1960 ? 1950 : null;
-    const x = brk
-      ? d3.scaleLinear().domain([yMin, brk, yMax]).range([0, iw * 0.14, iw])
-      : d3.scaleLinear().domain([yMin, yMax]).range([0, iw]);
+    const ts = timeScale(allYears, [0, iw], [2, 2], lastEnd);
+    const x = ts.x; const yMin = x.domain()[0]; const yMax = x.domain()[x.domain().length - 1];
     // 泳道：依區域、類型或議題群組。議題群組下一個事件可能出現在多條泳道
     const laneOf = (e: EventItem): string[] => {
       if (lanesBy === 'type') return [e.type];
@@ -113,7 +114,7 @@ export function renderExplore(root: HTMLElement, t: Topic) {
         ends[row] = x1 + R;
         pos.set(`${lane}|${e.id}`, { row, x0, x1 });
       }
-      laneRows.set(lane, Math.max(ends.length, 1));
+      laneRows.set(lane, Math.max(ends.length, 3)); // 至少三列高，才放得下泳道名稱與筆數
     }
     const laneY = new Map<string, number>(); let acc = 0;
     for (const lane of lanes) { laneY.set(lane, acc); acc += laneRows.get(lane)! * rowH + 12; }
@@ -130,7 +131,9 @@ export function renderExplore(root: HTMLElement, t: Topic) {
         .attr('class', i % 2 ? 'band band-alt' : 'band')
         .on('mousemove', (ev) => showTip(ev, `<div class="tip-title">第${'一二三四五六七八九十'[pd.n - 1] ?? pd.n}期：${esc(pd.name)}</div><div class="muted">${esc(pd.label)}</div>`))
         .on('mouseleave', hideTip);
-      g.append('text').attr('x', a + 4).attr('y', -M.top + 16).attr('class', 'band-label').text(`第${'一二三四五六七八九十'[pd.n - 1] ?? pd.n}期`);
+      // 壓縮段的分期很窄時只寫數字，避免標籤疊在一起（滑過色帶可看全名）
+      const num = '一二三四五六七八九十'[pd.n - 1] ?? String(pd.n);
+      if (b - a >= 14) g.append('text').attr('x', a + 3).attr('y', -M.top + 16).attr('class', 'band-label').text(b - a >= 40 ? `第${num}期` : num);
     });
 
     // 泳道
@@ -142,11 +145,12 @@ export function renderExplore(root: HTMLElement, t: Topic) {
       g.append('text').attr('x', -8).attr('y', y0 + Math.min(h, 24) / 2 + 16).attr('text-anchor', 'end').attr('class', 'lane-count').text(`${n} 筆`);
     }
 
-    // 軸
-    const ticks = (brk ? [yMin, 1900, 1950] : []).concat(d3.range(Math.ceil((brk ?? yMin) / 10) * 10 + (brk ? 10 : 0), yMax, 10)).filter((v, i, a) => v >= yMin && a.indexOf(v) === i);
+    // 軸：圖很高，上下各放一次年份，中間加淡格線
+    g.insert('g', '.lane-sep').attr('class', 'axis grid').attr('transform', 'translate(0,-4)').style('pointer-events', 'none')
+      .call(d3.axisTop(x).tickValues(ts.ticks).tickFormat((d) => String(d)).tickSize(-acc - 4).tickPadding(4));
     g.append('g').attr('transform', `translate(0,${acc})`).attr('class', 'axis')
-      .call(d3.axisBottom(x).tickValues(ticks).tickFormat((d) => String(d)).tickSizeOuter(0));
-    if (brk) g.append('text').attr('x', x(brk) - 4).attr('y', acc + 24).attr('text-anchor', 'end').attr('class', 'axis-note').text('← 比例壓縮');
+      .call(d3.axisBottom(x).tickValues(ts.ticks).tickFormat((d) => String(d)).tickSizeOuter(0));
+    drawBreak(g, ts, -4, acc);
 
     // 事件
     const marks = g.append('g');
@@ -211,7 +215,7 @@ export function renderExplore(root: HTMLElement, t: Topic) {
     playBtn.textContent = '❚❚'; playBtn.setAttribute('aria-label', '暫停');
     setCursor(y);
     playing = window.setInterval(() => {
-      y += y < 1950 ? 5 : 1;
+      y += scaleBreak !== null && y < scaleBreak ? 5 : 1;
       if (y > +slider.max) { stop(); setCursor(+slider.max); return; }
       setCursor(y);
     }, 260);
@@ -220,7 +224,7 @@ export function renderExplore(root: HTMLElement, t: Topic) {
   const laneSeg = root.querySelector('#laneSeg') as HTMLElement;
   const noteEl = root.querySelector('#tlNote') as HTMLElement;
   const setNote = () => {
-    noteEl.textContent = `依${LANE_ZH[lanesBy]}分泳道${lanesBy === 'group' ? '（一筆事件標了多個群組的關鍵字時，會出現在多條泳道）' : ''}；色帶為 ${t.code} 的歷史分期；1950 年前比例壓縮；橙色外框＝待查證。`;
+    noteEl.textContent = `依${LANE_ZH[lanesBy]}分泳道${lanesBy === 'group' ? '（一筆事件標了多個群組的關鍵字時，會出現在多條泳道）' : ''}${hasBands ? '；色帶為本主題的歷史分期' : ''}${scaleBreak !== null ? `；事件較少的 ${scaleBreak} 年以前比例壓縮（虛線左側）` : ''}；橙色外框＝待查證。`;
   };
   setNote();
   laneSeg.onclick = (ev) => {

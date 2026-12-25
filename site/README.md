@@ -16,6 +16,7 @@ site/
    ├─ main.ts               hash 路由（#/、#/t/S1/explore、#/links、#/quality…）
    ├─ data.ts               JSON 型別、載入、中文標籤
    ├─ filters.ts            時間軸／地圖／網絡圖共用的篩選條件
+   ├─ timescale.ts          年份比例尺：早期資料少時壓縮在左側，分界年依資料決定
    ├─ ui.ts                 色彩、徽章、事件詳情抽屜、tooltip
    ├─ markdown.ts           marked + DOMPurify，並把 T###／S1-T###／S1-###／S4-D### 轉成連結、標示「待查證」
    ├─ charts.ts             統計趨勢圖（折線＋範圍色帶、堆疊面積、橫條、直條）

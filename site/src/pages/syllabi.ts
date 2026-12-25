@@ -166,7 +166,7 @@ function renderTypes(root: HTMLElement, s: Syllabi) {
       const cs = s.courses.filter((c) => c.type === t.key);
       return `<div class="card" id="type-${t.key}">
         <div class="card-head"><h3>${esc(t.heading || `${t.key} ${t.name}`)}</h3><span class="muted small">大學部 ${t.undergrad} · 研究所 ${t.grad}</span></div>
-        <p><b>決定順序的原則：</b>${esc(t.principle)}${t.textbook && t.textbook !== '—' ? `<br><span class="muted small">教科書中的對應：${esc(t.textbook)}</span>` : ''}</p>
+        <p><b>決定順序的原則：</b>${esc(t.principle)}${t.textbook && t.textbook !== '—' ? `<br><span class="muted small">教科書中的對應：${esc(t.textbook).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</span>` : ''}</p>
         ${t.md ? `<details><summary class="muted">定義、優缺點與實例（structures.md）</summary><div class="md" data-type-md="${t.key}"></div></details>` : ''}
         ${cs.length ? `<div class="chips">${cs.map((c) => `<a class="chip ghost" href="#/syllabi?id=${esc(c.id)}" title="${esc(c.title)}">${esc(c.institution)}${c.level === 'grad' ? '（研究所）' : ''}</a>`).join('')}</div>
         <a class="small" href="#/syllabi?type=${t.key}">在課程清單中看這 ${cs.length} 門課 →</a>` : ''}

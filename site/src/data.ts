@@ -173,8 +173,17 @@ async function getJson<T>(p: string): Promise<T> {
 }
 
 export function loadIndex(): Promise<SiteIndex> {
-  return (indexPromise ??= getJson<SiteIndex>('index.json'));
+  return (indexPromise ??= getJson<SiteIndex>('index.json').then((idx) => {
+    for (const t of idx.topics) titles.set(t.code, shortTitle(t.name));
+    return idx;
+  }));
 }
+
+/** 主題的短標題：去掉「：」之後的副標與括號補充 */
+const shortTitle = (name: string) => name.replace(/[：:].*$/, '').replace(/（.*?）|\(.*?\)/g, '').trim() || name;
+const titles = new Map<string, string>();
+/** 由代號查短標題（畫面上一律顯示標題，不顯示代號） */
+export const topicTitle = (code: string) => titles.get(code) ?? code;
 
 export function loadTopic(code: string): Promise<Topic> {
   if (!topicCache.has(code)) topicCache.set(code, getJson<Topic>(`topics/${code}.json`));

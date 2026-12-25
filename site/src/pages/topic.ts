@@ -3,7 +3,7 @@ import type { Topic } from '../data';
 import { renderChart } from '../charts';
 import { bindToc, renderMarkdown, tocHtml } from '../markdown';
 import { esc, eventHref, scanIds, showEvent, yearText } from '../ui';
-import { regionZh } from '../data';
+import { regionZh, topicTitle } from '../data';
 import { renderConcepts } from './concepts';
 import { renderDocuments } from './documents';
 import { renderExplore } from './explore';
@@ -134,6 +134,6 @@ function refsPanel(md: string, t: Topic): string {
     ${block('個事件', ev.length, ev.map((e) => `<li><span class="mono muted small">${esc(e.id)}</span> <a href="#" data-event="${e.id}">${esc(e.name)}</a> <span class="muted small">${yearText(e)} · ${esc(regionZh(e.region))}</span></li>`).join(''))}
     ${block('份一手文件', dc.length, dc.map((d) => `<li><span class="mono muted small">${esc(d.id)}</span> <a href="#/t/${t.code}/documents?id=${d.id}">${esc(d.title)}</a> <span class="muted small">${d.year ?? ''}</span></li>`).join(''))}
     ${block('筆讀物', rd.length, rd.map((r) => `<li><span class="mono muted small">${esc(r.id)}</span> <a href="#/t/${t.code}/readings?id=${r.id}">${esc(r.title)}</a> <span class="muted small">${r.year ?? ''}</span></li>`).join(''))}
-    ${block('個其他主題事件', ext.length, ext.map((id) => { const x = t.external[id]; return `<li><span class="topic-chip">${esc(id.split('-')[0])}</span> <a href="${eventHref(id)}">${esc(x?.name ?? id)}</a></li>`; }).join(''))}
+    ${block('個其他主題事件', ext.length, ext.map((id) => { const x = t.external[id]; return `<li><span class="topic-chip">${esc(topicTitle(id.split('-')[0]))}</span> <a href="${eventHref(id)}">${esc(x?.name ?? id)}</a></li>`; }).join(''))}
   </div></div>`;
 }
