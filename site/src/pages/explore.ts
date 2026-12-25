@@ -4,6 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { EventItem, Topic } from '../data';
 import { regionZh, TYPE_ZH } from '../data';
+import { spreadPoints } from '../spread';
 import { drawBreak, timeScale } from '../timescale';
 import { filterEvents, getFilters, renderFilterBar } from '../filters';
 import { esc, EVENT_TYPES, eventTip, hideTip, legendHtml, palette, pendingBadge, showEvent, showTip, slotHex, slotVar, yearText } from '../ui';
@@ -32,7 +33,7 @@ export function renderExplore(root: HTMLElement, t: Topic) {
       <span class="muted small">拖曳或播放：顯示到該年為止開始的事件；近 ${RECENT} 年內開始的事件放大。</span>
     </div>
     <div class="card"><div class="card-head"><h3>地圖</h3><span id="count" class="muted"></span></div><div id="legendMap"></div><div id="map" class="map"></div>
-      <p class="muted small">座標為事件代表地點的近似位置（城市或區域中心）。全球／跨國事件標在會議或公約通過地。</p></div>
+      <p class="muted small">座標為事件代表地點的近似位置（城市或區域中心）。全球／跨國事件標在會議或公約通過地。同一地點或太靠近的事件會散開排列，不互相蓋住，所以點會稍微偏離實際位置；放大後會更接近。</p></div>
     <div class="card"><div class="card-head"><h3>時間軸</h3>
       <span class="lane-switch"><span class="muted small">泳道</span><span class="seg" id="laneSeg">${laneModes.map((m) => `<button data-v="${m}" class="${m === lanesBy ? 'on' : ''}">${LANE_ZH[m]}</button>`).join('')}</span></span></div>
       <p class="muted small" id="tlNote"></p><div id="legendTl"></div><div id="timeline" class="timeline"></div></div>
@@ -60,21 +61,25 @@ export function renderExplore(root: HTMLElement, t: Topic) {
     const p = palette(t, f.colorBy);
     const ring = getComputedStyle(document.documentElement).getPropertyValue('--surface-1').trim();
     const warnC = getComputedStyle(document.documentElement).getPropertyValue('--warning').trim();
+    const spots = spreadPoints(map, events);
     for (const e of events) {
       if (e.lat === null || e.lon === null) continue;
       if (cursor !== null && (e.year_start ?? 0) > cursor) continue;
+      const spot = spots.get(e.id)!;
       const recent = cursor !== null && (e.year_start ?? 0) > cursor - RECENT;
       const faded = cursor !== null && !recent;
-      const m = L.circleMarker([e.lat, e.lon], {
+      const m = L.circleMarker(spot.at, {
         radius: recent ? 9 : 6, fillColor: slotHex(p.slot(e)), fillOpacity: faded ? 0.35 : 0.9,
         color: e.pending ? warnC : ring, weight: e.pending ? 2.5 : 1.5, opacity: faded ? 0.5 : 1,
       });
-      m.on('mouseover', (ev) => showTip(ev.originalEvent as MouseEvent, eventTip(e)));
+      m.on('mouseover', (ev) => showTip(ev.originalEvent as MouseEvent, eventTip(e) + (spot.n > 1 ? `<div class="muted">這個地點有 ${spot.n} 筆事件</div>` : '')));
       m.on('mouseout', hideTip);
       m.on('click', () => { hideTip(); showEvent(e, t); });
       m.addTo(layer);
     }
   };
+
+  map.on('zoomend', () => drawMap(filterEvents(t, f))); // 散開的位移以像素計，縮放後重算
 
   // ---------- 時間軸 ----------
   const tlHost = root.querySelector('#timeline') as HTMLElement;

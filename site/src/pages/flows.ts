@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import type { EventItem, ExternalEvent, Link, Topic } from '../data';
 import { FLOW_ZH, FLOWS, MECH_ZH, MECHANISMS, regionZh, topicTitle } from '../data';
 import type { DerivedBurden } from '../data';
+import { timeColumns } from '../timecols';
 import { drawBreak, timeScale } from '../timescale';
 import { renderMarkdown } from '../markdown';
 import { endpoint, esc, hideTip, mutualLabel, showDerived, showLink, showTip, slotHex, slotVar } from '../ui';
@@ -243,11 +244,7 @@ export function renderFlows(root: HTMLElement, t: Topic): () => void {
   // ---------- 3. 斷裂圖 ----------
   const disHost = root.querySelector('#ldis') as HTMLElement;
   let disMode = 'n';
-  const usable = t.periods.filter((p) => p.start !== null || p.end !== null);
-  const cols = usable.length
-    ? usable.map((p) => ({ label: `第${'一二三四五六七八九十'[p.n - 1] ?? p.n}期`, sub: p.start === null ? `${p.end} 前` : p.end === null ? `${p.start}–` : `${p.start}–${p.end}`,
-      test: (y: number) => (p.start === null || y >= p.start) && (p.end === null || y <= p.end) }))
-    : d3.range(Math.floor(yMin / 10) * 10, yMax + 1, 10).map((d) => ({ label: `${d}s`, sub: '', test: (y: number) => Math.floor(y / 10) * 10 === d }));
+  const cols = timeColumns(t).cols;
   const drawDis = (links: Link[]) => {
     const rows = regionsPresent.filter((r) => links.some((l) => [l.from_id, l.to_id].some((id) => ends.get(id)?.region === r)));
     const cell = (r: string, j: number) => {
@@ -256,14 +253,15 @@ export function renderFlows(root: HTMLElement, t: Topic): () => void {
     };
     const cells = rows.map((r) => cols.map((_c, j) => cell(r, j)));
     const max = Math.max(1, ...cells.flat().flatMap((c) => c.by));
-    const bw = 7; const ch = 40;
+    const ch = 44; // 柱寬隨欄寬放大，欄少時才不會縮成一小團
+    const bw = Math.max(7, Math.min(15, Math.floor((((disHost.clientWidth || 800) - 130) / cols.length) * 0.7 / FLOWS.length) - 2));
     const mini = (c: { n: number; by: number[] }, r: string, col: string) => {
       if (!c.n) return '';
       const tot = c.by.reduce((a, b) => a + b, 0);
       return `<svg width="${FLOWS.length * (bw + 2)}" height="${ch}" class="dis-mini">${c.by.map((v, k) => {
         const h = disMode === 'pct' ? (tot ? (v / tot) * ch : 0) : (v / max) * ch;
         return v ? `<rect x="${k * (bw + 2)}" y="${ch - h}" width="${bw}" height="${Math.max(h, 1)}" rx="1.5" style="fill:${flowColor(FLOWS[k])}"><title>${esc(regionZh(r))} · ${esc(col)} · ${esc(FLOW_ZH[FLOWS[k]])}：${v}${disMode === 'pct' ? `（${Math.round((v / tot) * 100)}%）` : ''}</title></rect>` : '';
-      }).join('')}</svg><div class="dis-n">${c.n} 條</div>`;
+      }).join('')}<line x1="0" x2="${FLOWS.length * (bw + 2) - 2}" y1="${ch - 0.5}" y2="${ch - 0.5}" class="dis-base"/></svg><div class="dis-n">${c.n} 條</div>`;
     };
     disHost.innerHTML = rows.length ? `<div class="table-wrap"><table class="dis"><thead><tr><th></th>${cols.map((c) => `<th>${esc(c.label)}${c.sub ? `<div class="muted small">${esc(c.sub)}</div>` : ''}</th>`).join('')}</tr></thead><tbody>${
       rows.map((r, i) => `<tr><th>${esc(regionZh(r))}</th>${cols.map((c, j) => `<td>${mini(cells[i][j], r, c.label)}</td>`).join('')}</tr>`).join('')

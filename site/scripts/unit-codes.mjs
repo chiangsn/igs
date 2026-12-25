@@ -52,7 +52,7 @@ export function categoryStats(courses) {
       if (i >= 0) pos.push(i / Math.max(1, cu.length - 1));
     }
     const mean = pos.length ? pos.reduce((a, b) => a + b, 0) / pos.length : null;
-    return { key: k, label: LABEL[k], n: pos.length, of: courses.length, mean, band: mean === null ? '' : band(mean) };
+    return { key: k, label: LABEL[k], n: pos.length, of: courses.length, mean, band: mean === null ? '' : band(mean), pos: pos.map((x) => +x.toFixed(3)) };
   });
 }
 

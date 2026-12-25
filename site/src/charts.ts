@@ -22,7 +22,7 @@ const num = (r: Row, c: string | undefined) => (c && typeof r[c] === 'number' ? 
 export function renderChart(host: HTMLElement, c: StatChart, opts: { compact?: boolean } = {}) {
   const compact = !!opts.compact;
   const series = c.series ?? [];
-  const legend = series.length > 1
+  const legend = series.length > 1 && !(c.multiples && !compact)
     ? `<div class="legend">${series.map((s, i) => `<span class="legend-item"><i style="background:${slotVar(i)}"></i>${esc(s.label)}</span>`).join('')}</div>` : '';
   host.innerHTML = `
     <div class="chart-head"><h4>${esc(c.title)}</h4><span class="muted small">${esc(c.unit)}</span></div>
@@ -35,6 +35,7 @@ export function renderChart(host: HTMLElement, c: StatChart, opts: { compact?: b
   if (c.kind === 'bar') return drawBar(svgHost, c, W);
   const H = compact ? 190 : 280;
   if (c.kind === 'columns') return drawColumns(svgHost, c, W, H);
+  if (c.multiples && !compact) return drawMultiples(svgHost, c, W);
   return drawSeries(svgHost, c, W, H);
 }
 
@@ -109,6 +110,36 @@ function drawSeries(host: HTMLElement, c: StatChart, W: number, H: number) {
     .on('mouseleave', () => { cross.style('display', 'none'); dots.selectAll('*').remove(); hideTip(); });
 }
 
+// ---------- 小倍數圖：每條線一格，其他線以灰色襯底，座標軸相同 ----------
+function drawMultiples(host: HTMLElement, c: StatChart, W: number) {
+  const xk = c.x!; const series = c.series ?? [];
+  const rows = (c.data as Row[]).filter((r) => num(r, xk) !== null && series.some((s) => num(r, s.col) !== null)).sort((a, b) => num(a, xk)! - num(b, xk)!);
+  const cols = W >= 480 ? 3 : 2; const gap = 10; const w = (W - gap * (cols - 1)) / cols; const h = 132;
+  const M = { l: 26, r: 6, t: 20, b: 20 };
+  const x = d3.scaleLinear().domain(d3.extent(rows, (r) => num(r, xk)!) as [number, number]).range([M.l, w - M.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => d3.max(series, (s) => num(r, s.col) ?? 0)) ?? 1]).nice().range([h - M.b, M.t]);
+  const line = (col: string) => d3.line<Row>().defined((r) => num(r, col) !== null).x((r) => x(num(r, xk)!)).y((r) => y(num(r, col)!))(rows);
+  const wrap = d3.select(host).append('div').attr('class', 'multiples').style('grid-template-columns', `repeat(${cols}, minmax(0, 1fr))`);
+  for (const s of series) {
+    const svg = wrap.append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', `${c.title}：${s.label}`);
+    svg.append('text').attr('x', M.l).attr('y', 12).attr('class', 'multi-title').text(s.label);
+    svg.append('g').attr('class', 'axis grid').attr('transform', `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(3).tickSize(-(w - M.l - M.r)).tickFormat(axisFmt(c)));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - M.b})`).call(d3.axisBottom(x).ticks(3).tickFormat(d3.format('d')));
+    for (const o of series) if (o !== s) svg.append('path').attr('d', line(o.col)).attr('class', 'multi-other');
+    svg.append('path').attr('d', line(s.col)).style('stroke', slotVar(0)).attr('class', 'series-line');
+    const dot = svg.append('circle').attr('r', 4).style('fill', slotVar(0)).attr('class', 'hover-dot').style('display', 'none');
+    svg.append('rect').attr('x', M.l).attr('y', M.t).attr('width', w - M.l - M.r).attr('height', h - M.t - M.b).attr('fill', 'transparent')
+      .on('mousemove', (ev: MouseEvent) => {
+        const xv = x.invert(d3.pointer(ev)[0]);
+        const r = rows.reduce((a, b) => (Math.abs(num(b, xk)! - xv) < Math.abs(num(a, xk)! - xv) ? b : a), rows[0]);
+        const v = num(r, s.col);
+        if (v === null) dot.style('display', 'none'); else dot.style('display', null).attr('cx', x(num(r, xk)!)).attr('cy', y(v));
+        showTip(ev, `<div class="tip-title">${esc(s.label)} · ${num(r, xk)}</div><b>${fmtNum(v, c.format)}</b> ${esc(c.unit)}`);
+      })
+      .on('mouseleave', () => { dot.style('display', 'none'); hideTip(); });
+  }
+}
+
 // ---------- 直條（逐年）----------
 function drawColumns(host: HTMLElement, c: StatChart, W: number, H: number) {
   const rows = (c.data as Row[]).filter((r) => num(r, c.x) !== null);
@@ -138,23 +169,41 @@ function drawColumns(host: HTMLElement, c: StatChart, W: number, H: number) {
 
 // ---------- 橫條（排名）----------
 function drawBar(host: HTMLElement, c: StatChart, W: number) {
-  const rows = (c.data as Row[]).filter((r) => num(r, c.value) !== null);
-  const rowH = 24; const M = { l: Math.min(170, W * 0.38), r: 70, t: 2, b: 2 };
+  const rows = (c.data as Row[]).filter((r) => num(r, c.value) !== null).sort((a, b) => num(b, c.value)! - num(a, c.value)!);
+  // 標籤寬度依內容決定，放不下時折成兩行，不截斷（截斷會讓不同列看起來一樣）
+  const names = rows.map((r) => String(r[c.category!] ?? ''));
+  const longest = d3.max(names, textW) ?? 0;
+  const M = { l: Math.min(longest + 14, 230, W * 0.42), r: 64, t: 2, b: 2 };
+  const lines = names.map((n) => wrapLabel(n, M.l - 12));
+  const rowH = lines.some((l) => l.length > 1) ? 34 : 24; const pad = rowH > 24 ? 9 : 4;
   const H = M.t + M.b + rowH * rows.length;
   const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => num(r, c.value)!) ?? 1]).range([0, W - M.l - M.r]);
   const svg = d3.select(host).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', c.title);
   const g = svg.append('g').attr('transform', `translate(${M.l},${M.t})`);
-  const maxChars = Math.floor(M.l / 7.5);
   rows.forEach((r, i) => {
     const v = num(r, c.value)!; const yy = i * rowH;
-    const label = String(r[c.category!] ?? '');
-    g.append('text').attr('x', -8).attr('y', yy + rowH / 2 + 4).attr('text-anchor', 'end').attr('class', 'bar-label')
-      .text(label.length > maxChars ? label.slice(0, maxChars - 1) + '…' : label);
-    g.append('path').attr('d', roundedRight(0, yy + 4, x(v), rowH - 8, 4)).style('fill', slotVar(0))
+    const label = names[i];
+    lines[i].forEach((ln, k) => g.append('text').attr('x', -8).attr('y', yy + rowH / 2 + 4 + (k - (lines[i].length - 1) / 2) * 14).attr('text-anchor', 'end').attr('class', 'bar-label').text(ln));
+    g.append('path').attr('d', roundedRight(0, yy + pad, x(v), rowH - pad * 2, 4)).style('fill', slotVar(0))
       .on('mousemove', (ev) => showTip(ev, `<div class="tip-title">${esc(label)}</div><b>${fmtNum(v, c.format)}</b> ${esc(c.unit)}${extraHtml(c, r)}`))
       .on('mouseleave', hideTip);
     g.append('text').attr('x', x(v) + 6).attr('y', yy + rowH / 2 + 4).attr('class', 'bar-value').text(fmtNum(v, c.format));
   });
+}
+
+/** 概估文字寬度（12 px 字級）：中日文與全形 12 px，其他約 6.6 px */
+const textW = (s: string) => [...s].reduce((w, ch) => w + (ch >= '\u2e80' ? 12 : 6.6), 0);
+
+/** 折成最多兩行：在空白或中文字之間換行；第二行仍放不下才截斷 */
+function wrapLabel(s: string, max: number): string[] {
+  if (textW(s) <= max) return [s];
+  const parts = s.match(/[（「《]*(?:[\u2e80-\uffff]|[^\s\u2e80-\uffff]+\s*)|\s+/g) ?? [s];
+  let a = ''; let i = 0;
+  while (i < parts.length && (a === '' || textW((a + parts[i]).trimEnd()) <= max)) a += parts[i++];
+  let b = parts.slice(i).join('');
+  if (!b) return [a.trim()];
+  if (textW(b) > max) { while (b && textW(`${b}…`) > max) b = b.slice(0, -1); b += '…'; }
+  return [a.trim(), b.trim()];
 }
 
 function extraHtml(c: StatChart, r: Row) {

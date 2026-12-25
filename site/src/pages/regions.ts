@@ -1,9 +1,11 @@
 // 區域比較：事件數、起點與時間分布、議題／類型組成。設定 focusRegion 時強調該區域（S1：北美，呈現「不以美國為中心」的論點）
 import * as d3 from 'd3';
-import type { EventItem, Topic } from '../data';
+import type { Topic } from '../data';
 import { regionZh } from '../data';
-import { esc, hideTip, legendHtml, palette, showTip, slotVar, type ColorBy } from '../ui';
+import { timeColumns } from '../timecols';
+import { esc, hideTip, legendHtml, palette, showTip, slotVar } from '../ui';
 
+const LOW_N = 10; // 事件少於這個數時，比例標成淡色
 const LANES = ['East Asia', 'Southeast Asia', 'South Asia', 'Middle East & North Africa', 'Sub-Saharan Africa', 'Europe', 'North America', 'Latin America & Caribbean', 'Oceania & Pacific', 'Arctic', 'Global'];
 
 export function renderRegions(root: HTMLElement, t: Topic) {
@@ -34,7 +36,7 @@ export function renderRegions(root: HTMLElement, t: Topic) {
     <div class="card"><div class="card-head"><h3>各區域組成</h3>
       <div class="seg" id="compBy"><button class="on" data-v="issue">議題</button><button data-v="type">類型</button></div></div>
       <p class="muted small" id="compNote"></p><div id="compLegend"></div><div id="comp"></div></div>
-    <div class="card"><h3>區域 × ${t.periods.some((p) => p.start !== null || p.end !== null) ? '歷史分期' : '年代'}</h3><p class="muted small">格子數字＝該區域在該時期開始的事件數，顏色越深越多。</p><div id="heat"></div></div>
+    <div class="card"><h3>區域 × ${timeColumns(t).heading}</h3><p class="muted small">格子數字＝該區域在該時期開始的事件數，顏色越深越多。</p><div id="heat"></div></div>
   `;
 
   // ---- 1. 事件數長條 ----
@@ -80,13 +82,29 @@ export function renderRegions(root: HTMLElement, t: Topic) {
   }
 
   // ---- 3. 組成（100% 堆疊） ----
-  const drawComp = (mode: ColorBy) => {
+  // 議題：一筆事件可以有多個議題，不能堆疊成 100%，改用熱圖看各區域標了該議題的比例
+  const drawIssueHeat = () => {
+    const host = root.querySelector('#comp') as HTMLElement;
+    (root.querySelector('#compLegend') as HTMLElement).innerHTML = '';
+    const n = d3.rollup(ev.flatMap((e) => e.issues), (v) => v.length, (i) => i);
+    const issues = [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12).map((x) => x[0]);
+    const share = (r: string, i: string) => by.get(r)!.filter((e) => e.issues.includes(i)).length / count(r);
+    const max = d3.max(sorted.filter((r) => count(r) >= LOW_N), (r) => d3.max(issues, (i) => share(r, i))) ?? 1;
+    const color = d3.scaleSequential(d3.interpolateRgb('#cde2fb', '#104281')).domain([0, max]).clamp(true);
+    (root.querySelector('#compNote') as HTMLElement).textContent = `格子＝該區域的事件中，標了這個議題的比例（全主題最常見的 12 個議題）。一筆事件可以有多個議題，所以每列相加會超過 100%。淡色字的列事件少於 ${LOW_N} 筆，比例只供參考。`;
+    host.innerHTML = `<div class="table-wrap"><table class="heat"><thead><tr><th></th><th>事件數</th>${issues.map((i) => `<th>${esc(i)}</th>`).join('')}</tr></thead><tbody>${
+      sorted.map((r) => `<tr class="${count(r) < LOW_N ? 'low-n' : ''}"><th class="${r === FOCUS ? 'focus' : ''}">${esc(regionZh(r))}</th><td class="total">${count(r)}</td>${issues.map((i) => {
+        const v = share(r, i); const dark = v && d3.hsl(color(v)).l < 0.55;
+        return `<td style="background:${v ? color(v) : 'transparent'};color:${dark ? '#fff' : v ? '#0b0b0b' : 'inherit'}" title="${esc(regionZh(r))} · ${esc(i)}：${Math.round(v * count(r))} / ${count(r)} 筆">${v ? `${Math.round(v * 100)}%` : ''}</td>`;
+      }).join('')}</tr>`).join('')
+    }</tbody></table></div>`;
+  };
+  const drawComp = () => {
+    const mode = 'type';
     const host = root.querySelector('#comp') as HTMLElement; host.innerHTML = '';
     const p = palette(t, mode);
     (root.querySelector('#compLegend') as HTMLElement).innerHTML = legendHtml(p);
-    (root.querySelector('#compNote') as HTMLElement).textContent = mode === 'issue'
-      ? '每個事件依其第一個「常見議題」（全主題最常見的 7 個議題）歸類一次；其他議題歸「其他」。顏色與地圖、時間軸一致。'
-      : '每個事件依類型歸類一次。顏色與地圖、時間軸一致。';
+    (root.querySelector('#compNote') as HTMLElement).textContent = '每個事件依類型歸類一次。顏色與地圖、時間軸一致；括號內為事件數，數量少的區域比例只供參考。';
     const W = Math.max(host.clientWidth, 560); const rowH = 26; const M = { l: 150, r: 20, t: 4, b: 22 };
     const H = M.t + M.b + rowH * sorted.length;
     const x = d3.scaleLinear().domain([0, 1]).range([0, W - M.l - M.r]);
@@ -98,7 +116,7 @@ export function renderRegions(root: HTMLElement, t: Topic) {
       const slots = p.keys.map((_, k) => items.filter((e) => {
         const s = p.slot(e); return k === p.keys.length - 1 && p.keys[k] === '其他' ? s === -1 : s === k;
       }).length);
-      g.append('text').attr('x', -10).attr('y', y + rowH / 2 + 4).attr('text-anchor', 'end').attr('class', r === FOCUS ? 'bar-label focus' : 'bar-label').text(regionZh(r));
+      g.append('text').attr('x', -10).attr('y', y + rowH / 2 + 4).attr('text-anchor', 'end').attr('class', r === FOCUS ? 'bar-label focus' : 'bar-label').text(`${regionZh(r)}（${items.length}）`);
       let acc = 0;
       slots.forEach((n, k) => {
         if (!n) return;
@@ -111,26 +129,18 @@ export function renderRegions(root: HTMLElement, t: Topic) {
       });
     });
   };
-  drawComp('issue');
+  drawIssueHeat();
   const seg = root.querySelector('#compBy') as HTMLElement;
   seg.onclick = (e) => {
     const b = (e.target as HTMLElement).closest('button'); if (!b) return;
     seg.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
-    drawComp(b.dataset.v as ColorBy);
+    if (b.dataset.v === 'issue') drawIssueHeat(); else drawComp();
   };
 
   // ---- 4. 區域 × 分期熱圖 ----
   {
-    const usable = t.periods.filter((p) => p.start !== null || p.end !== null);
-    const bins: { label: string; sub: string; test: (e: EventItem) => boolean }[] = usable.length
-      ? usable.map((p) => ({
-        label: `第${'一二三四五六七八九十'[p.n - 1] ?? p.n}期`,
-        sub: p.start === null ? `${p.end} 前` : p.end === null ? `${p.start}–` : `${p.start}–${p.end}`,
-        test: (e) => (p.start === null || e.year_start! >= p.start) && (p.end === null || e.year_start! <= p.end),
-      }))
-      : d3.range(Math.floor(d3.min(ev, (e) => e.year_start!)! / 10) * 10, d3.max(ev, (e) => e.year_start!)! + 1, 10)
-        .map((d) => ({ label: `${d}s`, sub: '', test: (e: EventItem) => Math.floor(e.year_start! / 10) * 10 === d }));
-    const cells = sorted.map((r) => bins.map((b) => (by.get(r) ?? []).filter(b.test).length));
+    const bins = timeColumns(t).cols;
+    const cells = sorted.map((r) => bins.map((b) => (by.get(r) ?? []).filter((e) => b.test(e.year_start!)).length));
     const max = Math.max(1, ...cells.flat());
     const color = d3.scaleSequential(d3.interpolateRgb('#cde2fb', '#104281')).domain([1, max]);
     (root.querySelector('#heat') as HTMLElement).innerHTML = `<div class="table-wrap"><table class="heat"><thead><tr><th></th>${bins.map((b) => `<th>${esc(b.label)}<div class="muted small">${esc(b.sub)}</div></th>`).join('')}<th>合計</th></tr></thead><tbody>${

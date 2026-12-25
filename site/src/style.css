@@ -430,3 +430,19 @@ table.dis tbody th { vertical-align: middle; }
 }
 /* 目錄外層撐滿整欄，sticky 才能一路跟著文章捲動 */
 @media (min-width: 901px) { .doc-layout > *, .docs-layout > * { align-self: stretch; } .docs-layout > .doc-nav { align-self: start; } }
+
+/* ---------- 圖表呈現（第二輪，2026-12-25） ---------- */
+/* 樣本太小的比例：淡色，避免被當成強訊號 */
+table.heat td.low-n, table.heat tr.low-n td:not(.total) { opacity: 0.45; font-style: italic; }
+.multiples { display: grid; gap: 6px 10px; }
+.multi-title { fill: var(--text-primary); font-weight: 600; }
+.multi-other { fill: none; stroke: var(--series-other); stroke-width: 1; stroke-opacity: 0.45; }
+.unit-dot { fill: var(--text-muted); fill-opacity: 0.45; }
+.dis-base { stroke: var(--border); stroke-width: 1; }
+/* 熱圖各欄等寬：格子大小一致才好比較，長欄名改為換行 */
+@media (min-width: 901px) {
+  table.heat { table-layout: fixed; }
+  table.heat thead tr:first-child th:first-child { width: 200px; }
+  table.heat thead th, table.heat tbody th { white-space: normal; overflow-wrap: break-word; }
+}
+@media (min-width: 901px) { #comp table.heat thead tr:first-child th:first-child { width: 140px; } #comp table.heat th { padding-left: 6px; padding-right: 4px; } }

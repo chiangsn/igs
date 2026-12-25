@@ -495,7 +495,7 @@
         "license": "CC BY 4.0"
       },
       {
-        "id": "conflicts-region", "title": "武裝衝突數量（依 UCDP 區域）", "kind": "line",
+        "id": "conflicts-region", "title": "武裝衝突數量（依 UCDP 區域）", "kind": "line", "multiples": true,
         "file": "data/ucdp_conflicts_by_region_year.csv", "x": "year",
         "series": [
           { "col": "Africa", "label": "Africa" },

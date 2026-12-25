@@ -15,7 +15,7 @@ export function renderHome(root: HTMLElement, idx: SiteIndex) {
     <div class="topic-grid">${idx.topics.map((t) => {
       const s = t.stats;
       const pend = s.pending.events + s.pending.readings + s.pending.concepts + s.pending.documents + s.pending.links;
-      const regs = Object.entries(s.regionCounts).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+      const regs = s.events ? idx.regions.map((r) => [r, s.regionCounts[r] ?? 0] as [string, number]) : []; // 各主題同一順序，才能上下左右對照
       const max = Math.max(1, ...regs.map((r) => r[1]));
       // 數字方塊的欄數依個數決定，避免最後一個單獨落到下一行
       const nStat = 4 + (s.documents ? 1 : 0) + (s.links ? 1 : 0) + (s.subdirTabs ?? []).length;

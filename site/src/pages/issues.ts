@@ -3,8 +3,10 @@
 import * as d3 from 'd3';
 import type { EventItem, IssueGroup, Topic } from '../data';
 import { regionZh } from '../data';
+import { timeColumns } from '../timecols';
 import { esc, hideTip, showTip, slotVar } from '../ui';
 
+const LOW_N = 10; // 一欄事件少於這個數時，比例標成淡色
 const LANES = ['East Asia', 'Southeast Asia', 'South Asia', 'Middle East & North Africa', 'Sub-Saharan Africa', 'Europe', 'North America', 'Latin America & Caribbean', 'Oceania & Pacific', 'Arctic', 'Global'];
 
 export function renderIssues(root: HTMLElement, t: Topic) {
@@ -43,6 +45,7 @@ export function renderIssues(root: HTMLElement, t: Topic) {
     }
   }
 
+  const modeSeg = (id: string, on: string) => `<div class="seg" id="${id}">${[['n', '件數'], ['pct', '占該欄事件比例']].map(([v, l]) => `<button class="${v === on ? 'on' : ''}" data-v="${v}">${l}</button>`).join('')}</div>`;
   root.innerHTML = `
     ${t.config.thesis.claim ? `<div class="card claim"><p>${esc(t.config.thesis.claim)}</p>${t.config.thesis.note ? `<p class="muted small claim-note">${esc(t.config.thesis.note)}<br>目前分組：${groups.map((g) => `<b>${esc(g.label)}</b>（${esc(g.keywords.join('、'))}）`).join('；')}</p>` : ''}</div>` : ''}
     ${tiles.length ? `<div class="stat-row">${tiles.join('')}</div>` : ''}
@@ -54,17 +57,16 @@ export function renderIssues(root: HTMLElement, t: Topic) {
       <p class="muted small">每一期開始的事件中，至少標了該群組一個關鍵字的比例（一筆事件可同時屬於多個群組，所以各線相加會超過 100%）。滑過看筆數。</p>
       <div class="legend">${groups.map((g, i) => `<span class="legend-item"><i style="background:${slotVar(i)}"></i>${esc(g.label)}</span>`).join('')}</div>
       <div id="trend" class="chart-svg"></div></div>` : ''}
-    ${t.config.thesis.groupRegion ? `<div class="card"><h3>各群組在各區域的比重</h3>
-      <p class="muted small">每個區域的事件中，至少標了該群組一個關鍵字的比例（格子內為筆數，顏色依比例）。一筆事件可同時屬於多個群組。</p>
+    ${t.config.thesis.groupRegion && !singleKw ? `<div class="card"><h3>各群組在各區域的比重</h3>
+      <p class="muted small">每個區域的事件中，至少標了該群組一個關鍵字的比例。一筆事件可同時屬於多個群組。滑過看筆數；淡色字的欄事件少於 ${LOW_N} 筆，比例只供參考。</p>
       <div id="groupRegion"></div></div>` : ''}
     ${t.config.thesis.readingTagTrend ? `<div class="card"><h3>${esc(t.config.thesis.readingTagTrend.title)}</h3>
       <p class="muted small">直接用主題 session 在讀物 <code>tags</code> 上標的標籤，不經過上面的 issue 分組。每十年一格，長條為該年代出版、帶有該標籤的讀物數；一筆讀物可帶多個標籤。讀物的出版年代反映的是學術討論何時出現，不是事件發生的時間。</p>
       <div class="legend">${t.config.thesis.readingTagTrend.tags.map((x, i) => `<span class="legend-item"><i style="background:${slotVar(i)}"></i>${esc(t.config.thesis.readingTagTrend!.labels[x] ?? x)}</span>`).join('')}</div>
       <div id="readTrend" class="chart-svg"></div></div>` : ''}
-    <div class="card"><div class="card-head"><h3>關鍵字 × ${t.periods.some((p) => p.start !== null || p.end !== null) ? '歷史分期' : '年代'}</h3>
-      <div class="seg" id="mode"><button class="on" data-v="n">件數</button><button data-v="pct">占該欄事件比例</button></div></div>
-      <p class="muted small">格子＝該時期開始的事件中，標了這個關鍵字的筆數。各時期事件數不同，切換成「比例」可以比較各期的重心。</p><div id="heatP"></div></div>
-    <div class="card"><h3>關鍵字 × 區域</h3><p class="muted small">區域為本專案 timeline 的固定分類。切換方式與上圖同步。</p><div id="heatR"></div></div>
+    <div class="card"><div class="card-head"><h3>關鍵字 × ${timeColumns(t).heading}</h3>${modeSeg('modeP', 'n')}</div>
+      <p class="muted small">格子＝該時期開始的事件中，標了這個關鍵字的筆數。各時期事件數不同，切換成「比例」可以比較各期的重心（淡色字的欄事件少於 ${LOW_N} 筆，比例只供參考）。</p><div id="heatP"></div></div>
+    <div class="card"><div class="card-head"><h3>關鍵字 × 區域</h3>${modeSeg('modeR', 'pct')}</div><p class="muted small">區域為本專案 timeline 的固定分類。各區域收錄的事件數差很多，所以預設看比例：該區域的事件中，標了這個關鍵字的有幾成（淡色字的欄事件少於 ${LOW_N} 筆，比例只供參考）。</p><div id="heatR"></div></div>
     ${t.config.thesis.regionHeat ? `<div class="card"><h3>南方的回應：區域 × 分期</h3>
       <p class="muted small">「南方的回應」不是 issue 詞彙，這裡改看事件發生在哪裡：格子＝該區域在該期開始的事件數。選這張熱圖而不是只算「非 Global 事件的比例」，是因為非 Global 也包括歐洲、北美，單一比例分不出南方與北方；熱圖保留各區域，可以看出拉美、非洲、南亞、東南亞、中東北非各在哪一期出現。最後兩列是 Global（聯合國會議、公約與全球報告）與非 Global 事件占該期的比例。</p>
       <div id="heatRP"></div></div>` : ''}`;
@@ -90,14 +92,7 @@ export function renderIssues(root: HTMLElement, t: Topic) {
   }
 
   // ---- 2、3. 熱圖 ----
-  const usable = t.periods.filter((p) => p.start !== null || p.end !== null);
-  const periodCols = usable.length
-    ? usable.map((p) => ({
-      label: `第${'一二三四五六七八九十'[p.n - 1] ?? p.n}期`, sub: p.start === null ? `${p.end} 前` : p.end === null ? `${p.start}–` : `${p.start}–${p.end}`,
-      title: p.name, test: (e: EventItem) => (p.start === null || e.year_start! >= p.start) && (p.end === null || e.year_start! <= p.end),
-    }))
-    : d3.range(Math.floor(d3.min(ev, (e) => e.year_start!)! / 10) * 10, d3.max(ev, (e) => e.year_start!)! + 1, 10)
-      .map((d) => ({ label: `${d}s`, sub: '', title: `${d} 年代`, test: (e: EventItem) => Math.floor(e.year_start! / 10) * 10 === d }));
+  const periodCols = timeColumns(t).cols.map((c) => ({ ...c, test: (e: EventItem) => c.test(e.year_start!) }));
   const regionCols = LANES.filter((r) => ev.some((e) => e.region === r))
     .map((r) => ({ label: regionZh(r), sub: '', title: regionZh(r), test: (e: EventItem) => e.region === r }));
   // 列：依群組排列，群組內依出現次數
@@ -109,30 +104,32 @@ export function renderIssues(root: HTMLElement, t: Topic) {
       const n = colEv[j].filter((e) => tagsOf(e).includes(k)).length;
       return { n, v: mode === 'pct' ? (colEv[j].length ? n / colEv[j].length : 0) : n };
     };
-    const all = rows.flatMap((r) => r.ks.flatMap((x) => cols.map((_c, j) => val(x.k, j).v)));
+    // 比例模式的色階不讓樣本太小的欄決定最大值（例如 3 筆中的 1 筆＝33%）
+    const low = (j: number) => mode === 'pct' && colEv[j].length < LOW_N;
+    const all = rows.flatMap((r) => r.ks.flatMap((x) => cols.map((_c, j) => (low(j) ? 0 : val(x.k, j).v))));
     const max = Math.max(mode === 'pct' ? 0.01 : 1, ...all);
-    const color = d3.scaleSequential(d3.interpolateRgb('#cde2fb', '#104281')).domain([0, max]);
+    const color = d3.scaleSequential(d3.interpolateRgb('#cde2fb', '#104281')).domain([0, max]).clamp(true);
     return `<div class="table-wrap"><table class="heat"><thead><tr><th></th>${cols.map((c) => `<th title="${esc(c.title)}">${esc(c.label)}${c.sub ? `<div class="muted small">${esc(c.sub)}</div>` : ''}</th>`).join('')}</tr>
       <tr class="col-n"><th class="muted small">該欄事件數</th>${colEv.map((x) => `<td class="muted small">${x.length}</td>`).join('')}</tr></thead><tbody>${
       rows.map((r) => `${singleKw ? '' : `<tr class="group-row"><th colspan="${cols.length + 1}"><i class="sw" style="background:${gcolor(r.gi)}"></i>${esc(r.g.label)}</th></tr>`}${r.ks.map((x) => `<tr><th>${esc(kwLabel(x))}</th>${cols.map((c, j) => {
         const { n, v } = val(x.k, j);
         const bg = n ? color(v) : 'transparent'; const dark = n && d3.hsl(color(v)).l < 0.55;
         const shown = mode === 'pct' ? (n ? `${Math.round(v * 100)}%` : '') : (n || '');
-        return `<td style="background:${bg};color:${dark ? '#fff' : '#0b0b0b'}" title="${esc(x.k)} · ${esc(c.title)}：${n} / ${colEv[j].length} 筆（${colEv[j].length ? Math.round((n / colEv[j].length) * 100) : 0}%）">${shown}</td>`;
+        return `<td class="${low(j) ? 'low-n' : ''}" style="background:${bg};color:${dark ? '#fff' : '#0b0b0b'}" title="${esc(x.k)} · ${esc(c.title)}：${n} / ${colEv[j].length} 筆（${colEv[j].length ? Math.round((n / colEv[j].length) * 100) : 0}%）">${shown}</td>`;
       }).join('')}</tr>`).join('')}`).join('')
     }</tbody></table></div>`;
   };
-  const draw = (mode: string) => {
-    (root.querySelector('#heatP') as HTMLElement).innerHTML = heat(periodCols, mode);
-    (root.querySelector('#heatR') as HTMLElement).innerHTML = heat(regionCols, mode);
+  const bindHeat = (segId: string, hostId: string, cols: typeof regionCols, first: string) => {
+    const host = root.querySelector(hostId) as HTMLElement; const seg = root.querySelector(segId) as HTMLElement;
+    host.innerHTML = heat(cols, first);
+    seg.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+      seg.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      host.innerHTML = heat(cols, b.dataset.v!);
+    };
   };
-  draw('n');
-  const seg = root.querySelector('#mode') as HTMLElement;
-  seg.onclick = (e) => {
-    const b = (e.target as HTMLElement).closest('button'); if (!b) return;
-    seg.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
-    draw(b.dataset.v!);
-  };
+  bindHeat('#modeP', '#heatP', periodCols, 'n');
+  bindHeat('#modeR', '#heatR', regionCols, 'pct');
 
   // ---- 群組在各期的比重（折線，x 為分期）----
   const trendHost = root.querySelector('#trend') as HTMLElement | null;
@@ -175,7 +172,7 @@ export function renderIssues(root: HTMLElement, t: Topic) {
       groups.map((g, gi) => `<tr><th>${manyGroups ? '' : `<i class="sw" style="background:${gcolor(gi)}"></i>`}${esc(g.label)}</th>${regEv.map((x, j) => {
         const n = x.filter((e) => has(e, g)).length; const v = x.length ? n / x.length : 0;
         const dark = n && d3.hsl(color(v)).l < 0.55;
-        return `<td style="background:${n ? color(v) : 'transparent'};color:${dark ? '#fff' : '#0b0b0b'}" title="${esc(g.label)} · ${esc(regionZh(regs[j]))}：${n} / ${x.length} 筆（${Math.round(v * 100)}%）">${n ? `${Math.round(v * 100)}%` : ''}</td>`;
+        return `<td class="${x.length < LOW_N ? 'low-n' : ''}" style="background:${n ? color(v) : 'transparent'};color:${dark ? '#fff' : '#0b0b0b'}" title="${esc(g.label)} · ${esc(regionZh(regs[j]))}：${n} / ${x.length} 筆（${Math.round(v * 100)}%）">${n ? `${Math.round(v * 100)}%` : ''}</td>`;
       }).join('')}</tr>`).join('')
     }</tbody></table></div>`;
   }

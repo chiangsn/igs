@@ -191,7 +191,7 @@ function renderUnits(root: HTMLElement, s: Syllabi) {
     <div class="card">
       <div class="card-head"><h3>各類單元的出現比例與位置</h3>
         <div class="seg" id="lv"><button data-v="undergrad">大學部</button><button data-v="grad">研究所</button></div></div>
-      <p class="muted small">每一列是一類單元，依「第一次出現的平均位置」由早到晚排列。橫軸是位置：0＝第一個內容單元，1＝最後一個；圓的大小是有這類單元的課所占比例。考試、假期、報告週等編不進任何類別的單元不算位置。點一列可以看有哪些課、哪些單元被編進這一類。</p>
+      <p class="muted small">每一列是一類單元，依「第一次出現的平均位置」由早到晚排列。橫軸是位置：0＝第一個內容單元，1＝最後一個；藍色圓是平均位置，大小是有這類單元的課所占比例；灰色小點是每一門課，散得越開，代表各校放的位置越不一致。考試、假期、報告週等編不進任何類別的單元不算位置。點一列可以看有哪些課、哪些單元被編進這一類。</p>
       <div id="dots"></div>
     </div>
     <div class="card" id="pick" hidden></div>
@@ -266,9 +266,16 @@ function drawDots(host: HTMLElement, st: CategoryStat[], s: Syllabi) {
     g.append('rect').attr('x', 0).attr('y', y - rowH / 2).attr('width', W).attr('height', rowH).attr('class', 'dot-hit');
     g.append('line').attr('x1', M.l).attr('x2', W - M.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--border)');
     g.append('text').attr('x', M.l - 8).attr('y', y + 4).attr('text-anchor', 'end').attr('class', 'bar-label').text(narrow ? shortCat(d.label).slice(0, 7) : shortCat(d.label));
+    // 每門課一個小點；同一位置的上下錯開
+    const at = new Map<number, number>();
+    for (const p of [...d.pos].sort((a, b) => a - b)) {
+      const k = Math.round(x(p) / 5); const m = at.get(k) ?? 0; at.set(k, m + 1);
+      const dy = Math.min(Math.ceil(m / 2) * 3, 12) * (m % 2 ? 1 : -1);
+      g.append('circle').attr('cx', x(p)).attr('cy', y + dy).attr('r', 2.4).attr('class', 'unit-dot');
+    }
     g.append('circle').attr('cx', x(d.mean!)).attr('cy', y).attr('r', Math.max(4, r(d.n / d.of)))
       .style('fill', slotVar(0)).style('fill-opacity', 0.8).style('stroke', 'var(--surface-1)').style('stroke-width', 2);
-    g.append('text').attr('x', W - M.r + 6).attr('y', y + 4).attr('class', 'bar-value').text(pct(d.n / d.of));
+    g.append('text').attr('x', W - M.r + 12).attr('y', y + 4).attr('class', 'bar-value').text(pct(d.n / d.of));
     g.on('mousemove', (ev: MouseEvent) => showTip(ev, `<div class="tip-title">${esc(d.label)}</div><div>${d.n} / ${d.of} 門課（${pct(d.n / d.of)}）</div><div class="muted">第一次出現的平均位置 ${d.mean!.toFixed(2)}（${d.band}）</div><div class="muted small">點一下看有哪些課</div>`))
       .on('mouseleave', hideTip);
   });

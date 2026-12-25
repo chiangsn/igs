@@ -97,7 +97,7 @@ export interface ChartExtra { col: string; label: string; suffix?: string }
 /** 統計圖：資料只含設定用到的欄位 */
 export interface StatChart {
   id: string; title: string; kind: 'line' | 'stacked' | 'bar' | 'columns'; file: string;
-  x?: string; category?: string; value?: string; series?: ChartSeries[]; extra?: ChartExtra[];
+  x?: string; category?: string; value?: string; series?: ChartSeries[]; /** 折線太多時改畫小倍數圖（每條線一格，共用座標） */ multiples?: boolean; extra?: ChartExtra[];
   unit: string; format?: 'wan'; note: string; source: string; url: string; license: string;
   data: Record<string, number | string | null>[];
 }
@@ -146,7 +146,7 @@ export interface Course {
   type: string; level: 'undergrad' | 'grad'; units: SyllabusUnit[]; textbooks: string[]; assessment: string;
   url: string; access: string; source: string; notes: string[]; pending: boolean; regionGroup: string;
 }
-export interface CategoryStat { key: string; label: string; n: number; of: number; mean: number | null; band: string }
+export interface CategoryStat { key: string; label: string; n: number; of: number; mean: number | null; band: string; /** 各課第一次出現的相對位置 */ pos: number[] }
 export interface StructureType {
   key: string; name: string; principle: string; textbook: string; heading: string; md: string; undergrad: number; grad: number;
 }
